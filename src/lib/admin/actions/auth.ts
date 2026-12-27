@@ -29,6 +29,8 @@ export async function login(input: { email: string; password: string }): Promise
   if (done) redirect("/admin");
   return { ok: true, data: null };
 }
+/** Kopyalarken gelen boşluk, satır sonu, görünmeyen karakter ve tırnak kodu bozmasın. */
+const tidy = (v: string) => v.normalize("NFC").replace(/[\u200b-\u200f\u2060\ufeff]/g, "").trim().replace(/^(["'])(.*)\1$/, "$2").trim();
 export async function setup(input: { code: string; name: string; email: string; password: string }): Promise<Result> {
   try {
     const secret = process.env.ADMIN_KURULUM_KODU;
@@ -36,7 +38,7 @@ export async function setup(input: { code: string; name: string; email: string; 
     if (!(await allow("kurulum", ipOf(await headers()), 10, 15))) return no(TRIES);
     const p = z.object({ code: z.string().max(200), name: z.string().trim().min(2, "Adınızı yazın.").max(80), email, password }).safeParse(input);
     if (!p.success) return no(p.error.issues[0].message);
-    if (!sameSecret(p.data.code.trim(), secret)) return no("Kurulum kodu hatalı.");
+    if (!sameSecret(tidy(p.data.code), tidy(secret))) return no("Kurulum kodu hatalı.");
     const hash = await hashPassword(p.data.password);
     const userId = await (await db()).transaction(async (tx) => {
       // Aynı anda iki kurulum isteği gelirse yalnızca biri hesap açar
