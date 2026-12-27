@@ -25,7 +25,7 @@ export function ProductView({ p, category }: { p: Product; category: string }) {
   ];
   const soldOut = c.chosen?.soldOutSizes.length ? fill(t.soldOutSizes, { sizes: c.chosen.soldOutSizes.join(", ") }) : "";
   return (
-    <article className="lg:grid lg:grid-cols-[minmax(0,1.25fr)_minmax(22rem,1fr)] lg:gap-14 lg:px-gutter xl:gap-20">
+    <article className="lg:grid lg:grid-cols-[minmax(0,calc(56.7svh+5.5rem))_minmax(22rem,42rem)] lg:justify-between lg:gap-14 lg:px-gutter xl:gap-20">
       <Gallery key={c.color} images={images} name={name} fresh={p.isNew} />
       <div className="px-gutter pt-6 lg:px-0 lg:pt-0">
         <div className="lg:sticky lg:top-[calc(var(--header)+1.5rem)]">
@@ -55,7 +55,7 @@ function Gallery({ images, name, fresh }: { images: string[]; name: string; fres
       <ul className="no-bar hidden max-h-[85svh] flex-col gap-2 overflow-y-auto lg:flex">{images.map((src, i) => <li key={src}><button type="button" onClick={() => go(i)} aria-label={fill(t.image, { n: i + 1 })} aria-current={i === at} className="relative block aspect-2/3 w-full bg-fill opacity-60 outline-offset-[-2px] hover:opacity-100 aria-[current=true]:border-b-2 aria-[current=true]:border-ink aria-[current=true]:opacity-100"><Image src={src} alt="" fill sizes="72px" className="object-cover" /></button></li>)}</ul>
       <div className="relative">
         <div ref={ref} onScroll={(e) => { const el = e.currentTarget; setAt(Math.round(Math.abs(el.scrollLeft) / el.clientWidth)); }} className="no-bar flex snap-x snap-mandatory overflow-x-auto bg-fill">
-          {images.map((src, i) => <button key={src} type="button" onClick={() => setZoom(true)} aria-label={`${t.zoom}: ${fill(t.image, { n: i + 1 })}`} className="relative aspect-4/5 w-full shrink-0 cursor-zoom-in snap-start lg:aspect-2/3 lg:max-h-[85svh]"><Image src={src} alt={i === 0 ? name : `${name}, ${fill(t.image, { n: i + 1 })}`} fill preload={i === 0} sizes="(min-width: 64rem) 50vw, 100vw" quality={85} className="object-cover" /></button>)}
+          {images.map((src, i) => <button key={src} type="button" onClick={() => setZoom(true)} aria-label={`${t.zoom}: ${fill(t.image, { n: i + 1 })}`} className="relative aspect-4/5 w-full shrink-0 cursor-zoom-in snap-start lg:aspect-2/3 lg:max-h-[85svh]"><Image src={src} alt={i === 0 ? name : `${name}, ${fill(t.image, { n: i + 1 })}`} fill preload={i === 0} sizes="(min-width: 64rem) 50vw, 100vw" quality={85} className="object-cover object-top" /></button>)}
         </div>
         {fresh && <span className="pointer-events-none absolute start-0 top-0 bg-ink px-3 py-1.5 text-xs font-semibold text-paper">{t.isNew}</span>}
         <span className="pointer-events-none absolute end-3 bottom-3 flex items-center gap-2 bg-white/95 px-2.5 py-1.5 text-xs font-semibold tabular-nums"><Icon name="zoom" className="size-4" /><bdi>{at + 1} / {images.length}</bdi></span>

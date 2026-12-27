@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getImageProps } from "next/image";
 import { ButtonLink } from "@/components/ui/button";
 import { Icon, TgIcon } from "@/components/ui/icons";
-import { getCards, getIndex, getSettings } from "@/lib/catalog";
+import { getCards, getEmptyPaths, getIndex, getSettings } from "@/lib/catalog";
 import { sortRows } from "@/lib/filters";
 import { pick, to, type Lang, type L10n } from "@/lib/i18n/config";
 import { dict } from "@/lib/i18n/dict";
@@ -14,8 +14,8 @@ import { Slides } from "./hero";
 import { Rail } from "./rail";
 
 type P<K extends keyof SectionData> = { data: SectionData[K]; lang: Lang };
-const Ctas = ({ ctas, lang, light }: { ctas: { label: L10n; href: string }[]; lang: Lang; light?: boolean }) => {
-  const list = ctas.filter((c) => c.href && pick(c.label, lang));
+const Ctas = async ({ ctas, lang, light }: { ctas: { label: L10n; href: string }[]; lang: Lang; light?: boolean }) => {
+  const empty = await getEmptyPaths(), list = ctas.filter((c) => c.href && !empty.includes(c.href) && pick(c.label, lang));
   return list.length ? <div className="mt-7 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">{list.map((c, i) => <ButtonLink key={i} href={to(lang, c.href)} kind={i ? "line" : "ink"} size="l" className={light ? (i ? "!border-paper !text-paper hover:!bg-paper hover:!text-ink" : "!bg-paper !text-ink") : ""}>{pick(c.label, lang)}</ButtonLink>)}</div> : null;
 };
 
@@ -46,12 +46,14 @@ const Hero = ({ data, lang }: P<"hero">) => (data.slides.length ? <Slides>{data.
 const Title = ({ text }: { text: string }) => (text ? <h2 className="text-title">{text}</h2> : null);
 const Pic = ({ t, sizes, className }: { t: Tile; sizes: string; className: string }) => <span className={`relative block overflow-hidden bg-fill ${className}`}>{t.image && <Image src={t.image} alt="" fill sizes={sizes} className="object-cover transition-transform duration-700 ease-out group-hover/tile:scale-[1.025]" />}</span>;
 
-function Categories({ data, lang }: P<"categories">) {
+async function Categories({ data, lang }: P<"categories">) {
+  const empty = await getEmptyPaths(), tiles = data.tiles.filter((t) => !empty.includes(t.href));
+  if (!tiles.length) return null;
   return (
     <div className="px-gutter">
       {pick(data.title, lang) && <div className="mb-6 md:mb-8"><Title text={pick(data.title, lang)} /></div>}
-      <ul className={`grid gap-3 md:gap-5 ${data.tiles.length > 1 ? "grid-cols-2" : ""} ${data.tiles.length > 2 ? "lg:grid-cols-4" : ""}`}>
-        {data.tiles.map((t, i) => (
+      <ul className={`grid gap-3 md:gap-5 ${tiles.length > 1 ? "grid-cols-2" : ""} ${tiles.length > 2 ? "lg:grid-cols-4" : ""}`}>
+        {tiles.map((t, i) => (
           <li key={i}><Link href={to(lang, t.href)} className="group/tile block"><Pic t={t} sizes="50vw" className="aspect-3/4 md:aspect-4/5" />
             <span className="mt-3 flex items-start justify-between gap-3 md:mt-4"><span><span className="block text-lg leading-tight font-semibold tracking-tight md:text-title">{pick(t.title, lang)}</span><span className="mt-1 block text-sm text-soft">{pick(t.text, lang)}</span></span><Icon name="right" className="mt-1 size-5 flip transition-transform group-hover/tile:translate-x-1 rtl:group-hover/tile:-translate-x-1 md:mt-2 md:size-6" /></span></Link></li>
         ))}

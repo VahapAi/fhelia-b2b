@@ -39,8 +39,9 @@ export const getCategories = cached("kategoriler", async () => {
   return buildTree(rows, new Map(counts.map((c) => [c.id, c.n])));
 });
 
-const colorStock = (p: { madeToOrder: boolean }, stock: number, low: number): Stock => (p.madeToOrder ? "uretim" : stock <= 0 ? "tukendi" : stock <= low ? "sinirli" : "stokta");
-const BEST: Stock[] = ["stokta", "sinirli", "uretim", "tukendi"];
+/** Stok takibi kapalıyken sayılara bakılmaz, müşteriye "stok için sorun" yazılır. */
+const colorStock = (p: { madeToOrder: boolean }, stock: number, { lowStock: low, stockTracking }: Settings): Stock => (p.madeToOrder ? "uretim" : !stockTracking ? "sor" : stock <= 0 ? "tukendi" : stock <= low ? "sinirli" : "stokta");
+const BEST: Stock[] = ["stokta", "sinirli", "sor", "uretim", "tukendi"];
 const bestOf = (list: Stock[]): Stock => BEST.find((b) => list.includes(b)) ?? "tukendi";
 export const isNewAt = (r: { newMode: string; at: number }, days: number) => r.newMode === "evet" || (r.newMode === "oto" && r.at > Date.now() - days * 864e5);
 
@@ -58,9 +59,16 @@ export const getIndex = cached("dizin", async (): Promise<IndexRow[]> => {
   ]);
   const byProduct = Map.groupBy(cols, (c) => c.productId);
   return rows.map((p) => {
-    const colors = (byProduct.get(p.id) ?? []).map((c) => ({ slug: c.slug, stock: colorStock(p, c.stock, settings.lowStock) }));
+    const colors = (byProduct.get(p.id) ?? []).map((c) => ({ slug: c.slug, stock: colorStock(p, c.stock, settings) }));
     return { id: p.id, code: p.code, name: p.name, path: pathOf(cats, p.categoryId).map((c) => c.slug), sizes: p.pack.map((x) => x.size), colors, season: p.season, stock: bestOf(colors.map((c) => c.stock)), best: p.bestSeller, position: p.position, at: (p.publishedAt ?? p.createdAt).getTime(), newMode: p.newMode };
   });
+});
+
+/** İçinde ürün olmayan bölümlerin adresleri. Menüde, kapakta ve kutularda gösterilmez; ürün eklenince kendiliğinden geri gelir. Taslakta hepsi görünür. */
+export const getEmptyPaths = cache(async (): Promise<string[]> => {
+  if ((await draftMode()).isEnabled) return [];
+  const [tree, index] = await Promise.all([getCategories(), getIndex()]);
+  return [...flat(tree).filter((c) => !c.count).map((c) => `/kategori/${c.path}`), ...(index.some((r) => r.best) ? [] : ["/cok-satanlar"])];
 });
 
 async function cardsRaw(ids: number[]): Promise<(Card & { gallery: Product["gallery"] })[]> {
@@ -73,7 +81,7 @@ async function cardsRaw(ids: number[]): Promise<(Card & { gallery: Product["gall
   ]);
   const cards = rows.map((p) => {
     const mine = images.filter((i) => i.productId === p.id), path = pathOf(cats, p.categoryId);
-    const colors = cols.filter((c) => c.productId === p.id).map((c) => ({ slug: c.slug, name: c.name, hex: c.hex, stock: colorStock(p, c.stock, settings.lowStock), soldOutSizes: c.soldOutSizes, image: (mine.find((i) => i.colorId === c.colorId) ?? mine[0])?.url ?? "", id: c.colorId }));
+    const colors = cols.filter((c) => c.productId === p.id).map((c) => ({ slug: c.slug, name: c.name, hex: c.hex, stock: colorStock(p, c.stock, settings), soldOutSizes: c.soldOutSizes, image: (mine.find((i) => i.colorId === c.colorId) ?? mine[0])?.url ?? "", id: c.colorId }));
     return {
       id: p.id, slug: p.slug, code: p.code, name: p.name, category: path.at(-1)?.name ?? {}, categoryPath: path.map((c) => c.slug).join("/"), pack: p.pack, saleUnit: p.saleUnit, minOrder: p.minOrder,
       stock: bestOf(colors.map((c) => c.stock)), isNew: isNewAt({ newMode: p.newMode, at: (p.publishedAt ?? p.createdAt).getTime() }, settings.newDays), images: mine.slice(0, 4).map((i) => i.url),

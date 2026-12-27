@@ -3,6 +3,7 @@ import { and, asc, desc, eq, inArray, like, sql } from "drizzle-orm";
 import * as s from "../db/schema";
 import { db } from "../db";
 import { fold, pick } from "../i18n/config";
+import type { Settings } from "../types";
 import { chain } from "./products";
 
 export async function options() {
@@ -21,7 +22,7 @@ export async function covers(ids?: number[]) {
   return new Map(rows.map((r) => [r.id, r.url]));
 }
 const SIZE = 50;
-export async function productTable(q: { q: string; durum: string; kategori: string; stok: string; sayfa: number }, low: number) {
+export async function productTable(q: { q: string; durum: string; kategori: string; stok: string; sayfa: number }, { lowStock: low, stockTracking }: Settings) {
   const d = await db(), cats = await d.select().from(s.categories), stock = sql<number>`coalesce((select max(stock) from product_colors c where c.product_id = "products"."id"), 0)`;
   const inside = (id: number): number[] => [id, ...cats.filter((c) => c.parentId === id).flatMap((c) => inside(c.id))], words = fold(q.q).split(" ").filter(Boolean).slice(0, 6);
   const where = and(
@@ -30,6 +31,6 @@ export async function productTable(q: { q: string; durum: string; kategori: stri
   );
   const [[{ n }], rows] = await Promise.all([d.select({ n: sql<number>`count(*)::int` }).from(s.products).where(where), d.select({ id: s.products.id, code: s.products.code, name: s.products.name, categoryId: s.products.categoryId, status: s.products.status, unit: s.products.saleUnit, made: s.products.madeToOrder, best: s.products.bestSeller, at: s.products.updatedAt, stock, total: sql<number>`coalesce((select sum(stock) from product_colors c where c.product_id = "products"."id"), 0)::int` }).from(s.products).where(where).orderBy(desc(s.products.updatedAt), desc(s.products.id)).limit(SIZE).offset((q.sayfa - 1) * SIZE)]);
   const imgs = await covers(rows.map((r) => r.id));
-  return { total: n, pages: Math.max(1, Math.ceil(n / SIZE)), rows: rows.map((r) => ({ id: r.id, code: r.code, name: pick(r.name, "tr"), category: chain(cats, r.categoryId).map((c) => c.name.tr).join(" / "), status: r.status, image: imgs.get(r.id) ?? "", stock: r.made ? "Siparişe göre" : r.stock <= 0 ? "Tükendi" : `${r.total} ${r.unit}`, tone: r.made ? "text-soft" : r.stock <= 0 ? "text-danger" : r.stock <= low ? "text-warn" : "", best: r.best, updated: when(r.at) })) };
+  return { total: n, pages: Math.max(1, Math.ceil(n / SIZE)), rows: rows.map((r) => ({ id: r.id, code: r.code, name: pick(r.name, "tr"), category: chain(cats, r.categoryId).map((c) => c.name.tr).join(" / "), status: r.status, image: imgs.get(r.id) ?? "", stock: r.made ? "Siparişe göre" : !stockTracking ? "Takip kapalı" : r.stock <= 0 ? "Tükendi" : `${r.total} ${r.unit}`, tone: r.made || !stockTracking ? "text-soft" : r.stock <= 0 ? "text-danger" : r.stock <= low ? "text-warn" : "", best: r.best, updated: when(r.at) })) };
 }
 export const when = (d: Date | null) => (d ? d.toLocaleString("tr-TR", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Istanbul" }) : "Hiç girmedi");

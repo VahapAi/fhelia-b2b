@@ -8,6 +8,7 @@ import { Sheet } from "@/components/ui/sheet";
 import { GROUPS, SORTS, toParams, type Group, type Query, type Sort } from "@/lib/filters";
 import { fill } from "@/lib/i18n/config";
 import { track } from "@/lib/track";
+import { swatch } from "./bits";
 import { useShop } from "./context";
 
 export type FacetView = { group: Group; options: { value: string; name: string; count: number; hex?: string }[] };
@@ -32,7 +33,7 @@ export function Listing({ query, defaultSort, keep, facets, total, pages, codes,
         <details key={f.group} open={i < 4 || q.filters[f.group].length > 0}>
           <summary className="flex min-h-12 items-center justify-between text-sm font-semibold">{t[`f_${f.group}`]}<Icon name="down" className="size-4" /></summary>
           {f.group === "renk" ? (
-            <ul className="grid grid-cols-2 gap-x-2 pb-4">{f.options.map((o) => <Option key={o.value} o={o} group={f.group} on={q.filters[f.group].includes(o.value)} toggle={toggle}><span className="size-4 shrink-0 rounded-full ring-1 ring-ink/20" style={{ background: o.hex }} /></Option>)}</ul>
+            <ul className="grid grid-cols-2 gap-x-2 pb-4">{f.options.map((o) => <Option key={o.value} o={o} group={f.group} on={q.filters[f.group].includes(o.value)} toggle={toggle}><span className="size-4 shrink-0 rounded-full ring-1 ring-ink/20" style={{ background: swatch(o.value, o.hex) }} /></Option>)}</ul>
           ) : f.group === "beden" ? (
             <ul className="flex flex-wrap gap-1.5 pb-4">{f.options.map((o) => <li key={o.value}><button type="button" aria-pressed={q.filters.beden.includes(o.value)} disabled={!o.count && !q.filters.beden.includes(o.value)} onClick={() => toggle("beden", o.value)} className="min-h-10 min-w-11 border border-line bg-white px-2 text-sm font-semibold hover:border-ink disabled:opacity-40 aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper">{o.name}</button></li>)}</ul>
           ) : <ul className="pb-3">{f.options.map((o) => <Option key={o.value} o={o} group={f.group} on={q.filters[f.group].includes(o.value)} toggle={toggle} />)}</ul>}

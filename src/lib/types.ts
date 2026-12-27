@@ -2,7 +2,7 @@ import type { L10n, Lang } from "./i18n/config.ts";
 
 export const SEASONS = ["ilkbahar-yaz", "sonbahar-kis", "dort-mevsim"] as const;
 export type Season = (typeof SEASONS)[number];
-export const STOCKS = ["stokta", "sinirli", "uretim", "tukendi"] as const;
+export const STOCKS = ["stokta", "sinirli", "sor", "uretim", "tukendi"] as const;
 export type Stock = (typeof STOCKS)[number];
 export const STATUSES = ["taslak", "yayinda", "arsiv"] as const;
 export type Status = (typeof STATUSES)[number];
@@ -17,7 +17,7 @@ export type Settings = {
   phone: string; whatsapp: string; telegram: string; email: string; address: L10n; hours: L10n; mapUrl: string;
   social: { instagram: string; facebook: string; tiktok: string; youtube: string; linkedin: string };
   company: { title: string; taxOffice: string; taxNo: string; mersis: string };
-  langs: Lang[]; newDays: number; lowStock: number;
+  langs: Lang[]; newDays: number; lowStock: number; stockTracking: boolean;
   messages: { greeting: L10n; closing: L10n };
   seo: { title: L10n; description: L10n; image: string; verification: string };
   ga4: string; gtm: string;

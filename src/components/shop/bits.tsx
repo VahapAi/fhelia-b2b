@@ -3,7 +3,9 @@ import { pick, to, type Lang, type L10n } from "@/lib/i18n/config";
 import { dict, type Dict } from "@/lib/i18n/dict";
 import type { Stock } from "@/lib/types";
 
-const TONE: Record<Stock, string> = { stokta: "text-good", sinirli: "text-warn", uretim: "text-soft", tukendi: "text-danger" };
+const TONE: Record<Stock, string> = { stokta: "text-good", sinirli: "text-warn", sor: "text-soft", uretim: "text-soft", tukendi: "text-danger" };
+/** "Çok renkli" tek renkle anlatılamaz, dilimli gösterilir */
+export const swatch = (slug: string, hex?: string) => (slug === "cok-renkli" ? "conic-gradient(#f1f0ec 0 25%, #29364f 0 50%, #24272a 0 75%, #eda3b8 0)" : hex);
 export const StockText = ({ stock, t, className = "" }: { stock: Stock; t: Dict; className?: string }) => (
   <span className={`inline-flex items-center gap-1.5 ${TONE[stock]} ${className}`}><i className="size-1.5 rounded-full bg-current" aria-hidden />{t[`stock_${stock}`]}</span>
 );

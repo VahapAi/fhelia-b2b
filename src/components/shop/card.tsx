@@ -48,9 +48,9 @@ export function ProductCard({ p, eager, sizes = SIZES }: { p: Card; eager?: bool
       </div>
       <div className="flex flex-1 flex-col pt-3">
         <h3 className="text-sm leading-snug font-semibold md:text-[0.9375rem]"><Link href={url} className="line-clamp-2 underline-offset-4 hover:underline">{name}</Link></h3>
-        <p className="mt-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 text-xs text-soft"><bdi>{p.code}</bdi><StockText stock={p.stock} t={t} /></p>
+        <p className="mt-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 text-xs text-soft"><bdi>{p.code}</bdi>{p.stock !== "sor" && <StockText stock={p.stock} t={t} />}</p>
         <p className="mt-1 text-xs text-soft"><bdi>{packLabel(p.pack)}</bdi>{p.saleUnit === "seri" ? ` (${fill(t.packOf, { n: unitPieces("seri", p.pack) })})` : ""}</p>
-        <div className="mt-2 mb-3"><Swatches size="s" colors={p.colors.slice(0, 7)} value={color} onChange={(s) => setColor(s === color ? "" : s)} /></div>
+        <div className="mt-2 mb-3 flex items-center gap-2"><Swatches size="s" colors={p.colors.slice(0, 7)} value={color} onChange={(s) => setColor(s === color ? "" : s)} />{p.colors.length > 7 && <Link href={url} aria-label={`${t.colors}: +${p.colors.length - 7}`} className="text-xs text-soft"><bdi>+{p.colors.length - 7}</bdi></Link>}</div>
         <div className="mt-auto grid gap-1.5">
           <button type="button" className={look({ kind: "ink", size: "s", className: "min-h-10 w-full" })} onClick={() => setOpen(true)}>{t.order}</button>
           <a href={waUrl(wa.number, productMessage({ lang, t, wa }, "price", p, { color: chosen?.name }))} target="_blank" rel="noopener" aria-label={`${t.askPrice}: ${name}`} className={look({ kind: "wa", size: "s", className: "min-h-10 w-full" })}

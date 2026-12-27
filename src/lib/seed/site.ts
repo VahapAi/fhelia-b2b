@@ -10,7 +10,7 @@ export const seedSettings: Settings = {
   phone: "", whatsapp: "", telegram: "", email: "", address: {}, hours: {}, mapUrl: "",
   social: { instagram: "", facebook: "", tiktok: "", youtube: "", linkedin: "" },
   company: { title: "", taxOffice: "", taxNo: "", mersis: "" },
-  langs: ["tr", "en", "ru", "ar"], newDays: 45, lowStock: 5,
+  langs: ["tr", "en", "ru", "ar"], newDays: 120, lowStock: 5, stockTracking: false,
   messages: { greeting: {}, closing: {} },
   seo: {
     title: L("Fhelia | Kadın ve Erkek Toptan Giyim", "Fhelia | Women's and Men's Wholesale Clothing", "Fhelia | Женская и мужская одежда оптом", "فيليا | ملابس نسائية ورجالية بالجملة"),
@@ -45,12 +45,12 @@ export const seedSite: SiteDoc = {
       ],
     }] } },
     { id: "kategoriler", type: "categories", on: true, data: { title: {}, tiles: [
-      { image: K("kadin"), title: L("Kadın Giyim", "Womenswear", "Женская одежда", "ملابس نسائية"), text: L("Gömlekten dış giyime", "From shirts to outerwear", "От рубашек до верхней одежды", "من القمصان إلى الملابس الخارجية"), href: "/kategori/kadin" },
-      { image: K("erkek"), title: L("Erkek Giyim", "Menswear", "Мужская одежда", "ملابس رجالية"), text: L("Tişörtten cekete", "From T-shirts to jackets", "От футболок до курток", "من التيشيرتات إلى السترات"), href: "/kategori/erkek" },
+      { image: "/urun/crptshrt/yesil-1.webp", title: L("Tişört", "T-shirts", "Футболки", "تيشيرتات"), text: {}, href: "/kategori/kadin/tisort" }, { image: "/urun/crpswt/pembe-1.webp", title: L("Sweatshirt", "Sweatshirts", "Свитшоты", "سويت شيرت"), text: {}, href: "/kategori/kadin/sweatshirt" },
+      { image: "/urun/01/bordo-1.webp", title: L("Body", "Bodysuits", "Боди", "بودي"), text: {}, href: "/kategori/kadin/body" }, { image: "/urun/tekaltknn/krem-1.webp", title: L("Pantolon", "Trousers", "Брюки", "بناطيل"), text: {}, href: "/kategori/kadin/pantolon" },
     ] } },
     { id: "cok-satanlar", type: "products", on: true, data: { title: best, source: "cok-satanlar", layout: "kaydir", count: 10 } },
     { id: "koleksiyonlar", type: "collections", on: true, data: { title: cols, tiles: [
-      { image: K("ilkbahar-yaz"), title: ss, text: {}, href: "/koleksiyon/ilkbahar-yaz" }, { image: K("sonbahar-kis"), title: fw, text: {}, href: "/koleksiyon/sonbahar-kis" },
+      { image: "/urun/vyktsrt/bordo-1.webp", title: ss, text: {}, href: "/koleksiyon/ilkbahar-yaz" }, { image: "/urun/05/lacivert-5.webp", title: fw, text: {}, href: "/koleksiyon/sonbahar-kis" },
       { image: K("gunluk"), title: daily, text: {}, href: "/koleksiyon/gunluk-giyim" }, { image: K("yeni-sezon"), title: season, text: {}, href: "/koleksiyon/yeni-sezon" },
     ] } },
     { id: "yeni-gelenler", type: "products", on: true, data: { title: fresh, source: "yeni", layout: "izgara", count: 8 } },

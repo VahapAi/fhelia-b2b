@@ -35,8 +35,9 @@ Değerler Vercel'de durur. Yerelde `.env.local` dosyasına yazılır; bu dosya r
 | `src/app/admin` | Yönetim paneli |
 | `src/lib/site/defs.ts` | Site tasarımı editöründeki bölümler ve alanlar |
 | `src/lib/i18n/dict.ts` | Arayüz metinleri (dört dil) |
-| `src/lib/seed` | İlk kurulumda yazılan geçici içerik |
-| `public/gecici` | Geçici görseller |
+| `src/lib/seed` | İlk kurulumda yazılan içerik; ürünler `urunler.ts` dosyasında |
+| `public/urun` | Ürün fotoğrafları: `<kod>/<renk>-<sıra>.webp` |
+| `public/gecici` | Geçici kampanya görselleri |
 
 ## Veritabanı
 

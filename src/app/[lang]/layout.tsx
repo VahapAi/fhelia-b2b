@@ -8,7 +8,7 @@ import { DraftBar } from "@/components/shop/draft-bar";
 import { Footer } from "@/components/shop/footer";
 import { Header, type NavCat, type NavItem } from "@/components/shop/header";
 import { OrderList } from "@/components/shop/order-list";
-import { flat, getCategories, getSettings, getSite } from "@/lib/catalog";
+import { flat, getCategories, getEmptyPaths, getSettings, getSite } from "@/lib/catalog";
 import { dirOf, isLang, LANGS, pick } from "@/lib/i18n/config";
 import { dict } from "@/lib/i18n/dict";
 import { origin } from "@/lib/origin";
@@ -28,14 +28,14 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
 export default async function ShopLayout({ children, params }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
   if (!isLang(lang)) notFound();
-  const [settings, site, tree, draft] = await Promise.all([getSettings(), getSite(), getCategories(), draftMode()]);
+  const [settings, site, tree, empty, draft] = await Promise.all([getSettings(), getSite(), getCategories(), getEmptyPaths(), draftMode()]);
   if (lang !== "tr" && !settings.langs.includes(lang)) redirect("/tr");
   const t = dict(lang);
-  const nav = (c: Category): NavCat => ({ name: pick(c.name, lang), path: c.path, count: c.count, children: c.children.map(nav) });
+  const nav = (c: Category): NavCat => ({ name: pick(c.name, lang), path: c.path, count: c.count, children: c.children.filter((x) => !empty.includes(`/kategori/${x.path}`)).map(nav) });
   const items = site.nav.items.map((n): NavItem => {
     const cat = tree.find((c) => n.href === `/kategori/${c.path}`), label = pick(n.label, lang);
-    return { label, href: n.href, ...(cat?.children.length && { mega: { items: cat.children.map(nav), image: cat.image, all: t.all } }) };
-  }).filter((n) => n.label && n.href);
+    return { label, href: n.href, ...(cat?.children.length && { mega: { items: nav(cat).children, image: cat.image, all: t.all } }) };
+  }).filter((n) => n.label && n.href && !empty.includes(n.href));
   const popular = flat(tree).filter((c) => c.parentId && c.count > 0).sort((a, b) => b.count - a.count).slice(0, 6).map((c) => ({ name: `${pick(tree.find((r) => c.path.startsWith(`${r.path}/`))?.name, lang)} · ${pick(c.name, lang)}`, href: `/kategori/${c.path}` }));
   return (
     <html lang={lang} dir={dirOf(lang)} className={fonts}>

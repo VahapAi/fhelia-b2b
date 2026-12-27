@@ -42,7 +42,7 @@ export const zSettings = z.object({
   telegram: url("Telegram bağlantısı"), email: z.union([z.literal(""), z.email("E-posta adresi hatalı.")]), address: zL10n(500), hours: zL10n(300), mapUrl: url("Harita bağlantısı"),
   social: z.object({ instagram: url("Instagram bağlantısı"), facebook: url("Facebook bağlantısı"), tiktok: url("TikTok bağlantısı"), youtube: url("YouTube bağlantısı"), linkedin: url("LinkedIn bağlantısı") }),
   company: z.object({ title: z.string().trim().max(200), taxOffice: z.string().trim().max(100), taxNo: z.string().trim().max(20), mersis: z.string().trim().max(30) }),
-  langs: z.array(z.enum(LANGS)).refine((l) => l.includes("tr"), "Türkçe kapatılamaz.").transform((l) => LANGS.filter((x) => l.includes(x))), newDays: z.number().int().min(1).max(365), lowStock: z.number().int().min(0).max(10000),
+  langs: z.array(z.enum(LANGS)).refine((l) => l.includes("tr"), "Türkçe kapatılamaz.").transform((l) => LANGS.filter((x) => l.includes(x))), newDays: z.number().int().min(1).max(365), lowStock: z.number().int().min(0).max(10000), stockTracking: z.boolean(),
   messages: z.object({ greeting: zL10n(500), closing: zL10n(500) }), seo: z.object({ title: zL10n(120), description: zL10n(320), image: zImage, verification: z.string().trim().max(200).regex(/^[\w-]*$/, "Google doğrulama kodunun yalnızca içeriğini yazın.") }),
   ga4: z.string().trim().toUpperCase().regex(/^(G-[A-Z0-9]{4,20})?$/, "GA4 ölçüm kimliği G- ile başlar."), gtm: z.string().trim().toUpperCase().regex(/^(GTM-[A-Z0-9]{4,12})?$/, "Tag Manager kimliği GTM- ile başlar."),
 });

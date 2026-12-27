@@ -8,7 +8,7 @@ import { packLabel, unitPieces } from "@/lib/pack";
 import { track } from "@/lib/track";
 import type { Card, CardColor } from "@/lib/types";
 import { productMessage, waUrl } from "@/lib/whatsapp";
-import { StockText } from "./bits";
+import { StockText, swatch } from "./bits";
 import { useShop } from "./context";
 import { addItems, makeItem, setListOpen } from "./list-store";
 import { Stepper } from "./stepper";
@@ -34,7 +34,7 @@ export function Swatches({ colors, value, onChange, size = "l" }: { colors: Card
         return (
           <button key={c.slug} type="button" aria-pressed={value === c.slug} title={out ? `${name}: ${t.stock_tukendi}` : name} aria-label={out ? `${name}: ${t.stock_tukendi}` : name} onClick={() => onChange(c.slug)}
             className={`relative grid place-items-center rounded-full border ${size === "s" ? "size-6" : "size-10"} ${value === c.slug ? "border-ink" : "border-transparent hover:border-ink/40"}`}>
-            <span className={`rounded-full ring-1 ring-ink/15 ${size === "s" ? "size-4" : "size-7"} ${out ? "opacity-40" : ""}`} style={{ background: c.hex }} />
+            <span className={`rounded-full ring-1 ring-ink/15 ${size === "s" ? "size-4" : "size-7"} ${out ? "opacity-40" : ""}`} style={{ background: swatch(c.slug, c.hex) }} />
             {out && <span className="absolute h-px w-3/4 rotate-45 bg-ink/70" aria-hidden />}
           </button>
         );
@@ -48,7 +48,7 @@ export function ChoiceFields({ c }: { c: Choice }) {
   return (
     <div className="space-y-6">
       <div>
-        <p className="mb-2.5 text-sm"><span className="font-semibold">{t.color}:</span> {c.chosen ? pick(c.chosen.name, lang) : <span className="text-soft">{t.chooseColor}</span>}{c.chosen && c.chosen.stock !== "stokta" && <StockText stock={c.chosen.stock} t={t} className="ms-3 text-xs" />}</p>
+        <p className="mb-2.5 text-sm"><span className="font-semibold">{t.color}:</span> {c.chosen ? pick(c.chosen.name, lang) : <span className="text-soft">{t.chooseColor}</span>}{c.chosen && c.chosen.stock !== "stokta" && c.chosen.stock !== "sor" && <StockText stock={c.chosen.stock} t={t} className="ms-3 text-xs" />}</p>
         <Swatches colors={p.colors} value={c.color} onChange={c.chooseColor} />
       </div>
       {p.saleUnit === "adet" ? (
