@@ -1,0 +1,65 @@
+"use client";
+import Image from "next/image";
+import Link from "next/link";
+import { useState } from "react";
+import { look } from "@/components/ui/button";
+import { Icon, WaIcon } from "@/components/ui/icons";
+import { fill, pick } from "@/lib/i18n/config";
+import { packLabel, unitPieces } from "@/lib/pack";
+import { track } from "@/lib/track";
+import type { Card } from "@/lib/types";
+import { productMessage, waUrl } from "@/lib/whatsapp";
+import { StockText } from "./bits";
+import { useShop } from "./context";
+import { addItems, makeItem } from "./list-store";
+import { QuickOrder, Swatches } from "./order";
+
+export const GRID = "grid grid-cols-2 gap-x-3 gap-y-9 md:grid-cols-3 md:gap-x-5 md:gap-y-12 xl:grid-cols-4";
+const SIZES = "(min-width: 80rem) 23vw, (min-width: 48rem) 31vw, 48vw";
+
+export function ProductCard({ p, eager, sizes = SIZES }: { p: Card; eager?: boolean; sizes?: string }) {
+  const { lang, t, wa, href } = useShop();
+  const [color, setColor] = useState(""), [open, setOpen] = useState(false), [added, setAdded] = useState(false);
+  const chosen = p.colors.find((c) => c.slug === color), name = pick(p.name, lang), url = href(`/urun/${p.slug}`);
+  const images = chosen?.image ? [chosen.image, ...p.images.filter((i) => i !== chosen.image).slice(1, 2)] : p.images.slice(0, 3);
+  const single = p.saleUnit === "seri" && (p.colors.length === 1 ? p.colors[0].slug : color);
+  const addNow = () => {
+    const pickd = p.colors.find((c) => c.slug === single);
+    if (!single || pickd?.stock === "tukendi") return setOpen(true);
+    addItems([makeItem(p, single, "", p.minOrder)]);
+    setAdded(true); setTimeout(() => setAdded(false), 1800);
+  };
+  return (
+    <article className="group/card flex min-w-0 flex-col">
+      <div className="relative bg-fill">
+        <Link href={url} aria-label={name} tabIndex={-1} className="block">
+          {/* Dokunmatik ekranda yana kaydırılır, fare varsa üzerine gelince ikinci görsel açılır */}
+          <div key={images[0]} className="no-bar flex aspect-2/3 snap-x snap-mandatory overflow-x-auto overflow-y-hidden overscroll-x-contain [@media(hover:hover)]:overflow-hidden">
+            {images.length ? images.map((src, i) => (
+              <div key={src} className={`relative h-full w-full shrink-0 snap-start ${i === 1 ? "[@media(hover:hover)]:absolute [@media(hover:hover)]:inset-0 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:transition-opacity [@media(hover:hover)]:duration-500 [@media(hover:hover)]:group-hover/card:opacity-100" : ""}`}>
+                <Image src={src} alt={i === 0 ? name : ""} fill sizes={sizes} loading={eager && i === 0 ? "eager" : "lazy"} className={`object-cover ${p.stock === "tukendi" ? "opacity-60" : ""}`} />
+              </div>
+            )) : <span className="grid w-full place-items-center text-soft"><Icon name="image" className="size-8" /></span>}
+          </div>
+        </Link>
+        {p.isNew && <span className="pointer-events-none absolute start-0 top-0 bg-ink px-2.5 py-1 text-micro font-semibold text-paper">{t.isNew}</span>}
+        <button type="button" onClick={addNow} aria-label={`${t.addList}: ${name}`} title={t.addList} className="absolute end-2 top-2 grid size-10 place-items-center bg-white/95 transition-colors hover:bg-ink hover:text-paper"><Icon name={added ? "check" : "listAdd"} /></button>
+        <span role="status" className="sr-only">{added ? t.added : ""}</span>
+      </div>
+      <div className="flex flex-1 flex-col pt-3">
+        <h3 className="text-sm leading-snug font-semibold md:text-[0.9375rem]"><Link href={url} className="line-clamp-2 underline-offset-4 hover:underline">{name}</Link></h3>
+        <p className="mt-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 text-xs text-soft"><bdi>{p.code}</bdi><StockText stock={p.stock} t={t} /></p>
+        <p className="mt-1 text-xs text-soft"><bdi>{packLabel(p.pack)}</bdi>{p.saleUnit === "seri" ? ` (${fill(t.packOf, { n: unitPieces("seri", p.pack) })})` : ""}</p>
+        <div className="mt-2 mb-3"><Swatches size="s" colors={p.colors.slice(0, 7)} value={color} onChange={(s) => setColor(s === color ? "" : s)} /></div>
+        <div className="mt-auto grid gap-1.5">
+          <button type="button" className={look({ kind: "ink", size: "s", className: "min-h-10 w-full" })} onClick={() => setOpen(true)}>{t.order}</button>
+          <a href={waUrl(wa.number, productMessage({ lang, t, wa }, "price", p, { color: chosen?.name }))} target="_blank" rel="noopener" aria-label={`${t.askPrice}: ${name}`} className={look({ kind: "wa", size: "s", className: "min-h-10 w-full" })}
+            onClick={() => track("whatsapp_price_request", { item_id: p.code, item_name: p.name.tr, placement: "card" }, p.id)}><WaIcon className="size-4" /><span className="xl:hidden">{t.askPriceShort}</span><span className="hidden xl:inline">{t.askPrice}</span></a>
+        </div>
+      </div>
+      <QuickOrder p={p} color={color} open={open} onClose={() => setOpen(false)} />
+    </article>
+  );
+}
+
+export const Grid = ({ cards, eager = 0 }: { cards: Card[]; eager?: number }) => <ul className={GRID}>{cards.map((p, i) => <li key={p.id} className="flex min-w-0 *:w-full"><ProductCard p={p} eager={i < eager} /></li>)}</ul>;

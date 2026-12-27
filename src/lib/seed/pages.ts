@@ -1,0 +1,351 @@
+import type { L10n } from "../i18n/config.ts";
+import type { Faq } from "../types.ts";
+import { L } from "./site.ts";
+
+/** Metinlerde {marka}, {unvan}, {adres}, {eposta}, {telefon} yerine Ayarlar'daki bilgiler gelir.
+ *  review: true olan sayfa, yönetici onaylayana kadar "taslak metin" uyarısıyla görünür. */
+export const seedPages: { slug: string; kind: "kurumsal" | "yasal"; title: L10n; body: L10n; faqs?: Faq[]; review: boolean }[] = [
+  { slug: "hakkimizda", kind: "kurumsal", review: true, title: L("Hakkımızda", "About Us", "О нас", "من نحن"), body: L(
+`{marka}, kadın ve erkek giyim ürünlerini toptan satışa sunar. Müşterilerimiz giyim mağazaları, butikler, pazaryeri satıcıları, toptancılar ve distribütörlerdir.
+
+## Nasıl çalışıyoruz?
+Ürünlerimizi bu katalogda sergiliyoruz. Sorularınızı ve siparişlerinizi WhatsApp üzerinden satış temsilcimiz yanıtlar. Fiyat, stok ve teslimat bilgisi siparişten önce size yazılı olarak iletilir.
+
+## Firma bilgileri
+Kuruluş, üretim ve ihracat bilgileri doğrulandığında bu sayfaya eklenecek.`,
+`{marka} sells women's and men's clothing wholesale. Our customers are clothing stores, boutiques, marketplace sellers, wholesalers and distributors.
+
+## How we work
+We present our products in this catalogue. A sales representative answers your questions and orders on WhatsApp. You receive price, stock and delivery details in writing before you order.
+
+## Company details
+Information about our history, production and exports will be added here once verified.`,
+`{marka} продаёт женскую и мужскую одежду оптом. Наши клиенты: магазины одежды, бутики, продавцы на маркетплейсах, оптовики и дистрибьюторы.
+
+## Как мы работаем
+Наши товары представлены в этом каталоге. На вопросы и заказы отвечает менеджер в WhatsApp. Цену, наличие и условия доставки вы получаете письменно до оформления заказа.
+
+## О компании
+Сведения об истории, производстве и экспорте появятся здесь после проверки.`,
+`تبيع {marka} الملابس النسائية والرجالية بالجملة. عملاؤنا هم متاجر الملابس والبوتيكات والبائعون على المنصات وتجار الجملة والموزعون.
+
+## كيف نعمل
+نعرض منتجاتنا في هذا الكتالوج. يجيب مندوب المبيعات عن أسئلتك وطلباتك عبر واتساب، وتصلك معلومات السعر والمخزون والتسليم كتابيًا قبل الطلب.
+
+## معلومات الشركة
+ستُضاف معلومات التأسيس والإنتاج والتصدير إلى هذه الصفحة بعد التحقق منها.`) },
+  { slug: "uretim", kind: "kurumsal", review: true, title: L("Üretim", "Production", "Производство", "الإنتاج"), body: L(
+`Kadın ve erkek giyim modellerimiz sezonluk koleksiyonlar hâlinde hazırlanır ve kataloğa eklenir.
+
+## Seri üretim
+Modeller çoğunlukla beden serisi olarak üretilir. Her modelin seri içeriği ürün sayfasında yazar.
+
+## Kapasite ve süre
+Üretim kapasitesi ve teslim süreleri doğrulandığında bu sayfada yayımlanacak. Güncel bilgi için satış temsilcimize yazın.`,
+`Our women's and men's styles are developed as seasonal collections and added to the catalogue.
+
+## Size packs
+Most styles are produced in size packs. Each product page shows what its pack contains.
+
+## Capacity and lead times
+Production capacity and lead times will be published here once verified. Please message our sales team for current information.`,
+`Женские и мужские модели разрабатываются сезонными коллекциями и добавляются в каталог.
+
+## Размерные серии
+Большинство моделей выпускается размерными сериями. Состав серии указан на странице товара.
+
+## Мощность и сроки
+Данные о мощности и сроках производства появятся здесь после проверки. Актуальную информацию уточняйте у менеджера.`,
+`تُطوَّر موديلاتنا النسائية والرجالية ضمن مجموعات موسمية وتُضاف إلى الكتالوج.
+
+## مجموعات المقاسات
+تُنتج معظم الموديلات بمجموعات مقاسات، ومحتوى كل مجموعة مكتوب في صفحة المنتج.
+
+## الطاقة والمدة
+ستُنشر الطاقة الإنتاجية ومدد التسليم هنا بعد التحقق منها. للمعلومات الحالية راسل مندوب المبيعات.`) },
+  { slug: "nasil-siparis-verilir", kind: "kurumsal", review: false, title: L("Nasıl Sipariş Verilir?", "How to Order", "Как заказать", "كيفية الطلب"), body: L(
+`Bu sitede ödeme alınmaz. Listenizi hazırlarsınız, satış temsilcimiz WhatsApp'ta siparişinizi tamamlar.
+
+## 1. Ürünleri seçin
+Kataloğu kategoriye, bedene, renge ya da model koduna göre inceleyin.
+
+## 2. Rengi ve seri adedini belirleyin
+Seri satılan ürünlerde bir seri, sayfada yazan bedenlerin tamamını içerir. Toplam ürün adedi otomatik hesaplanır.
+
+## 3. Sipariş listenize ekleyin
+Listeye istediğiniz kadar model ve renk ekleyebilirsiniz. Liste bu cihazda saklanır.
+
+## 4. Listeyi WhatsApp'a gönderin
+Model kodları, renkler ve adetler hazır mesaj olarak açılır. Uzun listeler için bağlantı oluşturulur.
+
+## 5. Onay
+Temsilcimiz fiyatı, stoğu ve teslimatı bildirir. **Sipariş, temsilcimizin onayıyla kesinleşir;** listeyi göndermek tek başına sipariş sayılmaz.`,
+`No payment is taken on this site. You prepare a list and our sales representative completes the order on WhatsApp.
+
+## 1. Choose products
+Browse the catalogue by category, size, colour or model code.
+
+## 2. Pick the colour and number of packs
+For products sold in packs, one pack contains every size shown on the page. The total number of pieces is calculated for you.
+
+## 3. Add to your order list
+Add as many styles and colours as you like. The list is kept on this device.
+
+## 4. Send the list on WhatsApp
+Model codes, colours and quantities open as a ready-made message. Long lists are sent as a link.
+
+## 5. Confirmation
+Our representative confirms price, stock and delivery. **An order is final only once our representative confirms it;** sending the list is not an order in itself.`,
+`Оплата на сайте не принимается. Вы готовите список, а менеджер оформляет заказ в WhatsApp.
+
+## 1. Выберите товары
+Смотрите каталог по категории, размеру, цвету или коду модели.
+
+## 2. Укажите цвет и количество серий
+Серия включает все размеры, указанные на странице. Общее количество изделий считается автоматически.
+
+## 3. Добавьте в список заказа
+Можно добавить сколько угодно моделей и цветов. Список хранится на этом устройстве.
+
+## 4. Отправьте список в WhatsApp
+Коды, цвета и количество откроются готовым сообщением. Длинные списки отправляются ссылкой.
+
+## 5. Подтверждение
+Менеджер сообщит цену, наличие и доставку. **Заказ считается оформленным только после подтверждения менеджера;** отправка списка сама по себе заказом не является.`,
+`لا يتم الدفع على هذا الموقع. تُعد قائمتك ويُكمل مندوب المبيعات طلبك عبر واتساب.
+
+## 1. اختر المنتجات
+تصفّح الكتالوج حسب الفئة أو المقاس أو اللون أو رمز الموديل.
+
+## 2. حدد اللون وعدد المجموعات
+تحتوي المجموعة الواحدة على كل المقاسات المكتوبة في الصفحة، ويُحسب إجمالي القطع تلقائيًا.
+
+## 3. أضف إلى قائمة الطلب
+يمكنك إضافة أي عدد من الموديلات والألوان. تُحفظ القائمة على هذا الجهاز.
+
+## 4. أرسل القائمة عبر واتساب
+تُفتح الرموز والألوان والكميات كرسالة جاهزة، وتُرسل القوائم الطويلة كرابط.
+
+## 5. التأكيد
+يخبرك المندوب بالسعر والمخزون والتسليم. **لا يصبح الطلب نهائيًا إلا بعد تأكيد المندوب؛** إرسال القائمة وحده ليس طلبًا.`) },
+  { slug: "sikca-sorulan-sorular", kind: "kurumsal", review: false, title: L("Sıkça Sorulan Sorular", "Frequently Asked Questions", "Частые вопросы", "الأسئلة الشائعة"), body: {}, faqs: [
+    { q: L("Fiyatları neden göremiyorum?", "Why can't I see prices?", "Почему не видно цен?", "لماذا لا أرى الأسعار؟"), a: L("Toptan fiyat adede ve modele göre değişir. Ürün üzerindeki WhatsApp düğmesiyle sorabilirsiniz.", "Wholesale prices depend on quantity and style. Use the WhatsApp button on a product to ask.", "Оптовая цена зависит от количества и модели. Спросите через кнопку WhatsApp у товара.", "يعتمد سعر الجملة على الكمية والموديل. اسأل عبر زر واتساب الموجود على المنتج.") },
+    { q: L("Seri ne demek?", "What is a size pack?", "Что такое серия?", "ما هي المجموعة؟"), a: L("Seri, bir modelin belirli bedenlerinin birlikte satılmasıdır. Örneğin S-M-L-XL serisi 4 üründür; 3 seri 12 ürün eder.", "A pack is a set of sizes of one style sold together. An S-M-L-XL pack is 4 pieces, so 3 packs are 12 pieces.", "Серия: набор размеров одной модели. Серия S-M-L-XL это 4 изделия, 3 серии это 12 изделий.", "المجموعة هي مقاسات موديل واحد تُباع معًا. مجموعة S-M-L-XL تساوي 4 قطع، و3 مجموعات تساوي 12 قطعة.") },
+    { q: L("Listeyi gönderince sipariş vermiş olur muyum?", "Is sending the list the same as ordering?", "Отправка списка это уже заказ?", "هل إرسال القائمة يعني أنني طلبت؟"), a: L("Hayır. Temsilcimiz fiyatı ve stoğu bildirir; sipariş karşılıklı onayla kesinleşir.", "No. Our representative confirms price and stock, and the order is final once both sides agree.", "Нет. Менеджер сообщит цену и наличие; заказ оформляется после взаимного подтверждения.", "لا. يخبرك المندوب بالسعر والمخزون، ويصبح الطلب نهائيًا بعد تأكيد الطرفين.") },
+    { q: L("Listem kaybolur mu?", "Will I lose my list?", "Пропадёт ли мой список?", "هل ستضيع قائمتي؟"), a: L("Liste bu cihazın tarayıcısında saklanır. Başka cihazda açmak için listeden paylaşım bağlantısı oluşturun.", "The list is stored in this browser. To open it on another device, create a share link from the list.", "Список хранится в этом браузере. Чтобы открыть его на другом устройстве, создайте ссылку.", "تُحفظ القائمة في هذا المتصفح. لفتحها على جهاز آخر أنشئ رابط مشاركة.") },
+    { q: L("Yurt dışına satış yapıyor musunuz?", "Do you sell internationally?", "Продаёте ли вы за рубеж?", "هل تبيعون إلى الخارج؟"), a: L("Yurt dışı talepleri için WhatsApp'tan ülkenizi ve ilgilendiğiniz modelleri yazın; temsilcimiz koşulları iletir.", "For international requests, tell us your country and the styles you want on WhatsApp and we will send the terms.", "Напишите в WhatsApp страну и нужные модели, и менеджер сообщит условия.", "اكتب لنا عبر واتساب بلدك والموديلات المطلوبة وسيرسل لك المندوب الشروط.") },
+  ] },
+  { slug: "iletisim", kind: "kurumsal", review: false, title: L("İletişim", "Contact", "Контакты", "اتصل بنا"), body: L("Toptan satış, ürün ve sipariş sorularınız için bize yazın.", "Write to us about wholesale, products or orders.", "Пишите нам по вопросам опта, товаров и заказов.", "راسلنا بخصوص الجملة والمنتجات والطلبات.") },
+  { slug: "iade-ve-toptan-satis-kosullari", kind: "yasal", review: true, title: L("İade ve Toptan Satış Koşulları", "Returns and Wholesale Terms", "Возврат и условия опта", "الإرجاع وشروط البيع بالجملة"), body: L(
+`Bu koşullar {unvan} ile toptan alım yapan işletmeler arasındaki satışlara uygulanır.
+
+## Sipariş ve fiyat
+Sitedeki ürünler teklif niteliğinde değildir. Fiyat, stok ve teslimat satış temsilcisi tarafından yazılı bildirilir; sipariş karşılıklı onayla kesinleşir.
+
+## Satış birimi
+Seri satılan ürünlerde seri bölünmez. En az sipariş miktarı ürün sayfasında yazar.
+
+## Kontrol ve ayıplı ürün
+Teslim aldığınız ürünleri kontrol edin. Eksik, yanlış ya da kusurlu ürünleri fotoğrafıyla birlikte satış temsilcinize bildirin.
+
+## İade
+İade ve değişim koşulları sipariş onayında yazılı olarak belirlenir.`,
+`These terms apply to sales between {unvan} and businesses buying wholesale.
+
+## Orders and prices
+Products on this site are not a binding offer. A sales representative confirms price, stock and delivery in writing, and an order is final once both sides agree.
+
+## Selling unit
+Size packs cannot be split. The minimum order quantity is shown on the product page.
+
+## Inspection and faults
+Check the goods when you receive them. Report missing, wrong or faulty items to your sales representative with photos.
+
+## Returns
+Return and exchange terms are set in writing when the order is confirmed.`,
+`Эти условия действуют для продаж между {unvan} и оптовыми покупателями.
+
+## Заказ и цена
+Товары на сайте не являются офертой. Цену, наличие и доставку письменно сообщает менеджер; заказ оформляется после взаимного подтверждения.
+
+## Единица продажи
+Серии не разбиваются. Минимальный заказ указан на странице товара.
+
+## Проверка и брак
+Проверьте товар при получении. О недостаче, ошибке или браке сообщите менеджеру с фотографиями.
+
+## Возврат
+Условия возврата и обмена письменно определяются при подтверждении заказа.`,
+`تسري هذه الشروط على المبيعات بين {unvan} والشركات المشترية بالجملة.
+
+## الطلب والسعر
+المنتجات المعروضة ليست عرضًا ملزمًا. يؤكد المندوب السعر والمخزون والتسليم كتابيًا، ويصبح الطلب نهائيًا بموافقة الطرفين.
+
+## وحدة البيع
+لا تُجزّأ مجموعات المقاسات. الحد الأدنى للطلب مكتوب في صفحة المنتج.
+
+## الفحص والعيوب
+افحص البضاعة عند الاستلام، وأبلغ المندوب بأي نقص أو خطأ أو عيب مع الصور.
+
+## الإرجاع
+تُحدد شروط الإرجاع والاستبدال كتابيًا عند تأكيد الطلب.`) },
+  { slug: "gizlilik-politikasi", kind: "yasal", review: true, title: L("Gizlilik Politikası", "Privacy Policy", "Политика конфиденциальности", "سياسة الخصوصية"), body: L(
+`Bu metin, sitemizi kullandığınızda hangi bilgilerin işlendiğini açıklar.
+
+## Sipariş listesi
+Listeniz tarayıcınızda saklanır. Paylaşım bağlantısı oluşturursanız listedeki ürünler sunucumuza kaydedilir ve 90 gün sonra bağlantı kapanır. Listeye ad ya da telefon eklenmez.
+
+## Ziyaret istatistikleri
+Hangi ürünlerin görüntülendiğini, ülkeyi, dili ve geldiğiniz siteyi sayarız. IP adresinizi saklamayız; ziyaretçileri ayırmak için her gün değişen bir özet kullanırız.
+
+## Google araçları
+Google Analytics yalnızca çerez tercihlerinde izin verirseniz çalışır.
+
+## WhatsApp ve Telegram
+Bu bağlantılara dokunduğunuzda ilgili uygulamanın gizlilik koşulları geçerli olur.
+
+## Bize ulaşın
+{unvan}, {adres}. E-posta: {eposta}`,
+`This text explains what information is processed when you use our site.
+
+## Order list
+Your list is stored in your browser. If you create a share link, the products in the list are saved on our server and the link closes after 90 days. No name or phone number is added to the list.
+
+## Visit statistics
+We count which products are viewed, the country, the language and the referring site. We do not store your IP address; visitors are told apart with a digest that changes every day.
+
+## Google tools
+Google Analytics runs only if you allow it in the cookie preferences.
+
+## WhatsApp and Telegram
+When you tap these links, the privacy terms of those apps apply.
+
+## Contact us
+{unvan}, {adres}. Email: {eposta}`,
+`Здесь описано, какие данные обрабатываются при использовании сайта.
+
+## Список заказа
+Список хранится в вашем браузере. Если вы создаёте ссылку, товары из списка сохраняются на сервере, а ссылка закрывается через 90 дней. Имя и телефон не добавляются.
+
+## Статистика посещений
+Мы считаем просмотры товаров, страну, язык и сайт перехода. IP-адрес не хранится; посетители различаются по ежедневно меняющемуся хешу.
+
+## Инструменты Google
+Google Analytics работает только с вашего согласия в настройках cookie.
+
+## WhatsApp и Telegram
+При переходе по этим ссылкам действуют условия соответствующих приложений.
+
+## Контакты
+{unvan}, {adres}. Эл. почта: {eposta}`,
+`يوضح هذا النص المعلومات التي تُعالج عند استخدام موقعنا.
+
+## قائمة الطلب
+تُحفظ قائمتك في متصفحك. إذا أنشأت رابط مشاركة تُحفظ المنتجات على خادمنا ويُغلق الرابط بعد 90 يومًا. لا يُضاف اسم أو هاتف إلى القائمة.
+
+## إحصاءات الزيارة
+نحصي المنتجات المشاهدة والبلد واللغة والموقع المُحيل. لا نخزن عنوان IP، ونميّز الزوار ببصمة تتغير يوميًا.
+
+## أدوات Google
+يعمل Google Analytics فقط إذا سمحت بذلك في تفضيلات ملفات الارتباط.
+
+## واتساب وتيليغرام
+عند فتح هذه الروابط تسري شروط خصوصية التطبيق المعني.
+
+## تواصل معنا
+{unvan}، {adres}. البريد: {eposta}`) },
+  { slug: "cerez-politikasi", kind: "yasal", review: true, title: L("Çerez Politikası", "Cookie Policy", "Политика cookie", "سياسة ملفات الارتباط"), body: L(
+`## Zorunlu kayıtlar
+Sipariş listeniz ve çerez tercihiniz tarayıcınızda saklanır. Site bunlar olmadan doğru çalışmaz.
+
+## Analitik
+İzin verirseniz Google Analytics, sayfaların nasıl kullanıldığını ölçer.
+
+## Pazarlama
+İzin verirseniz Google etiketleri reklamların sonucunu ölçmek için kullanılabilir.
+
+Tercihinizi sayfanın altındaki "Çerez tercihleri" bağlantısından istediğiniz an değiştirebilirsiniz.`,
+`## Essential storage
+Your order list and cookie choice are stored in your browser. The site does not work properly without them.
+
+## Analytics
+If you allow it, Google Analytics measures how pages are used.
+
+## Marketing
+If you allow it, Google tags may be used to measure the results of advertising.
+
+You can change your choice at any time with the "Cookie preferences" link at the bottom of the page.`,
+`## Необходимые данные
+Список заказа и выбор cookie хранятся в браузере. Без них сайт не работает правильно.
+
+## Аналитика
+С вашего согласия Google Analytics измеряет использование страниц.
+
+## Маркетинг
+С вашего согласия теги Google могут измерять результаты рекламы.
+
+Изменить выбор можно в любой момент по ссылке «Настройки cookie» внизу страницы.`,
+`## التخزين الضروري
+تُحفظ قائمة طلبك واختيارك لملفات الارتباط في متصفحك، ولا يعمل الموقع جيدًا بدونها.
+
+## التحليلات
+إذا سمحت، يقيس Google Analytics كيفية استخدام الصفحات.
+
+## التسويق
+إذا سمحت، قد تُستخدم علامات Google لقياس نتائج الإعلانات.
+
+يمكنك تغيير اختيارك في أي وقت من رابط "تفضيلات ملفات الارتباط" أسفل الصفحة.`) },
+  { slug: "kvkk-aydinlatma-metni", kind: "yasal", review: true, title: L("KVKK Aydınlatma Metni", "Data Protection Notice (KVKK)", "Уведомление о защите данных (KVKK)", "إشعار حماية البيانات (KVKK)"), body: L(
+`6698 sayılı Kişisel Verilerin Korunması Kanunu uyarınca veri sorumlusu {unvan}'dır.
+
+## İşlenen veriler ve amaç
+WhatsApp, telefon ya da e-posta ile yazdığınızda paylaştığınız ad, iletişim, işletme ve sipariş bilgileri; talebinizi yanıtlamak, sipariş ve teslimat sürecini yürütmek için işlenir.
+
+## Hukuki sebep
+Sözleşmenin kurulması ve ifası, hukuki yükümlülükler ve meşru menfaat. Analitik ve pazarlama çerezleri açık rızanıza dayanır.
+
+## Aktarım
+Veriler; kargo, muhasebe ve barındırma hizmeti sağlayıcılarıyla, işin gerektirdiği kadar paylaşılır.
+
+## Haklarınız
+Kanunun 11. maddesindeki haklarınız için {eposta} adresine ya da {adres} adresine başvurabilirsiniz.`,
+`Under Turkish Law No. 6698 on the Protection of Personal Data, the data controller is {unvan}.
+
+## Data and purpose
+When you write to us by WhatsApp, phone or email, the name, contact, business and order details you share are processed to answer your request and to handle the order and delivery.
+
+## Legal basis
+Forming and performing a contract, legal obligations and legitimate interest. Analytics and marketing cookies rely on your consent.
+
+## Sharing
+Data is shared with delivery, accounting and hosting providers only as far as the work requires.
+
+## Your rights
+To use your rights under Article 11 of the law, write to {eposta} or {adres}.`,
+`Согласно закону Турции № 6698 о защите персональных данных оператором данных является {unvan}.
+
+## Данные и цель
+Имя, контакты, сведения о компании и заказе, которые вы сообщаете в WhatsApp, по телефону или почте, обрабатываются для ответа, оформления и доставки заказа.
+
+## Правовое основание
+Заключение и исполнение договора, требования закона, законный интерес. Аналитические и маркетинговые cookie основаны на согласии.
+
+## Передача
+Данные передаются службам доставки, бухгалтерии и хостинга только в необходимом объёме.
+
+## Ваши права
+Чтобы воспользоваться правами по статье 11 закона, напишите на {eposta} или по адресу {adres}.`,
+`وفقًا للقانون التركي رقم 6698 لحماية البيانات الشخصية، المسؤول عن البيانات هو {unvan}.
+
+## البيانات والغرض
+تُعالج بيانات الاسم والاتصال والعمل والطلب التي تشاركها عبر واتساب أو الهاتف أو البريد للرد عليك وتنفيذ الطلب والتسليم.
+
+## الأساس القانوني
+إبرام العقد وتنفيذه، والالتزامات القانونية، والمصلحة المشروعة. تعتمد ملفات التحليلات والتسويق على موافقتك.
+
+## المشاركة
+تُشارك البيانات مع مزودي الشحن والمحاسبة والاستضافة بالقدر اللازم فقط.
+
+## حقوقك
+لممارسة حقوقك بموجب المادة 11 راسل {eposta} أو {adres}.`) },
+];

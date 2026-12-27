@@ -1,0 +1,18 @@
+@AGENTS.md
+
+# Fhelia B2B çalışma kuralları
+
+- Bu proje Fhelia'nın toptan (B2B) sitesidir. Perakende mağaza ayrı bir projedir (`fhelia`): reposuna, Vercel projesine ve veritabanına buradan değişiklik yapılmaz.
+- GitHub reposu, Vercel projesi ve Neon projesi aynı adı taşır: `fhelia-b2b`.
+- Kullanıcıyla ve arayüzde Türkçe konuşulur. Yollar ve commit mesajları da Türkçedir (`/urunler`, `/iletisim`).
+- Gizli değerler (veritabanı adresi, API anahtarı) koda, commit'e ya da sohbete yazılmaz; Vercel ortam değişkenlerinde durur.
+- Sitede fiyat gösterilmez, ödeme alınmaz. Fiyat ve onay WhatsApp'tan verilir; WhatsApp'a geçiş satış olarak kaydedilmez.
+- Stok, toplam adet ve yetki her zaman sunucuda hesaplanır; tarayıcıdan gelen değere güvenilmez.
+- Tablo değişikliği: `src/lib/db/schema.ts` düzenlenir, `npm run db:degisiklik` çalıştırılır, oluşan dosya da kaydedilir.
+- Göndermeden önce: `npm run lint`, `npm run typecheck`, `npm run build`.
+- `main` canlı sitedir. Yayından sonra `/api/saglik` denetlenir.
+- Müşteriye görünen her metin dört dilde yazılır (`tr`, `en`, `ru`, `ar`); Arapça sağdan soladır.
+- Doğrulanmamış şirket bilgisi (kapasite, teslim süresi, ihracat ülkeleri, geçmiş) yayına yazılmaz.
+- Panelden yazılan içerikten sonra önbellek `run()` ile yenilenir (`src/lib/admin/run.ts`).
+- Drizzle alt sorgularında dış tablonun adı elle yazılır (`"products"."id"`); yoksa sütun alt sorgunun kendi `id` alanına bağlanır.
+- Site bilgisayarda ve telefonda ayrı ayrı denenir.
