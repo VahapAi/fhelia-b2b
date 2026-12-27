@@ -4,12 +4,12 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button, ButtonA } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icons";
-import { bulkProducts, copyProduct, saveProduct } from "@/lib/admin/actions/catalog";
+import { bulkProducts, copyProduct, retranslateProduct, saveProduct } from "@/lib/admin/actions/catalog";
 import type { ProductInput } from "@/lib/admin/schemas";
 import { slugify, type L10n } from "@/lib/i18n/config";
 import { packLabel, unitPieces } from "@/lib/pack";
 import { Drop, MediaPicker, useUpload, type Media } from "./media";
-import { Confirm, Field, input, L10nField, LangScope, LangTabs, Num, Panel, Select, Sortable, Switch, Text, useLeaveGuard, useRun } from "./ui";
+import { Confirm, Field, input, notify, L10nField, LangScope, LangTabs, Num, Panel, Select, Sortable, Switch, Text, useLeaveGuard, useRun } from "./ui";
 
 export type Options = { categories: { id: number; label: string }[]; colors: { id: number; name: L10n; hex: string }[]; collections: { id: number; name: L10n }[] };
 export const STATUS: [string, string][] = [["taslak", "Taslak"], ["yayinda", "Yayında"], ["arsiv", "Arşiv"]];
@@ -24,7 +24,14 @@ export function ProductForm({ initial, options: o, canEdit }: { initial: Product
   useLeaveGuard(dirty && canEdit);
   const addImages = (m: Media[]) => setP((x) => ({ ...x, images: [...x.images, ...m.filter((n) => !x.images.some((i) => i.url === n.url)).map((n) => ({ url: n.url, colorId: x.colors.length === 1 ? x.colors[0].colorId : null }))] }));
   const { left, upload } = useUpload(addImages), color = (id: number | null) => o.colors.find((c) => c.id === id);
-  const save = (status = p.status) => exec(() => saveProduct({ ...p, status }), status === "yayinda" ? "Kaydedildi ve sitede yayında." : "Kaydedildi.", (r) => { const next = { ...p, status, id: r.id, slug: r.slug }; setP(next); setSaved(JSON.stringify(next)); if (!p.id) router.replace(`/admin/urunler/${r.id}`); });
+  /** Kayıt sürerken yazılanlar silinmez: yalnızca o sırada değişmemiş alanlar sunucudan gelenle yenilenir. */
+  const merge = (v: Partial<ProductInput>) => { setP((x) => ({ ...x, ...Object.fromEntries(Object.entries(v).filter(([k]) => x[k as "slug"] === p[k as "slug"])) })); setSaved(JSON.stringify({ ...p, ...v })); };
+  const save = (status = p.status) => exec(() => saveProduct({ ...p, status }), undefined, (r) => {
+    merge({ status, id: r.id, slug: r.slug, ...r.texts });
+    notify(`${status === "yayinda" ? "Kaydedildi ve sitede yayında." : "Kaydedildi."}${r.state === "tamam" ? " Diğer dillere çevrildi." : ""}`);
+    if (r.state === "eksik") notify("Çeviri tamamlanamadı. Ürün kayıtlı; eksik dillerde Türkçesi görünür. Ürün listesinden yeniden deneyebilirsiniz.", true);
+    if (!p.id) router.replace(`/admin/urunler/${r.id}`);
+  });
   const addSize = (list: string[]) => set({ pack: [...p.pack, ...list.filter((s) => s && !p.pack.some((x) => x.size.toLowerCase() === s.toLowerCase())).map((s) => ({ size: s, qty: 1 }))] });
   return (
     <LangScope>
@@ -32,6 +39,7 @@ export function ProductForm({ initial, options: o, canEdit }: { initial: Product
         <div className="min-w-0 space-y-5">
           <Panel title="Ürün bilgisi" aside={<LangTabs values={[p.name, p.description, p.fabric, p.care]} />}>
             <div className="space-y-4"><L10nField label="Ürün adı" value={p.name} onChange={(name) => set({ name })} /><L10nField label="Açıklama" rows={4} value={p.description} onChange={(description) => set({ description })} /><div className="grid gap-4 md:grid-cols-2"><L10nField label="Kumaş içeriği" rows={2} value={p.fabric} onChange={(fabric) => set({ fabric })} /><L10nField label="Yıkama talimatı" rows={2} value={p.care} onChange={(care) => set({ care })} /></div></div>
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4"><p className="min-w-0 flex-1 text-xs text-soft">Yalnızca Türkçe yazmanız yeterli. Boş diller kaydederken çevrilir, Türkçeyi değiştirince yenilenir. Elle yazdığınız çeviri değişmez.</p>{p.id && canEdit && <Confirm kind="quiet" title="Çeviriler yenilensin mi?" text="İngilizce, Rusça ve Arapça metinler Türkçeden yeniden yazılır. Elle yazdığınız çeviriler de değişir." yes="Yenile" disabled={busy || dirty} onYes={() => exec(() => retranslateProduct(p.id!), "Çeviriler yenilendi.", merge)}>Yeniden çevir</Confirm>}</div>
           </Panel>
           <Panel title="Görseller" aside={<span className="text-xs text-soft">İlk görsel kapaktır</span>}>
             {canEdit && <Drop onFiles={upload} left={left}><Button kind="quiet" size="s" onClick={() => setPicker(true)}>Kütüphaneden seç</Button></Drop>}

@@ -3,6 +3,7 @@ import { and, eq, inArray, notInArray, sql } from "drizzle-orm";
 import { z } from "zod";
 import * as s from "@/lib/db/schema";
 import { slugify } from "@/lib/i18n/config";
+import { autoTranslate, nextPending, type Cursor, type TextMap } from "../auto-translate";
 import { chain, freeSlug, reindex } from "../products";
 import { refresh, run, UserError } from "../run";
 import { id, zBulk, zCategory, zCollection, zColor, zProduct, type BulkInput, type CategoryInput, type CollectionInput, type ColorInput, type ProductInput } from "../schemas";
@@ -26,7 +27,27 @@ export async function saveProduct(input: ProductInput) {
     await reindex(d, [productId]);
     return { id: productId, slug };
   }));
+  if (!r.ok) return r;
+  // Kayıt tamamlandıktan sonra çevrilir: çeviri aksarsa ürün Türkçe olarak kayıtlı kalır
+  const { state, texts } = await autoTranslate("urun", r.data.id);
+  refresh();
+  return { ok: true as const, data: { ...r.data, state, texts } };
+}
+/** Elle yazılanlar da dahil bütün dilleri Türkçeden yeniden yazar. */
+export async function retranslateProduct(input: number) {
+  const r = await run("editor", id, input, async (pid): Promise<TextMap> => {
+    const { state, texts } = await autoTranslate("urun", pid, true);
+    if (state === "eksik") throw new UserError("Çeviri tamamlanamadı. Biraz sonra yeniden deneyin.");
+    return texts;
+  });
   if (r.ok) refresh();
+  return r;
+}
+const zCursor = z.object({ kind: z.number().int().min(0).max(9), id: z.number().int().min(0) });
+/** Çevirisi eksik kayıtların sıradaki bölümünü çevirir; panel, imleç bitene kadar yeniden çağırır. */
+export async function translateNext(input: Cursor) {
+  const r = await run("editor", zCursor, input, (c, d) => nextPending(d, c));
+  if (r.ok && r.data.done) refresh();
   return r;
 }
 export async function copyProduct(input: number) {
@@ -87,7 +108,7 @@ export async function saveCategory(input: CategoryInput) {
     if (cid) await reindex(d);
     return out;
   });
-  if (r.ok) refresh();
+  if (r.ok) { await autoTranslate("kategori", r.data); refresh(); }
   return r;
 }
 export async function deleteCategory(input: number) {
@@ -119,8 +140,10 @@ export async function saveCollection(input: CollectionInput) {
     if (productIds.length) await d.insert(s.collectionProducts).values([...new Set(productIds)].map((productId, position) => ({ collectionId: out, productId, position })));
     return out;
   }));
-  if (r.ok) refresh();
-  return r;
+  if (!r.ok) return r;
+  const { texts } = await autoTranslate("koleksiyon", r.data);
+  refresh();
+  return { ok: true as const, data: { id: r.data, texts } };
 }
 export async function deleteCollection(input: number) {
   const r = await run("editor", id, input, async (cid, d) => { await d.delete(s.collections).where(eq(s.collections.id, cid)); });
@@ -134,7 +157,7 @@ export async function saveColor(input: ColorInput) {
     if (!slug) throw new UserError("Renk adını Latin harfleriyle yazın.");
     return (await d.insert(s.colors).values({ slug, name: c.name, hex: c.hex, position: (await d.select({ n: sql<number>`count(*)::int` }).from(s.colors))[0].n }).returning({ id: s.colors.id }))[0].id;
   });
-  if (r.ok) refresh();
+  if (r.ok) { await autoTranslate("renk", r.data); refresh(); }
   return r;
 }
 export async function deleteColor(input: number) {

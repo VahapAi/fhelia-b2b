@@ -15,6 +15,13 @@
       "when": 1798398460452,
       "tag": "0001_adet_satis",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798401115723,
+      "tag": "0002_otomatik_ceviri",
+      "breakpoints": true
     }
   ]
 }

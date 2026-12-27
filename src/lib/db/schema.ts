@@ -6,29 +6,31 @@ import type { L10n } from "../i18n/config.ts";
 import type { Faq, ListItem, PackItem, Role, SaleUnit, Season, Status } from "../types.ts";
 
 const l10n = (name: string) => jsonb(name).$type<L10n>().notNull().default({});
+/** Makinenin son çevirisi ve çevirdiği Türkçe metin (alan → diller). Bundan farklı duran çeviri elle yazılmıştır, otomatik değişmez. */
+const auto = () => jsonb("auto").$type<Record<string, L10n>>().notNull().default({});
 const created = () => timestamp("created_at", { withTimezone: true }).notNull().defaultNow();
 const updated = () => timestamp("updated_at", { withTimezone: true }).notNull().defaultNow();
 
 export const colors = pgTable("colors", {
-  id: serial("id").primaryKey(), slug: text("slug").notNull().unique(), name: l10n("name"), hex: text("hex").notNull(), position: integer("position").notNull().default(0),
+  id: serial("id").primaryKey(), slug: text("slug").notNull().unique(), name: l10n("name"), hex: text("hex").notNull(), position: integer("position").notNull().default(0), auto: auto(),
 }).enableRLS();
 
 export const categories = pgTable("categories", {
   id: serial("id").primaryKey(), parentId: integer("parent_id").references((): AnyPgColumn => categories.id, { onDelete: "restrict" }),
   slug: text("slug").notNull(), name: l10n("name"), intro: l10n("intro"), image: text("image").notNull().default(""),
-  seoTitle: l10n("seo_title"), seoDescription: l10n("seo_description"), position: integer("position").notNull().default(0), visible: boolean("visible").notNull().default(true),
+  seoTitle: l10n("seo_title"), seoDescription: l10n("seo_description"), position: integer("position").notNull().default(0), visible: boolean("visible").notNull().default(true), auto: auto(),
 }, (t) => [unique("categories_parent_slug").on(t.parentId, t.slug).nullsNotDistinct()]).enableRLS();
 
 export const collections = pgTable("collections", {
   id: serial("id").primaryKey(), slug: text("slug").notNull().unique(), name: l10n("name"), intro: l10n("intro"), image: text("image").notNull().default(""),
-  seoTitle: l10n("seo_title"), seoDescription: l10n("seo_description"), position: integer("position").notNull().default(0), visible: boolean("visible").notNull().default(true),
+  seoTitle: l10n("seo_title"), seoDescription: l10n("seo_description"), position: integer("position").notNull().default(0), visible: boolean("visible").notNull().default(true), auto: auto(),
 }).enableRLS();
 
 export const products = pgTable("products", {
   id: serial("id").primaryKey(), slug: text("slug").notNull().unique(), code: text("code").notNull().unique(),
   categoryId: integer("category_id").notNull().references(() => categories.id, { onDelete: "restrict" }),
   status: text("status").$type<Status>().notNull().default("taslak"), season: text("season").$type<Season>().notNull().default("dort-mevsim"),
-  name: l10n("name"), description: l10n("description"), fabric: l10n("fabric"), care: l10n("care"), seoTitle: l10n("seo_title"), seoDescription: l10n("seo_description"),
+  name: l10n("name"), description: l10n("description"), fabric: l10n("fabric"), care: l10n("care"), seoTitle: l10n("seo_title"), seoDescription: l10n("seo_description"), auto: auto(),
   keywords: text("keywords").notNull().default(""), searchText: text("search_text").notNull().default(""),
   saleUnit: text("sale_unit").$type<SaleUnit>().notNull().default("adet"), pack: jsonb("pack").$type<PackItem[]>().notNull().default([]), minOrder: integer("min_order").notNull().default(1),
   madeToOrder: boolean("made_to_order").notNull().default(false), newMode: text("new_mode").$type<"oto" | "evet" | "hayir">().notNull().default("oto"),

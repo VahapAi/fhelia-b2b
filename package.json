@@ -16,6 +16,7 @@
     "@electric-sql/pglite": "^0.6.4",
     "@vercel/blob": "^3.0.1",
     "@vercel/functions": "^4.0.8",
+    "@vercel/oidc": "^6.0.8",
     "drizzle-orm": "^0.45.4",
     "next": "16.5.3",
     "pg": "^8.23.1",
