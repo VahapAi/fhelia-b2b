@@ -1,5 +1,5 @@
 "use client";
-import { useRouter } from "next/navigation";
+import { unstable_rethrow, useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useId, useRef, useState, useSyncExternalStore, useTransition, type ComponentProps, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icons";
@@ -20,12 +20,12 @@ export function Notes() {
   const list = useSyncExternalStore(sub, () => notes, () => NONE);
   return <div aria-live="polite" className="pointer-events-none fixed inset-x-4 bottom-4 z-80 flex flex-col items-center gap-2">{list.map((n) => <p key={n.id} role={n.bad ? "alert" : "status"} className={`pointer-events-auto max-w-lg px-4 py-3 text-sm font-semibold text-white ${n.bad ? "bg-danger" : "bg-ink"}`}>{n.text}</p>)}</div>;
 }
-/** Sunucu işlemini çalıştırır, sonucu bildirir. Bağlantı koparsa da kullanıcı bilgilendirilir. */
+/** Sunucu işlemini çalıştırır, sonucu bildirir. Bağlantı koparsa da kullanıcı bilgilendirilir; sunucunun yönlendirmesi hata sayılmaz. */
 export function useRun() {
   const [busy, start] = useTransition(), router = useRouter();
   const exec = useCallback(<T,>(fn: () => Promise<Result<T>>, ok?: string, then?: (data: T) => void) => start(async () => {
     let r: Result<T>;
-    try { r = await fn(); } catch { return notify("Bağlantı kurulamadı. Yazdıklarınız duruyor, yeniden deneyin.", true); }
+    try { r = await fn(); } catch (e) { unstable_rethrow(e); return notify("Bağlantı kurulamadı. Yazdıklarınız duruyor, yeniden deneyin.", true); }
     if (!r) return; // giriş sayfasına yönlendirildi
     if (!r.ok) return notify(r.error, true);
     if (ok) notify(ok);
