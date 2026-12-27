@@ -1,10 +1,10 @@
 "use client";
-import { useId, useState } from "react";
+import { useState } from "react";
 import { Button, ButtonA } from "@/components/ui/button";
 import { Icon, WaIcon } from "@/components/ui/icons";
 import { Sheet } from "@/components/ui/sheet";
 import { fill, pick } from "@/lib/i18n/config";
-import { packLabel, unitPieces } from "@/lib/pack";
+import { packLabel, sizeText, unitPieces } from "@/lib/pack";
 import { track } from "@/lib/track";
 import type { Card, CardColor } from "@/lib/types";
 import { productMessage, waUrl } from "@/lib/whatsapp";
@@ -13,15 +13,19 @@ import { useShop } from "./context";
 import { addItems, makeItem, setListOpen } from "./list-store";
 import { Stepper } from "./stepper";
 
-/** Ürünün renk, beden ve adet seçimi. Kart penceresi ve ürün sayfası aynı kuralları kullanır. */
+type Qty = Record<string, Record<string, number>>;
+/** Ürünün renk, beden ve adet seçimi. Kart penceresi ve ürün sayfası aynı kuralları kullanır.
+ *  Adet satışta her rengin her bedeni için ayrı adet tutulur; renk değişince önceki rengin adetleri kaybolmaz. */
 export function useChoice(p: Card, initial = "") {
-  const only = p.colors.length === 1 ? p.colors[0].slug : "";
-  const [color, setColor] = useState(initial || only), [size, setSize] = useState(""), [units, setUnits] = useState(p.minOrder), [missing, setMissing] = useState(false);
+  const only = p.colors.length === 1 ? p.colors[0].slug : "", byPiece = p.saleUnit === "adet";
+  const [color, setColor] = useState(initial || only), [qty, setQty] = useState<Qty>({}), [units, setUnits] = useState(p.minOrder), [missing, setMissing] = useState(false);
   const chosen = p.colors.find((c) => c.slug === color);
-  const needsSize = p.saleUnit === "adet" && p.pack.length > 1;
-  const chooseColor = (slug: string) => { setColor(slug); setMissing(false); if (p.colors.find((c) => c.slug === slug)?.soldOutSizes.includes(size)) setSize(""); };
-  const ready = !!chosen && (!needsSize || !!size), soldOut = chosen?.stock === "tukendi";
-  return { p, color, chosen, size, units, missing, needsSize, ready, soldOut, chooseColor, setSize: (s: string) => { setSize(s); setMissing(false); }, setUnits, ask: () => setMissing(true), pieces: units * unitPieces(p.saleUnit, p.pack) };
+  const picks = byPiece ? p.colors.map((c) => ({ slug: c.slug, color: c.name, list: p.pack.map((x) => ({ size: x.size, units: qty[c.slug]?.[x.size] ?? 0 })).filter((x) => x.units > 0) })).filter((c) => c.list.length) : [];
+  const pieces = byPiece ? picks.flatMap((c) => c.list).reduce((n, x) => n + x.units, 0) : units * unitPieces(p.saleUnit, p.pack);
+  const ready = byPiece ? pieces >= Math.max(1, p.minOrder) : !!chosen, soldOut = chosen?.stock === "tukendi" && !picks.length;
+  const setSize = (size: string, n: number) => { if (!chosen) return setMissing(true); setMissing(false); setQty((q) => ({ ...q, [color]: { ...q[color], [size]: n } })); };
+  const items = () => (byPiece ? picks.flatMap((c) => c.list.map((x) => makeItem(p, c.slug, x.size, x.units))) : [makeItem(p, color, "", units)]);
+  return { p, color, chosen, qty: qty[color] ?? {}, picks, units, missing, byPiece, ready, soldOut, pieces, items, setSize, setUnits, chooseColor: (slug: string) => { setColor(slug); setMissing(false); }, ask: () => setMissing(true), reset: () => setQty({}) };
 }
 export type Choice = ReturnType<typeof useChoice>;
 
@@ -44,21 +48,22 @@ export function Swatches({ colors, value, onChange, size = "l" }: { colors: Card
 }
 
 export function ChoiceFields({ c }: { c: Choice }) {
-  const { lang, t } = useShop(), { p } = c, id = useId();
+  const { lang, t } = useShop(), { p } = c;
   return (
     <div className="space-y-6">
       <div>
         <p className="mb-2.5 text-sm"><span className="font-semibold">{t.color}:</span> {c.chosen ? pick(c.chosen.name, lang) : <span className="text-soft">{t.chooseColor}</span>}{c.chosen && c.chosen.stock !== "stokta" && c.chosen.stock !== "sor" && <StockText stock={c.chosen.stock} t={t} className="ms-3 text-xs" />}</p>
         <Swatches colors={p.colors} value={c.color} onChange={c.chooseColor} />
       </div>
-      {p.saleUnit === "adet" ? (
+      {c.byPiece ? (
         <div>
-          <p className="mb-2.5 text-sm"><span className="font-semibold">{t.size}:</span> {c.size || <span className="text-soft">{t.chooseSize}</span>}</p>
-          <div className="flex flex-wrap gap-2" role="group" aria-label={t.sizes}>
-            {p.pack.map((x) => (
-              <button key={x.size} type="button" aria-pressed={c.size === x.size} disabled={c.chosen?.soldOutSizes.includes(x.size)} onClick={() => c.setSize(x.size)} className={`min-h-11 min-w-12 border px-3 text-sm font-semibold disabled:text-soft disabled:line-through ${c.size === x.size ? "border-ink bg-ink text-paper" : "border-line bg-white hover:border-ink"}`}>{x.size}</button>
-            ))}
-          </div>
+          <p className="text-sm font-semibold">{t.sizeQty}</p>
+          <ul className="mt-1 grid sm:grid-cols-2 sm:gap-x-8" aria-label={t.sizes}>
+            {p.pack.map((x) => {
+              const off = c.chosen?.stock === "tukendi" || !!c.chosen?.soldOutSizes.includes(x.size);
+              return <li key={x.size} className="flex items-center justify-between gap-3 border-b border-line py-2"><bdi className={`text-sm font-semibold ${off ? "text-soft line-through" : ""}`}>{x.size}</bdi><Stepper value={c.qty[x.size] ?? 0} min={0} disabled={off} onChange={(n) => c.setSize(x.size, n)} label={`${t.pieces}: ${x.size}`} /></li>;
+            })}
+          </ul>
         </div>
       ) : (
         <div>
@@ -67,14 +72,13 @@ export function ChoiceFields({ c }: { c: Choice }) {
         </div>
       )}
       <div className="flex flex-wrap items-end gap-x-6 gap-y-3">
-        <div>
-          <p className="mb-2.5 text-sm font-semibold" id={id}>{p.saleUnit === "seri" ? t.packs : t.pieces}</p>
-          <Stepper value={c.units} min={p.minOrder} onChange={c.setUnits} label={p.saleUnit === "seri" ? t.packs : t.pieces} />
-        </div>
+        {!c.byPiece && <div><p className="mb-2.5 text-sm font-semibold">{t.packs}</p><Stepper value={c.units} min={p.minOrder} onChange={c.setUnits} label={t.packs} /></div>}
         <p className="pb-2.5 text-sm text-soft" aria-live="polite">{t.totalPieces}: <strong className="text-lg text-ink tabular-nums">{c.pieces}</strong></p>
       </div>
+      {/* Birden çok renge adet yazıldıysa hepsi burada özetlenir */}
+      {c.picks.length > 1 && <ul className="!mt-2 space-y-1 text-sm">{c.picks.map((x) => <li key={x.slug}><span className="font-semibold">{pick(x.color, lang)}</span> <bdi className="text-soft">{sizeText(x.list)}</bdi></li>)}</ul>}
       {p.minOrder > 1 && <p className="!mt-3 text-xs text-soft">{t.minOrder}: {p.minOrder} {t[`unit_${p.saleUnit}`]}</p>}
-      <p role="alert" className={`!mt-3 text-sm font-semibold text-danger ${c.missing ? "" : "hidden"}`}>{c.missing && (!c.chosen ? t.chooseColor : t.chooseSize)}</p>
+      <p role="alert" className={`!mt-3 text-sm font-semibold text-danger ${c.missing ? "" : "hidden"}`}>{c.missing && (!c.chosen && !c.picks.length ? t.chooseColor : c.pieces ? `${t.minOrder}: ${p.minOrder} ${t.unit_adet}` : t.enterQty)}</p>
       {c.soldOut && <p className="!mt-3 text-sm text-soft">{t.soldOutNote}</p>}
     </div>
   );
@@ -82,10 +86,11 @@ export function ChoiceFields({ c }: { c: Choice }) {
 
 export function ChoiceActions({ c, onAdded, compact }: { c: Choice; onAdded?: () => void; compact?: boolean }) {
   const { lang, t, wa } = useShop(), [added, setAdded] = useState(false);
-  const message = productMessage({ lang, t, wa }, "order", c.p, { color: c.chosen?.name, size: c.size, units: c.units });
+  const message = productMessage({ lang, t, wa }, "order", c.p, { color: c.chosen?.name, units: c.units, sizes: c.picks });
   const add = () => {
     if (!c.ready) return c.ask();
-    addItems([makeItem(c.p, c.color, c.size, c.units)]);
+    addItems(c.items());
+    c.reset();
     setAdded(true); setTimeout(() => setAdded(false), 1800);
     onAdded?.();
   };
@@ -93,7 +98,7 @@ export function ChoiceActions({ c, onAdded, compact }: { c: Choice; onAdded?: ()
     <div className={compact ? "grid grid-cols-[1fr_auto] gap-2" : "grid gap-2.5"}>
       {c.soldOut
         ? <Button size="l" disabled className="w-full"><span>{t.stock_tukendi}</span></Button>
-        : <ButtonA kind="wa" size={compact ? "m" : "l"} href={waUrl(wa.number, message)} target="_blank" rel="noopener" onClick={(e) => { if (!c.ready) { e.preventDefault(); c.ask(); return; } track("whatsapp_order_click", { item_id: c.p.code, item_variant: c.color, quantity: c.units }, c.p.id); }}><WaIcon />{t.orderWa}</ButtonA>}
+        : <ButtonA kind="wa" size={compact ? "m" : "l"} href={waUrl(wa.number, message)} target="_blank" rel="noopener" onClick={(e) => { if (!c.ready) { e.preventDefault(); c.ask(); return; } track("whatsapp_order_click", { item_id: c.p.code, item_variant: c.color, quantity: c.pieces }, c.p.id); }}><WaIcon />{t.orderWa}</ButtonA>}
       <Button kind="ink" size={compact ? "m" : "l"} onClick={add} disabled={c.soldOut} aria-label={compact ? t.addList : undefined} className={compact ? "!px-4" : ""}><Icon name={added ? "check" : "listAdd"} />{!compact && (added ? t.added : t.addList)}</Button>
       <span role="status" className="sr-only">{added ? t.added : ""}</span>
     </div>

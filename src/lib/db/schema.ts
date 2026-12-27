@@ -30,7 +30,7 @@ export const products = pgTable("products", {
   status: text("status").$type<Status>().notNull().default("taslak"), season: text("season").$type<Season>().notNull().default("dort-mevsim"),
   name: l10n("name"), description: l10n("description"), fabric: l10n("fabric"), care: l10n("care"), seoTitle: l10n("seo_title"), seoDescription: l10n("seo_description"),
   keywords: text("keywords").notNull().default(""), searchText: text("search_text").notNull().default(""),
-  saleUnit: text("sale_unit").$type<SaleUnit>().notNull().default("seri"), pack: jsonb("pack").$type<PackItem[]>().notNull().default([]), minOrder: integer("min_order").notNull().default(1),
+  saleUnit: text("sale_unit").$type<SaleUnit>().notNull().default("adet"), pack: jsonb("pack").$type<PackItem[]>().notNull().default([]), minOrder: integer("min_order").notNull().default(1),
   madeToOrder: boolean("made_to_order").notNull().default(false), newMode: text("new_mode").$type<"oto" | "evet" | "hayir">().notNull().default("oto"),
   bestSeller: boolean("best_seller").notNull().default(false), position: integer("position").notNull().default(0),
   publishedAt: timestamp("published_at", { withTimezone: true }), createdAt: created(), updatedAt: updated(),

@@ -1,0 +1,1 @@
+ALTER TABLE "products" ALTER COLUMN "sale_unit" SET DEFAULT 'adet';

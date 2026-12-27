@@ -5,7 +5,7 @@ import { L } from "./site.ts";
 /**
  * Fhelia ürünleri: Trendyol ürün dosyasından alındı (27 Aralık 2026).
  * Adlar sadeleştirildi, açıklamalar yalnızca dosyadaki bilgiyle yazıldı. Tarih, son fotoğrafın yüklenme günüdür.
- * Fotoğraflar: public/urun/<kod>/<renk>-<sıra>.webp. Dosyada stok ve seri içeriği yoktur: bir seri her bedenden bir adettir.
+ * Fotoğraflar: public/urun/<kod>/<renk>-<sıra>.webp. Dosyada stok yoktur. Müşteri her bedenden istediği adedi yazar.
  */
 export type SeedProduct = { code: string; cat: string; name: L10n; text: L10n; colors: [slug: string, photos: number][]; season: Season; fabric: L10n; care: L10n; sizes: string[]; date: string; keywords?: string; note?: "karisim" | "baski" };
 

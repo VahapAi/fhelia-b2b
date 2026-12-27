@@ -11,7 +11,7 @@ import { deleteUser, saveUser } from "@/lib/admin/actions/auth";
 import { deleteMedia, deletePage, deleteRequest, markRequest, savePage, saveSettings } from "@/lib/admin/actions/site";
 import type { PageInput, UserInput } from "@/lib/admin/schemas";
 import { LANG_NAMES, LANGS, pick, type Lang } from "@/lib/i18n/config";
-import { packLabel, totals, unitPieces } from "@/lib/pack";
+import { groupItems, packLabel, sizeText, totals } from "@/lib/pack";
 import type { ListItem, Settings } from "@/lib/types";
 import { Drop, ImageField, useUpload, type Media } from "./media";
 import { SaveBar } from "./product-form";
@@ -88,7 +88,7 @@ export function Requests({ rows, canEdit }: { rows: RequestRow[]; canEdit: boole
     <ul className="space-y-3">{rows.map((r) => { const s = totals(r.items); return (
       <li key={r.token}><details className="border border-line bg-white" onToggle={(e) => { if (e.currentTarget.open && !r.seen && canEdit) exec(() => markRequest({ token: r.token, seen: true })); }}>
         <summary className="flex flex-wrap items-center gap-x-5 gap-y-1 p-4 text-sm">{!r.seen && <span className="bg-ink px-2 py-0.5 text-xs font-semibold text-paper">Yeni</span>}<span className="font-semibold">{r.date}</span><span>{s.models} model, {s.packs ? `${s.packs} seri, ` : ""}{s.pieces} adet</span><span className="text-soft">{LANG_NAMES[r.lang]}</span><Icon name="down" className="ms-auto size-4" /></summary>
-        <div className="border-t border-line p-4"><ul className="divide-y divide-line text-sm">{r.items.map((i) => <li key={i.key} className="flex items-center gap-3 py-2"><span className="relative h-12 w-9 shrink-0 bg-fill">{i.image && <Image src={i.image} alt="" fill sizes="36px" className="object-cover" />}</span><span className="min-w-0 flex-1">{i.name.tr}<span className="block text-xs text-soft">{i.code} · {i.colorName.tr} · {i.size || packLabel(i.pack)}</span></span><span className="text-end tabular-nums">{i.saleUnit === "seri" && `${i.units} seri, `}{i.units * unitPieces(i.saleUnit, i.pack)} adet</span></li>)}</ul>
+        <div className="border-t border-line p-4"><ul className="divide-y divide-line text-sm">{groupItems(r.items).map(({ key, first: i, items: lines, pieces }) => <li key={key} className="flex items-center gap-3 py-2"><span className="relative h-12 w-9 shrink-0 bg-fill">{i.image && <Image src={i.image} alt="" fill sizes="36px" className="object-cover" />}</span><span className="min-w-0 flex-1">{i.name.tr}<span className="block text-xs text-soft">{i.code} · {i.colorName.tr} · {i.saleUnit === "adet" ? sizeText(lines) : packLabel(i.pack)}</span></span><span className="text-end tabular-nums">{i.saleUnit === "seri" && `${i.units} seri, `}{pieces} adet</span></li>)}</ul>
           <div className="mt-4 flex flex-wrap gap-2"><Link href={`/${r.lang}/liste/${r.token}`} target="_blank" className="inline-flex min-h-9 items-center gap-2 border border-line px-3 text-xs font-semibold hover:border-ink">Müşterinin gördüğü sayfa<Icon name="external" className="size-4" /></Link>{canEdit && <Confirm title="Talep silinsin mi?" text="Müşterideki bağlantı da çalışmaz olur." disabled={busy} onYes={() => exec(() => deleteRequest(r.token), "Talep silindi.")}>Sil</Confirm>}</div></div>
       </details></li>
     ); })}{!rows.length && <li className="border border-line bg-white py-14 text-center text-sm text-soft"><WaIcon className="mx-auto mb-3 size-6" />Henüz bağlantıyla gönderilen liste yok.</li>}</ul>

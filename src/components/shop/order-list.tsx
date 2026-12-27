@@ -6,12 +6,12 @@ import { Button, ButtonLink } from "@/components/ui/button";
 import { Icon, WaIcon } from "@/components/ui/icons";
 import { Sheet } from "@/components/ui/sheet";
 import { fill, pick } from "@/lib/i18n/config";
-import { packLabel, totals, unitPieces } from "@/lib/pack";
+import { groupItems, packLabel, totals } from "@/lib/pack";
 import { track } from "@/lib/track";
 import type { Card, ListItem } from "@/lib/types";
 import { isLong, listMessage, waUrl } from "@/lib/whatsapp";
 import { useShop } from "./context";
-import { clearList, removeItem, setListOpen, setUnits, syncList, useList, useListOpen } from "./list-store";
+import { clearList, removeItems, setListOpen, setUnits, syncList, useList, useListOpen } from "./list-store";
 import { Stepper } from "./stepper";
 
 export function OrderList() {
@@ -53,7 +53,7 @@ function Body() {
     const link = await createLink(live, lang);
     setBusy(false);
     const url = waUrl(wa.number, link ? listMessage(ctx, live, link) : text);
-    if (w) { w.opener = null; w.location.href = url; } else location.href = url;
+    if (w) { w.opener = null; w.location.href = url; } else location.assign(url);
     if (link) say(t.listSentLong);
   }
   async function share() {
@@ -71,16 +71,23 @@ function Body() {
       ) : (
         <>
           <ul className="flex-1 divide-y divide-line overflow-y-auto overscroll-contain px-5">
-            {items.map((i) => {
-              const off = gone.includes(i.key), name = pick(i.name, lang), label = i.saleUnit === "seri" ? t.packs : t.pieces;
+            {groupItems(items).map(({ key, first: i, items: lines, pieces }) => {
+              const off = lines.every((x) => gone.includes(x.key)), name = pick(i.name, lang), model = totals(live.filter((x) => x.productId === i.productId)).pieces;
               return (
-                <li key={i.key} className="flex gap-4 py-4">
+                <li key={key} className="flex gap-4 py-4">
                   <Link href={href(`/urun/${i.slug}`)} onClick={() => setListOpen(false)} tabIndex={-1} aria-hidden className={`relative aspect-2/3 w-20 shrink-0 self-start bg-fill ${off ? "opacity-40" : ""}`}>{i.image && <Image src={i.image} alt="" fill sizes="80px" className="object-cover" />}</Link>
                   <div className="min-w-0 flex-1 text-sm">
-                    <div className="flex items-start justify-between gap-2"><Link href={href(`/urun/${i.slug}`)} onClick={() => setListOpen(false)} className="line-clamp-2 leading-snug font-semibold underline-offset-4 hover:underline">{name}</Link><button type="button" onClick={() => removeItem(i.key)} aria-label={`${t.remove}: ${name}, ${pick(i.colorName, lang)}`} className="-me-2 -mt-2 grid size-10 shrink-0 place-items-center text-soft hover:text-danger"><Icon name="trash" className="size-4" /></button></div>
-                    <p className="mt-0.5 text-xs text-soft"><bdi>{i.code}</bdi> · {pick(i.colorName, lang)} · <bdi>{i.size || packLabel(i.pack)}</bdi></p>
+                    <div className="flex items-start justify-between gap-2"><Link href={href(`/urun/${i.slug}`)} onClick={() => setListOpen(false)} className="line-clamp-2 leading-snug font-semibold underline-offset-4 hover:underline">{name}</Link><button type="button" onClick={() => removeItems(lines.map((x) => x.key))} aria-label={`${t.remove}: ${name}, ${pick(i.colorName, lang)}`} className="-me-2 -mt-2 grid size-10 shrink-0 place-items-center text-soft hover:text-danger"><Icon name="trash" className="size-4" /></button></div>
+                    <p className="mt-0.5 text-xs text-soft"><bdi>{i.code}</bdi> · {pick(i.colorName, lang)}{i.saleUnit === "seri" && <> · <bdi>{packLabel(i.pack)}</bdi></>}</p>
                     {off ? <p className="mt-2 text-xs font-semibold text-danger">{t.gone}</p> : (
-                      <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2"><Stepper small value={i.units} min={i.minOrder} onChange={(n) => setUnits(i.key, n)} label={`${label}: ${name}`} /><span className="text-xs text-soft">{i.saleUnit === "seri" ? `${i.units} ${t.unit_seri} = ` : ""}<strong className="text-ink tabular-nums">{i.units * unitPieces(i.saleUnit, i.pack)} {t.unit_adet}</strong></span></div>
+                      <>
+                        <ul className="mt-2 space-y-1.5">{lines.map((x) => <li key={x.key} className="flex items-center justify-between gap-3">
+                          <bdi className="text-xs font-semibold">{x.saleUnit === "adet" ? x.size : t.packs}</bdi>
+                          {gone.includes(x.key) ? <span className="text-xs font-semibold text-danger">{t.gone}</span> : <Stepper small value={x.units} min={x.saleUnit === "adet" ? 0 : x.minOrder} onChange={(n) => setUnits(x.key, n)} label={`${x.saleUnit === "adet" ? `${t.pieces} ${x.size}` : t.packs}: ${name}, ${pick(x.colorName, lang)}`} />}
+                        </li>)}</ul>
+                        <p className="mt-2 text-end text-xs"><strong className="tabular-nums">{pieces} {t.unit_adet}</strong></p>
+                        {i.saleUnit === "adet" && model < i.minOrder && <p className="mt-1 text-xs font-semibold text-danger">{t.minOrder}: {i.minOrder} {t.unit_adet}</p>}
+                      </>
                     )}
                   </div>
                 </li>
@@ -88,7 +95,7 @@ function Body() {
             })}
           </ul>
           <div className="border-t border-line bg-white px-5 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
-            <dl className="grid grid-cols-3 gap-3 text-xs text-soft">{[[t.totalModels, sum.models], [t.totalPacks, sum.packs], [t.totalPieces, sum.pieces]].map(([k, v]) => <div key={k}><dt>{k}</dt><dd className="text-lg font-semibold text-ink tabular-nums">{v}</dd></div>)}</dl>
+            <dl className="grid grid-cols-3 gap-3 text-xs text-soft">{[[t.totalModels, sum.models], ...(sum.packs ? [[t.totalPacks, sum.packs]] : []), [t.totalPieces, sum.pieces]].map(([k, v]) => <div key={k}><dt>{k}</dt><dd className="text-lg font-semibold text-ink tabular-nums">{v}</dd></div>)}</dl>
             <Button kind="wa" size="l" className="mt-4 w-full" onClick={send} disabled={busy || !live.length}><WaIcon />{t.sendList}</Button>
             <div className="mt-2 grid grid-cols-2 gap-2">
               <Button kind="quiet" size="s" className="min-h-11" disabled={!live.length} onClick={() => copy(listMessage(ctx, live), t.copied)}><Icon name="copy" className="size-4" />{t.copyList}</Button>

@@ -28,7 +28,7 @@ export async function seed(db: PgDatabase<PgQueryResultHKT, Record<string, unkno
       const [row] = await tx.insert(t.products).values({
         slug: slugify(`${p.name.tr} ${p.code}`), code: p.code, categoryId: cat.id, status: "yayinda", season: p.season, name: p.name, description: seedText(p), fabric: p.fabric, care: p.care, keywords: p.keywords ?? "",
         searchText: searchText({ code: p.code, name: p.name, keywords: p.keywords ?? "", categories: cat.names, colors: p.colors.map(([c]) => color.get(c)!.name) }),
-        saleUnit: "seri", pack: p.sizes.map((size) => ({ size, qty: 1 })), minOrder: 1, position: i, publishedAt: at, createdAt: at,
+        saleUnit: "adet", pack: p.sizes.map((size) => ({ size, qty: 1 })), minOrder: 1, position: i, publishedAt: at, createdAt: at,
       }).returning();
       await tx.insert(t.productColors).values(p.colors.map(([c], position) => ({ productId: row.id, colorId: color.get(c)!.id, stock: 0, soldOutSizes: [], position })));
       await tx.insert(t.productImages).values(p.colors.flatMap(([c, count]) => seedImages(p.code, c, count).map((url) => ({ url, colorId: color.get(c)!.id }))).map((im, position) => ({ ...im, productId: row.id, position })));

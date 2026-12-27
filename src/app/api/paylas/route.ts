@@ -6,10 +6,10 @@ import { db, hasDb, orderRequests } from "@/lib/db";
 import { LANGS } from "@/lib/i18n/config";
 import { allow, ipOf } from "@/lib/limits";
 import { origin } from "@/lib/origin";
-import { itemKey } from "@/lib/pack";
+import { itemKey, lineMin } from "@/lib/pack";
 import type { ListItem } from "@/lib/types";
 
-const zBody = z.object({ lang: z.enum(LANGS), items: z.array(z.object({ productId: z.number().int().positive(), color: z.string().max(60), size: z.string().max(20), units: z.number().int().min(1).max(9999) })).min(1).max(300) });
+const zBody = z.object({ lang: z.enum(LANGS), items: z.array(z.object({ productId: z.number().int().positive(), color: z.string().max(60), size: z.string().max(20), units: z.number().int().min(1).max(9999) })).min(1).max(1000) });
 const DAYS = 90;
 
 /** Uzun listeler için bağlantı üretir. Ad, renk ve seri bilgisi tarayıcıdan değil, veritabanından yazılır. */
@@ -22,8 +22,9 @@ export async function POST(req: Request) {
   const list = items.flatMap((i): ListItem[] => {
     const p = cards.find((c) => c.id === i.productId), c = p?.colors.find((x) => x.slug === i.color);
     if (!p || !c) return [];
-    const size = p.saleUnit === "adet" && p.pack.some((x) => x.size === i.size) ? i.size : "";
-    return [{ key: itemKey(p.id, c.slug, size), productId: p.id, slug: p.slug, code: p.code, name: p.name, image: c.image, color: c.slug, colorName: c.name, size, saleUnit: p.saleUnit, pack: p.pack, minOrder: p.minOrder, units: Math.max(i.units, p.minOrder) }];
+    const size = p.saleUnit === "adet" ? i.size : "";
+    if (p.saleUnit === "adet" && !p.pack.some((x) => x.size === size)) return [];
+    return [{ key: itemKey(p.id, c.slug, size), productId: p.id, slug: p.slug, code: p.code, name: p.name, image: c.image, color: c.slug, colorName: c.name, size, saleUnit: p.saleUnit, pack: p.pack, minOrder: p.minOrder, units: Math.max(i.units, lineMin(p)) }];
   });
   if (!list.length) return Response.json({ error: "bos" }, { status: 400 });
   const d = await db(), token = randomBytes(12).toString("base64url");

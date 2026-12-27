@@ -8,7 +8,7 @@ import type { ProductInput } from "@/lib/admin/schemas";
 import * as s from "@/lib/db";
 
 export const metadata = { title: "Ürün" };
-const EMPTY: ProductInput = { code: "", slug: "", categoryId: 0, status: "taslak", season: "dort-mevsim", name: {}, description: {}, fabric: {}, care: {}, seoTitle: {}, seoDescription: {}, keywords: "", saleUnit: "seri", pack: [], minOrder: 1, madeToOrder: false, newMode: "oto", bestSeller: false, colors: [], images: [], collectionIds: [] };
+const EMPTY: ProductInput = { code: "", slug: "", categoryId: 0, status: "taslak", season: "dort-mevsim", name: {}, description: {}, fabric: {}, care: {}, seoTitle: {}, seoDescription: {}, keywords: "", saleUnit: "adet", pack: [], minOrder: 1, madeToOrder: false, newMode: "oto", bestSeller: false, colors: [], images: [], collectionIds: [] };
 async function load(id: number): Promise<ProductInput | null> {
   const d = await s.db(), [p] = await d.select().from(s.products).where(eq(s.products.id, id));
   if (!p) return null;

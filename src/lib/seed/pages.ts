@@ -37,29 +37,29 @@ Information about our history, production and exports will be added here once ve
   { slug: "uretim", kind: "kurumsal", review: true, title: L("Üretim", "Production", "Производство", "الإنتاج"), body: L(
 `Kadın ve erkek giyim modellerimiz sezonluk koleksiyonlar hâlinde hazırlanır ve kataloğa eklenir.
 
-## Seri üretim
-Modeller çoğunlukla beden serisi olarak üretilir. Her modelin seri içeriği ürün sayfasında yazar.
+## Bedenler
+Her modelin bedenleri ürün sayfasında yazar. Hangi bedenden kaç adet alacağınızı siz belirlersiniz.
 
 ## Kapasite ve süre
 Üretim kapasitesi ve teslim süreleri doğrulandığında bu sayfada yayımlanacak. Güncel bilgi için satış temsilcimize yazın.`,
 `Our women's and men's styles are developed as seasonal collections and added to the catalogue.
 
-## Size packs
-Most styles are produced in size packs. Each product page shows what its pack contains.
+## Sizes
+Each product page lists the sizes of that style. You decide how many pieces of each size to order.
 
 ## Capacity and lead times
 Production capacity and lead times will be published here once verified. Please message our sales team for current information.`,
 `Женские и мужские модели разрабатываются сезонными коллекциями и добавляются в каталог.
 
-## Размерные серии
-Большинство моделей выпускается размерными сериями. Состав серии указан на странице товара.
+## Размеры
+Размеры модели указаны на странице товара. Количество по каждому размеру выбираете вы.
 
 ## Мощность и сроки
 Данные о мощности и сроках производства появятся здесь после проверки. Актуальную информацию уточняйте у менеджера.`,
 `تُطوَّر موديلاتنا النسائية والرجالية ضمن مجموعات موسمية وتُضاف إلى الكتالوج.
 
-## مجموعات المقاسات
-تُنتج معظم الموديلات بمجموعات مقاسات، ومحتوى كل مجموعة مكتوب في صفحة المنتج.
+## المقاسات
+مقاسات كل موديل مكتوبة في صفحة المنتج، وأنت تحدد الكمية من كل مقاس.
 
 ## الطاقة والمدة
 ستُنشر الطاقة الإنتاجية ومدد التسليم هنا بعد التحقق منها. للمعلومات الحالية راسل مندوب المبيعات.`) },
@@ -69,8 +69,8 @@ Production capacity and lead times will be published here once verified. Please 
 ## 1. Ürünleri seçin
 Kataloğu kategoriye, bedene, renge ya da model koduna göre inceleyin.
 
-## 2. Rengi ve seri adedini belirleyin
-Seri satılan ürünlerde bir seri, sayfada yazan bedenlerin tamamını içerir. Toplam ürün adedi otomatik hesaplanır.
+## 2. Rengi seçin, beden adetlerini yazın
+Her bedenden istediğiniz adedi yazın. Birden çok renk için rengi değiştirip devam edin. Toplam ürün adedi otomatik hesaplanır.
 
 ## 3. Sipariş listenize ekleyin
 Listeye istediğiniz kadar model ve renk ekleyebilirsiniz. Liste bu cihazda saklanır.
@@ -85,8 +85,8 @@ Temsilcimiz fiyatı, stoğu ve teslimatı bildirir. **Sipariş, temsilcimizin on
 ## 1. Choose products
 Browse the catalogue by category, size, colour or model code.
 
-## 2. Pick the colour and number of packs
-For products sold in packs, one pack contains every size shown on the page. The total number of pieces is calculated for you.
+## 2. Pick the colour and enter quantities by size
+Enter any quantity for each size. To order several colours, switch the colour and carry on. The total number of pieces is calculated for you.
 
 ## 3. Add to your order list
 Add as many styles and colours as you like. The list is kept on this device.
@@ -101,8 +101,8 @@ Our representative confirms price, stock and delivery. **An order is final only 
 ## 1. Выберите товары
 Смотрите каталог по категории, размеру, цвету или коду модели.
 
-## 2. Укажите цвет и количество серий
-Серия включает все размеры, указанные на странице. Общее количество изделий считается автоматически.
+## 2. Выберите цвет и укажите количество по размерам
+Укажите любое количество каждого размера. Для нескольких цветов смените цвет и продолжайте. Общее количество изделий считается автоматически.
 
 ## 3. Добавьте в список заказа
 Можно добавить сколько угодно моделей и цветов. Список хранится на этом устройстве.
@@ -117,8 +117,8 @@ Our representative confirms price, stock and delivery. **An order is final only 
 ## 1. اختر المنتجات
 تصفّح الكتالوج حسب الفئة أو المقاس أو اللون أو رمز الموديل.
 
-## 2. حدد اللون وعدد المجموعات
-تحتوي المجموعة الواحدة على كل المقاسات المكتوبة في الصفحة، ويُحسب إجمالي القطع تلقائيًا.
+## 2. اختر اللون وأدخل الكمية لكل مقاس
+أدخل أي كمية من كل مقاس. لطلب عدة ألوان غيّر اللون وتابع. يُحسب إجمالي القطع تلقائيًا.
 
 ## 3. أضف إلى قائمة الطلب
 يمكنك إضافة أي عدد من الموديلات والألوان. تُحفظ القائمة على هذا الجهاز.
@@ -130,7 +130,7 @@ Our representative confirms price, stock and delivery. **An order is final only 
 يخبرك المندوب بالسعر والمخزون والتسليم. **لا يصبح الطلب نهائيًا إلا بعد تأكيد المندوب؛** إرسال القائمة وحده ليس طلبًا.`) },
   { slug: "sikca-sorulan-sorular", kind: "kurumsal", review: false, title: L("Sıkça Sorulan Sorular", "Frequently Asked Questions", "Частые вопросы", "الأسئلة الشائعة"), body: {}, faqs: [
     { q: L("Fiyatları neden göremiyorum?", "Why can't I see prices?", "Почему не видно цен?", "لماذا لا أرى الأسعار؟"), a: L("Toptan fiyat adede ve modele göre değişir. Ürün üzerindeki WhatsApp düğmesiyle sorabilirsiniz.", "Wholesale prices depend on quantity and style. Use the WhatsApp button on a product to ask.", "Оптовая цена зависит от количества и модели. Спросите через кнопку WhatsApp у товара.", "يعتمد سعر الجملة على الكمية والموديل. اسأل عبر زر واتساب الموجود على المنتج.") },
-    { q: L("Seri ne demek?", "What is a size pack?", "Что такое серия?", "ما هي المجموعة؟"), a: L("Seri, bir modelin belirli bedenlerinin birlikte satılmasıdır. Örneğin S-M-L-XL serisi 4 üründür; 3 seri 12 ürün eder.", "A pack is a set of sizes of one style sold together. An S-M-L-XL pack is 4 pieces, so 3 packs are 12 pieces.", "Серия: набор размеров одной модели. Серия S-M-L-XL это 4 изделия, 3 серии это 12 изделий.", "المجموعة هي مقاسات موديل واحد تُباع معًا. مجموعة S-M-L-XL تساوي 4 قطع، و3 مجموعات تساوي 12 قطعة.") },
+    { q: L("Her bedenden istediğim adette alabilir miyim?", "Can I choose the quantity of each size?", "Можно выбрать количество каждого размера?", "هل يمكنني اختيار الكمية من كل مقاس؟"), a: L("Evet. Ürün sayfasında rengi seçip her bedenin adedini ayrı yazarsınız. Örneğin S: 5, M: 12, XL: 3 toplam 20 üründür.", "Yes. On the product page, pick the colour and enter a quantity for each size. For example, S: 5, M: 12, XL: 3 makes 20 pieces.", "Да. На странице товара выберите цвет и укажите количество каждого размера. Например, S: 5, M: 12, XL: 3 это 20 изделий.", "نعم. في صفحة المنتج اختر اللون وأدخل الكمية لكل مقاس. مثلًا S: 5، M: 12، XL: 3 تساوي 20 قطعة.") },
     { q: L("Listeyi gönderince sipariş vermiş olur muyum?", "Is sending the list the same as ordering?", "Отправка списка это уже заказ?", "هل إرسال القائمة يعني أنني طلبت؟"), a: L("Hayır. Temsilcimiz fiyatı ve stoğu bildirir; sipariş karşılıklı onayla kesinleşir.", "No. Our representative confirms price and stock, and the order is final once both sides agree.", "Нет. Менеджер сообщит цену и наличие; заказ оформляется после взаимного подтверждения.", "لا. يخبرك المندوب بالسعر والمخزون، ويصبح الطلب نهائيًا بعد تأكيد الطرفين.") },
     { q: L("Listem kaybolur mu?", "Will I lose my list?", "Пропадёт ли мой список?", "هل ستضيع قائمتي؟"), a: L("Liste bu cihazın tarayıcısında saklanır. Başka cihazda açmak için listeden paylaşım bağlantısı oluşturun.", "The list is stored in this browser. To open it on another device, create a share link from the list.", "Список хранится в этом браузере. Чтобы открыть его на другом устройстве, создайте ссылку.", "تُحفظ القائمة في هذا المتصفح. لفتحها على جهاز آخر أنشئ رابط مشاركة.") },
     { q: L("Yurt dışına satış yapıyor musunuz?", "Do you sell internationally?", "Продаёте ли вы за рубеж?", "هل تبيعون إلى الخارج؟"), a: L("Yurt dışı talepleri için WhatsApp'tan ülkenizi ve ilgilendiğiniz modelleri yazın; temsilcimiz koşulları iletir.", "For international requests, tell us your country and the styles you want on WhatsApp and we will send the terms.", "Напишите в WhatsApp страну и нужные модели, и менеджер сообщит условия.", "اكتب لنا عبر واتساب بلدك والموديلات المطلوبة وسيرسل لك المندوب الشروط.") },
@@ -143,7 +143,7 @@ Our representative confirms price, stock and delivery. **An order is final only 
 Sitedeki ürünler teklif niteliğinde değildir. Fiyat, stok ve teslimat satış temsilcisi tarafından yazılı bildirilir; sipariş karşılıklı onayla kesinleşir.
 
 ## Satış birimi
-Seri satılan ürünlerde seri bölünmez. En az sipariş miktarı ürün sayfasında yazar.
+Her bedenden istediğiniz adette sipariş verebilirsiniz. En az sipariş miktarı ürün sayfasında yazar.
 
 ## Kontrol ve ayıplı ürün
 Teslim aldığınız ürünleri kontrol edin. Eksik, yanlış ya da kusurlu ürünleri fotoğrafıyla birlikte satış temsilcinize bildirin.
@@ -156,7 +156,7 @@ Teslim aldığınız ürünleri kontrol edin. Eksik, yanlış ya da kusurlu ür�
 Products on this site are not a binding offer. A sales representative confirms price, stock and delivery in writing, and an order is final once both sides agree.
 
 ## Selling unit
-Size packs cannot be split. The minimum order quantity is shown on the product page.
+You can order any quantity of each size. The minimum order quantity is shown on the product page.
 
 ## Inspection and faults
 Check the goods when you receive them. Report missing, wrong or faulty items to your sales representative with photos.
@@ -169,7 +169,7 @@ Return and exchange terms are set in writing when the order is confirmed.`,
 Товары на сайте не являются офертой. Цену, наличие и доставку письменно сообщает менеджер; заказ оформляется после взаимного подтверждения.
 
 ## Единица продажи
-Серии не разбиваются. Минимальный заказ указан на странице товара.
+Можно заказать любое количество каждого размера. Минимальный заказ указан на странице товара.
 
 ## Проверка и брак
 Проверьте товар при получении. О недостаче, ошибке или браке сообщите менеджеру с фотографиями.
@@ -182,7 +182,7 @@ Return and exchange terms are set in writing when the order is confirmed.`,
 المنتجات المعروضة ليست عرضًا ملزمًا. يؤكد المندوب السعر والمخزون والتسليم كتابيًا، ويصبح الطلب نهائيًا بموافقة الطرفين.
 
 ## وحدة البيع
-لا تُجزّأ مجموعات المقاسات. الحد الأدنى للطلب مكتوب في صفحة المنتج.
+يمكنك طلب أي كمية من كل مقاس. الحد الأدنى للطلب مكتوب في صفحة المنتج.
 
 ## الفحص والعيوب
 افحص البضاعة عند الاستلام، وأبلغ المندوب بأي نقص أو خطأ أو عيب مع الصور.

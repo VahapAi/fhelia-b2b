@@ -10,3 +10,12 @@ export const totals = (items: Pick<ListItem, "productId" | "saleUnit" | "pack" |
   packs: items.reduce((n, i) => n + (i.saleUnit === "seri" ? i.units : 0), 0),
   pieces: items.reduce((n, i) => n + i.units * unitPieces(i.saleUnit, i.pack), 0),
 });
+/** Adet satışta her beden ayrı satırdır ve 1'den başlar; en az sipariş modelin toplamına bakar. */
+export const lineMin = (i: Pick<ListItem, "saleUnit" | "minOrder">) => (i.saleUnit === "seri" ? i.minOrder : 1);
+/** Aynı ürünün aynı rengindeki bedenleri tek satırda toplar. Bedenler ürünün beden sırasıyla dizilir. */
+export function groupItems<T extends ListItem>(items: T[]) {
+  const order = (i: T) => i.pack.findIndex((x) => x.size === i.size);
+  return [...Map.groupBy(items, (i) => itemKey(i.productId, i.color, ""))].map(([key, list]) => ({ key, first: list[0], items: list.toSorted((a, b) => order(a) - order(b)), pieces: totals(list).pieces }));
+}
+/** S: 5, M: 12 */
+export const sizeText = (list: { size: string; units: number }[]) => list.map((x) => `${x.size}: ${x.units}`).join(", ");
