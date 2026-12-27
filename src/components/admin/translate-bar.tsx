@@ -1,9 +1,10 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Button } from "@/components/ui/button";
+import { Button } from "./button";
 import { translateNext } from "@/lib/admin/actions/catalog";
 import type { Cursor } from "@/lib/admin/auto-translate";
+import { Tile } from "./icons";
 
 /** Eksik çevirileri bölüm bölüm tamamlar. Sayfa kapanırsa kalanlar kaybolmaz, ürün listesinden sürdürülür. */
 export function TranslateBar({ count, start }: { count?: number; start?: boolean }) {
@@ -31,13 +32,13 @@ export function TranslateBar({ count, start }: { count?: number; start?: boolean
   if (!run && !count) return null;
   const left = run ? run.seen - run.done : 0;
   return (
-    <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 border border-line bg-white p-3 text-sm">
+    <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border border-line bg-white p-3 text-sm shadow-xs"><Tile name="translate" className="size-9 rounded-xl bg-accent/10 text-accent" />
       <p role="status" className={`min-w-0 flex-1 ${run?.error ? "text-danger" : ""}`}>
         {!run ? <><strong>{count} kaydın</strong> İngilizce, Rusça ya da Arapçası eksik. Sitede o dillerde Türkçesi görünüyor.</>
           : run.busy ? <>Çevriliyor… <strong className="tabular-nums">{run.done}</strong> kayıt tamamlandı.</>
           : run.error ?? (left ? <><strong>{run.done}</strong> kayıt çevrildi, <strong>{left}</strong> kayıtta eksik kaldı.</> : run.done ? <><strong>{run.done}</strong> kayıt üç dile çevrildi.</> : "Çevrilecek kayıt yok.")}
       </p>
-      {!run?.busy && (!run || run.error || left > 0) && <Button size="s" className="min-h-10" onClick={go}>{run ? "Yeniden dene" : "Şimdi çevir"}</Button>}
+      {!run?.busy && (!run || run.error || left > 0) && <Button onClick={go}>{run ? "Yeniden dene" : "Şimdi çevir"}</Button>}
     </div>
   );
 }

@@ -14,6 +14,7 @@
   --color-danger: #9b2c1d;
   --color-warn: #8a5200;
   --color-good: #1c6b3a;
+  --color-accent: #2f5bea; /* yalnızca yönetim paneli */
 
   --font-sans: var(--font-manrope), var(--font-arabic), "Helvetica Neue", Arial, sans-serif;
 

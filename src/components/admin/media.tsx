@@ -1,12 +1,13 @@
 "use client";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { Button } from "@/components/ui/button";
+import { Button } from "./button";
 import { Icon } from "@/components/ui/icons";
 import { Sheet } from "@/components/ui/sheet";
 import { listMedia } from "@/lib/admin/actions/site";
 import { fold } from "@/lib/i18n/config";
-import { notify } from "./ui";
+import { Tile } from "./icons";
+import { DialogHead, Empty, input, notify } from "./ui";
 
 export type Media = { id: number; url: string; name: string; width: number; height: number; size: number };
 
@@ -46,10 +47,11 @@ export function useUpload(onDone: (m: Media[]) => void) {
 export function Drop({ onFiles, left, children, className = "" }: { onFiles: (f: FileList) => void; left: number; children?: ReactNode; className?: string }) {
   const [over, setOver] = useState(false), ref = useRef<HTMLInputElement>(null);
   return (
-    <div onDragOver={(e) => { if (e.dataTransfer.types.includes("Files")) { e.preventDefault(); setOver(true); } }} onDragLeave={() => setOver(false)} onDrop={(e) => { e.preventDefault(); setOver(false); if (e.dataTransfer.files.length) onFiles(e.dataTransfer.files); }} className={`border border-dashed p-5 text-center text-sm ${over ? "border-ink bg-fill" : "border-soft/50"} ${className}`}>
+    <div onDragOver={(e) => { if (e.dataTransfer.types.includes("Files")) { e.preventDefault(); setOver(true); } }} onDragLeave={() => setOver(false)} onDrop={(e) => { e.preventDefault(); setOver(false); if (e.dataTransfer.files.length) onFiles(e.dataTransfer.files); }} className={`flex flex-col items-center rounded-2xl border-2 border-dashed p-6 text-center text-sm transition-colors ${over ? "border-accent bg-accent/5" : "border-line"} ${className}`}>
       <input ref={ref} type="file" multiple accept="image/jpeg,image/png,image/webp,image/avif" className="sr-only" aria-label="Görsel yükle" onChange={(e) => { if (e.target.files?.length) onFiles(e.target.files); e.target.value = ""; }} />
-      <p role="status">{left ? `${left} görsel yükleniyor…` : "Görselleri buraya bırakın ya da"}</p>
-      <div className="mt-2 flex flex-wrap justify-center gap-2"><Button size="s" disabled={left > 0} onClick={() => ref.current?.click()}>Dosya seç</Button>{children}</div>
+      <Tile name="image" className="mb-2.5 size-11 rounded-full bg-accent/10 text-accent" />
+      <p role="status" className="font-medium">{left ? `${left} görsel yükleniyor…` : "Görselleri buraya bırakın ya da"}</p>
+      <div className="mt-3 flex flex-wrap justify-center gap-2"><Button size="s" disabled={left > 0} onClick={() => ref.current?.click()}>Dosya seç</Button>{children}</div>
     </div>
   );
 }
@@ -64,12 +66,12 @@ function PickerBody({ onClose, onPick, multiple }: { onClose: () => void; onPick
   const shown = all?.filter((m) => fold(m.name).includes(fold(q)));
   return (
     <div className="flex h-full flex-col">
-      <div className="flex items-center justify-between border-b border-line px-5 py-3"><h2 className="text-lg">Görsel seç</h2><button type="button" onClick={onClose} aria-label="Kapat" className="-me-2 grid size-11 place-items-center"><Icon name="close" /></button></div>
+      <DialogHead title="Görsel seç" onClose={onClose} />
       <div className="flex-1 overflow-y-auto p-5">
         <Drop onFiles={upload} left={left} />
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Dosya adıyla ara" aria-label="Dosya adıyla ara" className="mt-4 min-h-10 w-full border border-line bg-white px-3 text-sm" />
-        {shown && !shown.length && <p className="py-10 text-center text-sm text-soft">{q ? "Bu ada uyan görsel yok." : "Henüz görsel yüklenmedi."}</p>}
-        <ul className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-5">{shown?.map((m) => { const on = chosen.some((c) => c.id === m.id); return <li key={m.id}><button type="button" aria-pressed={on} title={m.name} onClick={() => (multiple ? setChosen(on ? chosen.filter((c) => c.id !== m.id) : [...chosen, m]) : pick([m]))} className={`relative block aspect-3/4 w-full bg-fill outline-2 -outline-offset-2 ${on ? "outline outline-ink" : ""}`}><Image src={m.url} alt={m.name} fill sizes="150px" className="object-contain" />{on && <span className="absolute end-1 top-1 grid size-6 place-items-center bg-ink text-xs font-bold text-paper">{chosen.findIndex((c) => c.id === m.id) + 1}</span>}</button></li>; })}</ul>
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Dosya adıyla ara" aria-label="Dosya adıyla ara" className={`${input} mt-4`} />
+        {shown && !shown.length && <Empty icon="image" title={q ? "Bu ada uyan görsel yok" : "Henüz görsel yüklenmedi"} />}
+        <ul className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-5">{shown?.map((m) => { const on = chosen.some((c) => c.id === m.id); return <li key={m.id}><button type="button" aria-pressed={on} title={m.name} onClick={() => (multiple ? setChosen(on ? chosen.filter((c) => c.id !== m.id) : [...chosen, m]) : pick([m]))} className={`relative block aspect-3/4 w-full overflow-hidden rounded-xl bg-fill ring-inset ${on ? "ring-3 ring-accent" : "hover:opacity-85"}`}><Image src={m.url} alt={m.name} fill sizes="150px" className="object-contain" />{on && <span className="absolute end-1 top-1 grid size-6 place-items-center rounded-full bg-accent text-xs font-bold text-white">{chosen.findIndex((c) => c.id === m.id) + 1}</span>}</button></li>; })}</ul>
       </div>
       {multiple && <div className="border-t border-line p-4"><Button className="w-full" disabled={!chosen.length} onClick={() => pick(chosen)}>{chosen.length ? `${chosen.length} görseli ekle` : "Görsel seçin"}</Button></div>}
     </div>
@@ -78,8 +80,8 @@ function PickerBody({ onClose, onPick, multiple }: { onClose: () => void; onPick
 export function ImageField({ label, help, value, onChange }: { label: string; help?: string; value: string; onChange: (url: string) => void }) {
   const [open, setOpen] = useState(false);
   return (
-    <div><p className="mb-1.5 text-xs font-semibold">{label}</p>
-      <div className="flex items-center gap-3"><button type="button" onClick={() => setOpen(true)} aria-label={`${label} seç`} className="relative grid h-20 w-24 shrink-0 place-items-center overflow-hidden border border-line bg-fill text-soft hover:border-ink">{value ? <Image src={value} alt="" fill sizes="96px" className="object-contain" /> : <Icon name="image" />}</button><div className="flex flex-col items-start gap-1"><Button kind="quiet" size="s" onClick={() => setOpen(true)}>{value ? "Değiştir" : "Görsel seç"}</Button>{value && <button type="button" onClick={() => onChange("")} className="px-1 text-xs text-soft underline underline-offset-2 hover:text-danger">Kaldır</button>}</div></div>
+    <div><p className="mb-1.5 text-[0.8125rem] font-semibold">{label}</p>
+      <div className="flex items-center gap-3"><button type="button" onClick={() => setOpen(true)} aria-label={`${label} seç`} className="relative grid h-20 w-24 shrink-0 place-items-center overflow-hidden rounded-xl border border-line bg-fill text-soft hover:border-ink/30">{value ? <Image src={value} alt="" fill sizes="96px" className="object-contain" /> : <Icon name="image" />}</button><div className="flex flex-col items-start gap-1"><Button kind="quiet" size="s" onClick={() => setOpen(true)}>{value ? "Değiştir" : "Görsel seç"}</Button>{value && <button type="button" onClick={() => onChange("")} className="px-1 text-xs text-soft hover:text-danger">Kaldır</button>}</div></div>
       {help && <p className="mt-1 text-xs text-soft">{help}</p>}
       <MediaPicker open={open} onClose={() => setOpen(false)} onPick={(m) => onChange(m[0].url)} />
     </div>

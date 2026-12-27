@@ -1,10 +1,11 @@
 "use server";
-import { and, eq, inArray, notInArray, sql } from "drizzle-orm";
+import { and, desc, eq, inArray, like, notInArray, sql } from "drizzle-orm";
 import { z } from "zod";
 import * as s from "@/lib/db/schema";
-import { slugify } from "@/lib/i18n/config";
+import { fold, pick, slugify } from "@/lib/i18n/config";
 import { autoTranslate, nextPending, type Cursor, type TextMap } from "../auto-translate";
 import { chain, freeSlug, reindex } from "../products";
+import { covers } from "../queries";
 import { refresh, run, UserError } from "../run";
 import { id, zBulk, zCategory, zCollection, zColor, zProduct, type BulkInput, type CategoryInput, type CollectionInput, type ColorInput, type ProductInput } from "../schemas";
 
@@ -168,4 +169,12 @@ export async function deleteColor(input: number) {
   });
   if (r.ok) refresh();
   return r;
+}
+/** Hızlı arama: her sözcük ad, kod, renk ya da kategoride geçmelidir. */
+export async function findProducts(input: string) {
+  return run("izleyici", z.string().trim().min(1).max(60), input, async (q, d) => {
+    const words = fold(q).split(" ").filter(Boolean).slice(0, 6);
+    const rows = await d.select({ id: s.products.id, code: s.products.code, name: s.products.name }).from(s.products).where(and(...words.map((w) => like(s.products.searchText, `%${w.replace(/[\\%_]/g, "\\$&")}%`)))).orderBy(desc(s.products.updatedAt)).limit(8), imgs = await covers(rows.map((r) => r.id));
+    return rows.map((r) => ({ ...r, name: pick(r.name, "tr"), image: imgs.get(r.id) ?? "" }));
+  });
 }

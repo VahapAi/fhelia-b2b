@@ -18,5 +18,5 @@ export default async function Page({ params }: PageProps<"/admin/koleksiyonlar/[
     const items = await d.select({ id: collectionProducts.productId }).from(collectionProducts).where(eq(collectionProducts.collectionId, row.id)).orderBy(asc(collectionProducts.position));
     c = { id: row.id, slug: row.slug, name: row.name, intro: row.intro, image: row.image, visible: row.visible, seoTitle: row.seoTitle, seoDescription: row.seoDescription, productIds: items.map((i) => i.id) };
   }
-  return <div className="px-4 py-6 lg:px-8 lg:py-8"><Head title={c.name.tr || "Yeni koleksiyon"} back="/admin/koleksiyonlar" /><CollectionForm key={id} initial={c} products={all} canEdit={can(user, "editor")} /></div>;
+  return <div className="page"><Head title={c.name.tr || "Yeni koleksiyon"} back="/admin/koleksiyonlar" /><CollectionForm key={id} initial={c} products={all} canEdit={can(user, "editor")} /></div>;
 }

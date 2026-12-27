@@ -1,7 +1,9 @@
 import { asc, eq } from "drizzle-orm";
 import { notFound } from "next/navigation";
+import { STATUS_TONE } from "@/components/admin/labels";
 import { ProductForm } from "@/components/admin/product-form";
 import { Head } from "@/components/admin/shell";
+import { Badge } from "@/components/admin/ui";
 import { can, requireUser } from "@/lib/admin/auth";
 import { options } from "@/lib/admin/queries";
 import type { ProductInput } from "@/lib/admin/schemas";
@@ -20,5 +22,5 @@ export default async function Page({ params }: PageProps<"/admin/urunler/[id]">)
   if (!fresh && !/^\d{1,9}$/.test(id)) notFound();
   const [p, opts] = await Promise.all([fresh ? EMPTY : load(Number(id)), options()]);
   if (!p) notFound();
-  return <div className="px-4 py-6 lg:px-8 lg:py-8"><Head title={p.name.tr || "Yeni ürün"} text={p.code} back="/admin/urunler" /><ProductForm key={id} initial={p} options={opts} canEdit={can(user, "editor")} /></div>;
+  return <div className="page"><Head title={p.name.tr || "Yeni ürün"} text={p.code || "Ad, model kodu, kategori ve en az bir beden gerekli."} badge={p.id && <Badge dot tone={STATUS_TONE[p.status]}>{{ yayinda: "Yayında", taslak: "Taslak", arsiv: "Arşiv" }[p.status]}</Badge>} back="/admin/urunler" /><ProductForm key={id} initial={p} options={opts} canEdit={can(user, "editor")} /></div>;
 }

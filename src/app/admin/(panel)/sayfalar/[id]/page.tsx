@@ -16,5 +16,5 @@ export default async function Page({ params }: PageProps<"/admin/sayfalar/[id]">
     if (!r) notFound();
     p = { id: r.id, slug: r.slug, kind: r.kind, title: r.title, body: r.body, faqs: r.faqs, visible: r.visible, needsReview: r.needsReview, seoTitle: r.seoTitle, seoDescription: r.seoDescription };
   }
-  return <div className="px-4 py-6 lg:px-8 lg:py-8"><Head title={p.title.tr || "Yeni sayfa"} back="/admin/sayfalar" /><PageForm key={id} initial={p} canEdit={can(user, "editor")} /></div>;
+  return <div className="page"><Head title={p.title.tr || "Yeni sayfa"} back="/admin/sayfalar" /><PageForm key={id} initial={p} canEdit={can(user, "editor")} /></div>;
 }
