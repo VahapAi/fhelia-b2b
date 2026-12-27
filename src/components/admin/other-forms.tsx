@@ -3,13 +3,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { Button } from "./button";
+import { Button, ButtonLink } from "./button";
 import { Icon } from "@/components/ui/icons";
 import { Rich } from "@/components/ui/rich";
 import { Sheet } from "@/components/ui/sheet";
 import { deleteUser, saveUser } from "@/lib/admin/actions/auth";
 import { deleteMedia, deletePage, deleteRequest, markRequest, savePage, saveSettings } from "@/lib/admin/actions/site";
 import type { PageInput, UserInput } from "@/lib/admin/schemas";
+import { orderNo } from "@/lib/crm";
 import { LANG_NAMES, LANGS, pick, type Lang } from "@/lib/i18n/config";
 import { groupItems, packLabel, sizeText, totals } from "@/lib/pack";
 import type { ListItem, Settings } from "@/lib/types";
@@ -84,15 +85,15 @@ export function MediaGrid({ rows, canEdit }: { rows: Media[]; canEdit: boolean }
 }
 
 /* ── Sipariş talepleri ── */
-export type RequestRow = { token: string; lang: Lang; items: ListItem[]; seen: boolean; date: string };
+export type RequestRow = { token: string; lang: Lang; items: ListItem[]; seen: boolean; date: string; order: number | null };
 export function Requests({ rows, canEdit }: { rows: RequestRow[]; canEdit: boolean }) {
   const { busy, exec } = useRun();
   return (
     <ul className="space-y-3">{rows.map((r) => { const s = totals(r.items); return (
       <li key={r.token}><details className="group rounded-2xl border border-line bg-white shadow-xs" onToggle={(e) => { if (e.currentTarget.open && !r.seen && canEdit) exec(() => markRequest({ token: r.token, seen: true })); }}>
-        <summary className="flex items-center gap-3 rounded-2xl p-3 text-sm hover:bg-[#fafbfc] md:gap-4 md:p-4"><Tile name="list" className={`size-10 rounded-full ${r.seen ? "bg-fill text-soft" : "bg-accent/10 text-accent"}`} /><span className="min-w-0 flex-1"><span className="block font-semibold">{s.models} model, {s.packs ? `${s.packs} seri, ` : ""}{s.pieces} adet</span><span className="block text-xs text-soft">{r.date}, {LANG_NAMES[r.lang]}</span></span>{!r.seen && <Badge tone="accent">Yeni</Badge>}<Icon name="down" className="size-4 text-soft transition-transform group-open:rotate-180" /></summary>
+        <summary className="flex items-center gap-3 rounded-2xl p-3 text-sm hover:bg-[#fafbfc] md:gap-4 md:p-4"><Tile name="list" className={`size-10 rounded-full ${r.seen ? "bg-fill text-soft" : "bg-accent/10 text-accent"}`} /><span className="min-w-0 flex-1"><span className="block font-semibold">{s.models} model, {s.packs ? `${s.packs} seri, ` : ""}{s.pieces} adet</span><span className="block text-xs text-soft">{r.date}, {LANG_NAMES[r.lang]}</span></span>{r.order ? <Badge tone="good">{orderNo(r.order)}</Badge> : !r.seen && <Badge tone="accent">Yeni</Badge>}<Icon name="down" className="size-4 text-soft transition-transform group-open:rotate-180" /></summary>
         <div className="border-t border-line p-4"><ul className="divide-y divide-line text-sm">{groupItems(r.items).map(({ key, first: i, items: lines, pieces }) => <li key={key} className="flex items-center gap-3 py-2"><span className={`${THUMB} h-13 w-10`}>{i.image && <Image src={i.image} alt="" fill sizes="36px" className="object-cover" />}</span><span className="min-w-0 flex-1 font-semibold">{i.name.tr}<span className="block text-xs font-normal text-soft">{i.code} · {i.colorName.tr} · {i.saleUnit === "adet" ? sizeText(lines) : packLabel(i.pack)}</span></span><span className="text-end font-semibold tabular-nums">{i.saleUnit === "seri" && `${i.units} seri, `}{pieces} adet</span></li>)}</ul>
-          <div className="mt-4 flex flex-wrap gap-2"><Link href={`/${r.lang}/liste/${r.token}`} target="_blank" className="inline-flex min-h-9 items-center gap-2 rounded-lg border border-line px-3 text-[0.8125rem] font-semibold shadow-xs hover:bg-fill">Müşterinin gördüğü sayfa<Icon name="external" className="size-4" /></Link>{canEdit && <Confirm title="Talep silinsin mi?" text="Müşterideki bağlantı da çalışmaz olur." disabled={busy} onYes={() => exec(() => deleteRequest(r.token), "Talep silindi.")}>Sil</Confirm>}</div></div>
+          <div className="mt-4 flex flex-wrap gap-2">{canEdit && (r.order ? <ButtonLink size="s" href={`/admin/siparisler/${r.order}`}>Siparişi aç</ButtonLink> : <ButtonLink size="s" href={`/admin/siparisler/yeni?talep=${r.token}`}><Sign name="bag" className="size-4" />Siparişe çevir</ButtonLink>)}<Link href={`/${r.lang}/liste/${r.token}`} target="_blank" className="inline-flex min-h-9 items-center gap-2 rounded-lg border border-line px-3 text-[0.8125rem] font-semibold shadow-xs hover:bg-fill">Müşterinin gördüğü sayfa<Icon name="external" className="size-4" /></Link>{canEdit && <Confirm title="Talep silinsin mi?" text="Müşterideki bağlantı da çalışmaz olur." disabled={busy} onYes={() => exec(() => deleteRequest(r.token), "Talep silindi.")}>Sil</Confirm>}</div></div>
       </details></li>
     ); })}{!rows.length && <li><Panel><Empty icon="inbox" title="Henüz talep yok" text="Müşteri uzun bir sipariş listesini bağlantıyla paylaşınca burada görünür." /></Panel></li>}</ul>
   );

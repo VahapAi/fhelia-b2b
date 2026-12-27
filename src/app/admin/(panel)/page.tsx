@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ButtonLink } from "@/components/admin/button";
+import { OrderLines } from "@/components/admin/crm-parts";
 import { Daily, Ranked } from "@/components/admin/charts";
 import { Sign, Tile, type SignName } from "@/components/admin/icons";
 import { SEG, SEG_ITEM, STATUS_TONE, THUMB } from "@/components/admin/labels";
@@ -8,9 +9,11 @@ import { Head } from "@/components/admin/shell";
 import { Badge, Empty, Panel } from "@/components/admin/ui";
 import { Icon } from "@/components/ui/icons";
 import { can, requireUser } from "@/lib/admin/auth";
+import { salesSummary } from "@/lib/admin/crm";
 import { recent } from "@/lib/admin/queries";
 import { getStats } from "@/lib/admin/stats";
 import { getSettings } from "@/lib/catalog";
+import { day, formatMoney, type Currency } from "@/lib/crm";
 import { LANG_NAMES, pick, type Lang } from "@/lib/i18n/config";
 import { totals } from "@/lib/pack";
 
@@ -29,7 +32,7 @@ function Kpi({ icon, label, value, href, children }: { icon: SignName; label: st
 
 export default async function Page({ searchParams }: PageProps<"/admin">) {
   const user = await requireUser(), sp = await searchParams, days = RANGES.includes(Number(sp.gun)) ? Number(sp.gun) : 30;
-  const [s, set, last] = await Promise.all([getStats(days), getSettings(), recent()]), regions = new Intl.DisplayNames("tr", { type: "region" }), boss = can(user, "yonetici"), editor = can(user, "editor");
+  const [s, set, last, sales] = await Promise.all([getStats(days), getSettings(), recent(), can(user, "editor") ? salesSummary() : null]), regions = new Intl.DisplayNames("tr", { type: "region" }), boss = can(user, "yonetici"), editor = can(user, "editor");
   const steps: { done: boolean; icon: SignName; title: string; text: string; href: string }[] = [
     { done: s.products.active > 0, icon: "box", title: "Ürünleri yayınlayın", text: s.products.active ? `${nf.format(s.products.active)} ürün yayında.` : "Sitede henüz ürün görünmüyor.", href: "/admin/urunler" },
     { done: !!set.whatsapp, icon: "chat", title: "WhatsApp numarasını girin", text: set.whatsapp ? "Siparişler bu numaraya geliyor." : "Numara yokken müşteride kişi seçme ekranı açılıyor.", href: "/admin/ayarlar#iletisim" },
@@ -42,10 +45,11 @@ export default async function Page({ searchParams }: PageProps<"/admin">) {
   const bars: [string, number, string, string][] = [["Yayında", s.products.active, "bg-good", "yayinda"], ["Taslak", s.products.draft, "bg-[#f5a524]", "taslak"], ["Arşiv", archive, "bg-[#a9b0bc]", "arsiv"]];
   const wa: [string, string][] = [["whatsapp_price_request", "Fiyat sorma"], ["whatsapp_order_click", "Tek ürün siparişi"], ["whatsapp_order_list_submit", "Liste gönderme"], ["whatsapp_click", "Genel mesaj"], ["add_to_order_list", "Listeye ekleme"], ["telegram_click", "Telegram'a geçiş"]], clicks = s.byDay.reduce((n, d) => n + d.wa, 0);
   const more = (href: string) => <Link href={href} className="rounded-md text-[0.8125rem] font-semibold text-accent hover:underline">Hepsini gör</Link>;
+  const owed = Object.entries(sales?.receivable ?? {}) as [Currency, number][], cash = (list: [Currency, number][]) => (list.length ? list.map(([c, v]) => <span key={c} className="block">{formatMoney(v, c)}</span>) : "0");
   return (
     <div className="page">
       <Head title={`Merhaba, ${user.name.split(" ")[0]}`} text={new Date().toLocaleDateString("tr-TR", { day: "numeric", month: "long", weekday: "long", timeZone: "Europe/Istanbul" })}><nav aria-label="Süre" className={`${SEG} !bg-[#e6e8ec]`}>{RANGES.map((d) => <Link key={d} href={`/admin?gun=${d}`} scroll={false} aria-current={d === days ? "true" : undefined} className={SEG_ITEM}>{d} gün</Link>)}</nav></Head>
-      {sp.yetki && <p role="alert" className="mb-5 flex items-center gap-2.5 rounded-xl bg-[#f5a524]/15 px-4 py-3 text-sm font-semibold text-warn"><Sign name="lock" />Bu bölümü açmak için yönetici yetkisi gerekiyor.</p>}
+      {sp.yetki && <p role="alert" className="mb-5 flex items-center gap-2.5 rounded-xl bg-[#f5a524]/15 px-4 py-3 text-sm font-semibold text-warn"><Sign name="lock" />Bu bölümü açmak için yetkiniz yok.</p>}
 
       {done < steps.length && (
         <Panel className="mb-4 lg:mb-5">
@@ -60,6 +64,18 @@ export default async function Page({ searchParams }: PageProps<"/admin">) {
         <Kpi icon="list" label="Listeye ekleme" value={s.count("add_to_order_list")}><span className="text-xs text-soft">Son {days} gün</span></Kpi>
         <Kpi icon="inbox" label="Bekleyen talep" value={s.visitors.requests} href="/admin/talepler"><span className="text-xs text-soft">{s.visitors.requests ? "Yanıtınızı bekliyor" : "Hepsi görüldü"}</span></Kpi>
       </dl>
+
+      {sales && (
+        <div className="mb-4 grid grid-cols-1 gap-4 lg:mb-5 lg:grid-cols-2 lg:gap-5 xl:grid-cols-3">
+          <Panel icon="wallet" title="Satış" aside={<ButtonLink size="s" href="/admin/siparisler/yeni"><Sign name="plus" className="size-4" />Sipariş gir</ButtonLink>}><dl className="divide-y divide-line text-sm">
+            <div className="flex items-center justify-between py-2.5"><dt><Link href="/admin/siparisler?durum=acik" className="hover:text-accent">Açık sipariş</Link></dt><dd className="font-semibold tabular-nums">{nf.format(sales.open)}</dd></div>
+            <div className="flex items-center justify-between py-2.5"><dt>Bu ay onaylanan sipariş</dt><dd className="font-semibold tabular-nums">{nf.format(sales.month.reduce((n, m) => n + m.n, 0))}</dd></div>
+            <div className="flex items-start justify-between py-2.5"><dt>Bu ayın satışı</dt><dd className="text-end font-semibold tabular-nums">{cash(sales.month.map((m) => [m.currency, Number(m.total)]))}</dd></div>
+            <div className="flex items-start justify-between py-2.5"><dt><Link href="/admin/musteriler?liste=borc" className="hover:text-accent">Toplam alacak</Link></dt><dd className="text-end font-semibold tabular-nums">{cash(owed)}</dd></div></dl></Panel>
+          <Panel icon="bag" title="Son siparişler" aside={sales.last.length > 0 && more("/admin/siparisler")}>{sales.last.length ? <OrderLines rows={sales.last} named /> : <Empty icon="bag" title="Henüz sipariş yok" text="WhatsApp'tan gelen ilk siparişi girince burada görünür." />}</Panel>
+          <Panel icon="bell" title="Aranacak müşteriler" className="lg:max-xl:col-span-2">{sales.follow.length ? <ul className="-mx-2 space-y-0.5">{sales.follow.map((c) => <li key={c.id}><Link href={`/admin/musteriler/${c.id}`} className="block rounded-xl p-2 text-sm hover:bg-paper"><span className="flex justify-between gap-3"><span className="min-w-0 truncate font-semibold">{c.name}</span><span className="shrink-0 text-xs text-warn">{c.on && day(c.on)}</span></span>{c.note && <span className="block truncate text-xs text-soft">{c.note}</span>}</Link></li>)}</ul> : <Empty icon="bell" title="Bugün aranacak müşteri yok" text="Müşteri kartından hatırlatma kurabilirsiniz." />}</Panel>
+        </div>
+      )}
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-5">
         <Panel><Daily icon="users" title="Günlük ziyaretçi" unit="ziyaretçi" data={s.byDay.map((d) => ({ day: d.day, value: d.visitors }))} /></Panel>

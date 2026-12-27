@@ -1,8 +1,9 @@
 /** Tabloların tek kaynağı. Değiştirdikten sonra `npm run db:degisiklik` çalıştırın ve oluşan dosyayı da kaydedin.
  *  Her tabloda satır güvenliği (RLS) açıktır ve hiç izin tanımlanmaz: tablolara yalnızca sunucunun bağlantısı erişir. */
 import { sql } from "drizzle-orm";
-import { bigserial, boolean, check, index, integer, jsonb, pgTable, primaryKey, serial, text, timestamp, unique, type AnyPgColumn } from "drizzle-orm/pg-core";
-import type { L10n } from "../i18n/config.ts";
+import { bigint, bigserial, boolean, check, date, index, integer, jsonb, pgTable, primaryKey, serial, text, timestamp, unique, uniqueIndex, type AnyPgColumn } from "drizzle-orm/pg-core";
+import type { Currency, CustomerStage, Method, OrderLine, OrderStatus, Source } from "../crm.ts";
+import type { L10n, Lang } from "../i18n/config.ts";
 import type { Faq, ListItem, PackItem, Role, SaleUnit, Season, Status } from "../types.ts";
 
 const l10n = (name: string) => jsonb(name).$type<L10n>().notNull().default({});
@@ -91,3 +92,29 @@ export const events = pgTable("events", {
 export const orderRequests = pgTable("order_requests", {
   token: text("token").primaryKey(), lang: text("lang").notNull(), items: jsonb("items").$type<ListItem[]>().notNull(), seen: boolean("seen").notNull().default(false), createdAt: created(), expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
 }, (t) => [index("order_requests_time").on(t.createdAt)]).enableRLS();
+
+/* ── Müşteri ve sipariş defteri: yalnızca panelde görünür. Tutarlar kuruş (sent) olarak tam sayıdır. ── */
+const money = (name: string) => bigint(name, { mode: "number" }).notNull().default(0);
+export const customers = pgTable("customers", {
+  id: serial("id").primaryKey(), name: text("name").notNull(), contact: text("contact").notNull().default(""), phone: text("phone").notNull().default(""),
+  /** Ülke koduyla, yalnızca rakam. Aynı kişinin iki kez açılmasını önler. */
+  phoneKey: text("phone_key").notNull().default(""), email: text("email").notNull().default(""), lang: text("lang").$type<Lang>().notNull().default("tr"),
+  country: text("country").notNull().default(""), city: text("city").notNull().default(""), address: text("address").notNull().default(""), taxOffice: text("tax_office").notNull().default(""), taxNo: text("tax_no").notNull().default(""),
+  stage: text("stage").$type<CustomerStage>().notNull().default("aday"), source: text("source").$type<Source>().notNull().default("whatsapp"), currency: text("currency").$type<Currency>().notNull().default("TRY"),
+  followOn: date("follow_on", { mode: "string" }), followNote: text("follow_note").notNull().default(""), searchText: text("search_text").notNull().default(""), author: text("author").notNull().default(""), createdAt: created(), updatedAt: updated(),
+}, (t) => [uniqueIndex("customers_phone").on(t.phoneKey).where(sql`${t.phoneKey} <> ''`), index("customers_follow").on(t.followOn), check("customers_stage_ok", sql`${t.stage} in ('aday','aktif','pasif')`)]).enableRLS();
+export const customerNotes = pgTable("customer_notes", {
+  id: serial("id").primaryKey(), customerId: integer("customer_id").notNull().references(() => customers.id, { onDelete: "cascade" }), text: text("text").notNull(), author: text("author").notNull().default(""), createdAt: created(),
+}, (t) => [index("customer_notes_customer").on(t.customerId, t.createdAt)]).enableRLS();
+export const orders = pgTable("orders", {
+  id: serial("id").primaryKey(), customerId: integer("customer_id").notNull().references(() => customers.id, { onDelete: "restrict" }), status: text("status").$type<OrderStatus>().notNull().default("yeni"),
+  orderedOn: date("ordered_on", { mode: "string" }).notNull(), currency: text("currency").$type<Currency>().notNull().default("TRY"), items: jsonb("items").$type<OrderLine[]>().notNull(),
+  discount: money("discount"), shipping: money("shipping"), /** Sunucuda hesaplanır */ total: money("total"), pieces: integer("pieces").notNull().default(0),
+  carrier: text("carrier").notNull().default(""), tracking: text("tracking").notNull().default(""), note: text("note").notNull().default(""),
+  /** Sitedeki paylaşılan listeden açıldıysa o listenin anahtarı */
+  request: text("request"), author: text("author").notNull().default(""), createdAt: created(), updatedAt: updated(),
+}, (t) => [index("orders_customer").on(t.customerId), index("orders_status").on(t.status, t.orderedOn), uniqueIndex("orders_request").on(t.request), check("orders_status_ok", sql`${t.status} in ('yeni','onaylandi','hazirlaniyor','kargoda','teslim','iptal')`), check("orders_total_ok", sql`${t.total} >= 0`)]).enableRLS();
+export const payments = pgTable("payments", {
+  id: serial("id").primaryKey(), customerId: integer("customer_id").notNull().references(() => customers.id, { onDelete: "restrict" }), orderId: integer("order_id").references(() => orders.id, { onDelete: "set null" }),
+  amount: money("amount"), currency: text("currency").$type<Currency>().notNull(), method: text("method").$type<Method>().notNull().default("havale"), paidOn: date("paid_on", { mode: "string" }).notNull(), note: text("note").notNull().default(""), author: text("author").notNull().default(""), createdAt: created(),
+}, (t) => [index("payments_customer").on(t.customerId), index("payments_order").on(t.orderId), check("payments_amount_ok", sql`${t.amount} > 0`)]).enableRLS();

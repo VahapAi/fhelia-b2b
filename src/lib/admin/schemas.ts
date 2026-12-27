@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { CURRENCIES, METHODS, ORDER_STATUSES, phoneKey, SOURCES, STAGES } from "../crm.ts";
 import { LANGS } from "../i18n/config.ts";
 import { zHref, zImage, zL10n } from "../site/doc.ts";
 import { ROLES, SEASONS, STATUSES } from "../types.ts";
@@ -51,3 +52,27 @@ export const email = z.string().trim().toLowerCase().max(200).pipe(z.email("E-po
 export const zUser = z.object({ id: id.optional(), email, name: z.string().trim().min(2, "Ad gerekli.").max(80), role: z.enum(ROLES), active: z.boolean(), password: z.union([z.literal(""), password]) });
 export type UserInput = z.input<typeof zUser>;
 export { zHref };
+
+/* ── Müşteri ve sipariş defteri ── */
+const line = (max: number) => z.string().trim().max(max, `En fazla ${max} karakter yazılabilir.`);
+const isoDay = z.string().regex(/^20\d\d-\d\d-\d\d$/, "Tarih seçin.").refine((v) => !Number.isNaN(Date.parse(v)), "Tarih hatalı.");
+const amount = z.number().int().min(0, "Tutar eksi olamaz.").max(1e12, "Tutar çok büyük.");
+const phone = line(40).refine((v) => v === "" || /^\d{8,15}$/.test(phoneKey(v)), "Telefon numarası eksik ya da hatalı.");
+export const zCustomer = z.object({
+  id: id.optional(), name: line(160).min(2, "Firma ya da müşteri adı gerekli."), contact: line(120), phone, email: z.union([z.literal(""), z.email("E-posta adresi hatalı.")]), lang: z.enum(LANGS), country: line(80), city: line(80), address: line(600),
+  taxOffice: line(100), taxNo: line(30), stage: z.enum(STAGES), source: z.enum(SOURCES), currency: z.enum(CURRENCIES),
+});
+export const zFollow = z.object({ id, followOn: isoDay.nullable(), followNote: line(300), done: z.boolean().optional() });
+export const zNote = z.object({ customerId: id, text: line(4000).min(1, "Not boş olamaz.") });
+export const zOrderLine = z.object({
+  productId: id.nullable(), code: line(60), name: line(200).min(1, "Ürün adı gerekli."), image: z.string().max(600), color: line(60), colorName: line(80), saleUnit: z.enum(["seri", "adet"]), pack: z.array(z.object({ size: line(20), qty: z.number().int().min(1).max(99) })).max(40),
+  sizes: z.array(z.object({ size: line(20), units: z.number().int().min(1).max(99999) })).min(1, "Adedi yazılmamış ürün var.").max(40), price: amount.nullable(),
+});
+export const zSale = z.object({
+  id: id.optional(), customerId: id.nullable(), newCustomer: z.object({ name: line(160).min(2, "Yeni müşterinin adını yazın."), contact: line(120), phone }).nullable(), status: z.enum(ORDER_STATUSES), orderedOn: isoDay, currency: z.enum(CURRENCIES),
+  items: z.array(zOrderLine).min(1, "Siparişe en az bir ürün ekleyin.").max(500), discount: amount, shipping: amount, carrier: line(80), tracking: line(120), note: line(4000), request: z.string().max(60).nullable(),
+});
+export const zPayment = z.object({ customerId: id, orderId: id.nullable(), amount: amount.min(1, "Ödeme tutarını yazın."), currency: z.enum(CURRENCIES), method: z.enum(METHODS), paidOn: isoDay, note: line(300) });
+export type CustomerInput = z.input<typeof zCustomer>;
+export type SaleInput = z.input<typeof zSale>;
+export type PaymentInput = z.input<typeof zPayment>;

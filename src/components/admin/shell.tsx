@@ -5,7 +5,7 @@ import { useState, type ReactNode } from "react";
 import { Icon } from "@/components/ui/icons";
 import { Sheet } from "@/components/ui/sheet";
 import { logout } from "@/lib/admin/actions/auth";
-import type { Role } from "@/lib/types";
+import { atLeast, type Role } from "@/lib/types";
 import { Sign, type SignName } from "./icons";
 import { groupsFor, isOn } from "./nav";
 import { QuickSearch } from "./quick-search";
@@ -29,7 +29,7 @@ export function Shell({ name, user, waiting, children }: Props) {
       </div>
     </nav>
   );
-  const tabs: [string, string, SignName][] = [["/admin", "Özet", "home"], ["/admin/urunler", "Ürünler", "box"], ["/admin/talepler", "Talepler", "inbox"], ["/admin/editor", "Tasarım", "layout"]];
+  const tabs: [string, string, SignName][] = [["/admin", "Özet", "home"], ["/admin/urunler", "Ürünler", "box"], ...(atLeast(user.role, "editor") ? [["/admin/siparisler", "Siparişler", "bag"], ["/admin/musteriler", "Müşteriler", "contact"]] as [string, string, SignName][] : [["/admin/talepler", "Talepler", "inbox"], ["/admin/editor", "Tasarım", "layout"]] as [string, string, SignName][])];
   return (
     <div className="lg:grid lg:grid-cols-[16rem_minmax(0,1fr)]">
       <aside className="sticky top-0 h-dvh overflow-y-auto bg-[#121419] max-lg:hidden">{nav}</aside>
@@ -44,7 +44,7 @@ export function Shell({ name, user, waiting, children }: Props) {
       </div>
       <nav data-altmenu aria-label="Alt menü" className="fixed inset-x-0 bottom-0 z-30 grid h-[var(--tab)] grid-cols-5 border-t border-line bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden">
         {tabs.map(([h, l, i]) => { const on = isOn(path, h); return <Link key={h} href={h} aria-current={on ? "page" : undefined} className={`relative flex flex-col items-center justify-center gap-1 text-micro font-semibold ${on ? "text-accent" : "text-soft"}`}><Sign name={i} className="size-5.5" />{l}{count(h, "absolute start-1/2 top-1.5 ms-1.5")}</Link>; })}
-        <button type="button" onClick={() => setOpen(true)} aria-label="Menü" className="flex flex-col items-center justify-center gap-1 text-micro font-semibold text-soft"><Sign name="menu" className="size-5.5" />Menü</button>
+        <button type="button" onClick={() => setOpen(true)} aria-label="Menü" className="relative flex flex-col items-center justify-center gap-1 text-micro font-semibold text-soft"><Sign name="menu" className="size-5.5" />Menü{!tabs.some(([h]) => h === "/admin/talepler") && count("/admin/talepler", "absolute start-1/2 top-1.5 ms-1.5")}</button>
       </nav>
       <Sheet open={open} onClose={() => setOpen(false)} label="Menü" side="start" className="!max-w-72 !bg-[#121419]">{nav}</Sheet>
     </div>

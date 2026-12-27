@@ -11,6 +11,8 @@ export type PackItem = { size: string; qty: number };
 export type Faq = { q: L10n; a: L10n };
 export const ROLES = ["yonetici", "editor", "izleyici"] as const;
 export type Role = (typeof ROLES)[number];
+const LEVEL: Record<Role, number> = { izleyici: 0, editor: 1, yonetici: 2 };
+export const atLeast = (have: Role, need: Role) => LEVEL[have] >= LEVEL[need];
 
 export type Settings = {
   name: string; logo: string; siteOpen: boolean; placeholder: boolean;

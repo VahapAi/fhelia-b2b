@@ -5,7 +5,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { cache } from "react";
 import { adminSessions, adminUsers, db, hasDb } from "../db";
-import type { Role } from "../types";
+import { atLeast, type Role } from "../types";
 
 const COOKIE = "panel", DAYS = 14, COST = { N: 2 ** 15, r: 8, p: 1, maxmem: 64 * 1024 * 1024 };
 const derive = (password: string, salt: Buffer) => new Promise<Buffer>((ok, no) => scrypt(password.normalize("NFKC"), salt, 32, COST, (e, k) => (e ? no(e) : ok(k))));
@@ -19,8 +19,7 @@ export const sha = (v: string) => createHash("sha256").update(v).digest("base64u
 export const sameSecret = (a: string, b: string) => timingSafeEqual(Buffer.from(sha(a)), Buffer.from(sha(b)));
 
 export type User = { id: number; email: string; name: string; role: Role };
-const LEVEL: Record<Role, number> = { izleyici: 0, editor: 1, yonetici: 2 };
-export const can = (user: { role: Role }, role: Role) => LEVEL[user.role] >= LEVEL[role];
+export const can = (user: { role: Role }, role: Role) => atLeast(user.role, role);
 
 export async function openSession(userId: number) {
   const d = await db(), token = randomBytes(32).toString("base64url"), expires = new Date(Date.now() + DAYS * 864e5);
