@@ -15,7 +15,7 @@ export const zProduct = z.object({
   status: z.enum(STATUSES), season: z.enum(SEASONS), name: name("Ürün adı"), description: zL10n(5000), fabric: zL10n(500), care: zL10n(2000), ...seo, keywords: z.string().trim().max(500),
   saleUnit: z.enum(["seri", "adet"]), pack: z.array(z.object({ size: z.string().trim().min(1, "Beden adı boş olamaz.").max(20), qty: z.number().int().min(1).max(999) })).min(1, "En az bir beden ekleyin.").max(30).refine((p) => new Set(p.map((x) => x.size.toLocaleLowerCase("tr"))).size === p.length, "Aynı beden iki kez yazılmış."),
   minOrder: z.number().int().min(1, "En az sipariş 1 olmalı.").max(9999), madeToOrder: z.boolean(), newMode: z.enum(["oto", "evet", "hayir"]), bestSeller: z.boolean(),
-  colors: z.array(z.object({ colorId: id, stock: z.number().int().min(0, "Stok 0'dan küçük olamaz.").max(1_000_000), soldOutSizes: z.array(z.string().max(20)).max(30) })).max(40).refine((c) => new Set(c.map((x) => x.colorId)).size === c.length, "Aynı renk iki kez eklenmiş."),
+  colors: z.array(z.object({ colorId: id, stock: z.number().int().min(0, "Stok 0'dan küçük olamaz.").max(1_000_000), /** Sayfa açıldığındaki stok: değiştirilmediyse o sırada düşen sipariş ezilmez */ was: z.number().int().optional(), soldOutSizes: z.array(z.string().max(20)).max(30) })).max(40).refine((c) => new Set(c.map((x) => x.colorId)).size === c.length, "Aynı renk iki kez eklenmiş."),
   images: z.array(z.object({ url: zImage.refine((v) => !!v, "Görsel adresi boş."), colorId: id.nullable() })).max(60), collectionIds: z.array(id).max(100),
 }).refine((p) => p.status !== "yayinda" || (p.colors.length > 0 && p.images.length > 0), "Yayınlamak için en az bir renk ve bir görsel ekleyin. Şimdilik taslak olarak kaydedebilirsiniz.");
 export type ProductInput = z.input<typeof zProduct>;
@@ -70,7 +70,7 @@ export const zOrderLine = z.object({
 });
 export const zSale = z.object({
   id: id.optional(), customerId: id.nullable(), newCustomer: z.object({ name: line(160).min(2, "Yeni müşterinin adını yazın."), contact: line(120), phone }).nullable(), status: z.enum(ORDER_STATUSES), orderedOn: isoDay, currency: z.enum(CURRENCIES),
-  items: z.array(zOrderLine).min(1, "Siparişe en az bir ürün ekleyin.").max(500), discount: amount, shipping: amount, carrier: line(80), tracking: line(120), note: line(4000), request: z.string().max(60).nullable(),
+  items: z.array(zOrderLine).min(1, "Siparişe en az bir ürün ekleyin.").max(500), discount: amount, shipping: amount, carrier: line(80), tracking: line(120), note: line(4000), request: z.string().max(60).nullable(), /** Stok yetmese de kaydet */ force: z.boolean().optional(),
 });
 export const zPayment = z.object({ customerId: id, orderId: id.nullable(), amount: amount.min(1, "Ödeme tutarını yazın."), currency: z.enum(CURRENCIES), method: z.enum(METHODS), paidOn: isoDay, note: line(300) });
 export type CustomerInput = z.input<typeof zCustomer>;

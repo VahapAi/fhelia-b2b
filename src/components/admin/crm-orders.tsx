@@ -9,7 +9,7 @@ import { findProducts } from "@/lib/admin/actions/catalog";
 import { deleteOrder, findCustomers, orderProduct, readOrderMessage, saveOrder } from "@/lib/admin/actions/crm";
 import type { CustomerPick, OrderProduct, OrderQ, OrderRow } from "@/lib/admin/crm";
 import type { SaleInput } from "@/lib/admin/schemas";
-import { CURRENCIES, CURRENCY_NAMES, day, FIRM, formatMoney, linePieces, lineTotal, ORDER_NAMES, ORDER_STATUSES, orderMessage, orderNo, orderTotals, type Currency, type NameMap, type OrderLine, type OrderStatus } from "@/lib/crm";
+import { CURRENCIES, CURRENCY_NAMES, day, FIRM, formatMoney, linePieces, lineTotal, ORDER_NAMES, ORDER_STATUSES, orderMessage, orderNo, orderTotals, type Currency, type NameMap, type OrderLine, type OrderStatus, type StockUse } from "@/lib/crm";
 import { LANG_NAMES } from "@/lib/i18n/config";
 import { packLabel, unitPieces } from "@/lib/pack";
 import { waUrl } from "@/lib/whatsapp";
@@ -58,20 +58,20 @@ const keyed = (l: OrderLine): Line => ({ ...l, k: ++last });
 const bare = ({ productId, code, name, image, color, colorName, saleUnit, pack, sizes, price }: OrderLine): OrderLine => ({ productId, code, name, image, color, colorName, saleUnit, pack, sizes, price });
 
 export type SaleDraft = Omit<SaleInput, "customerId" | "newCustomer">;
-type Extra = { payments: Payment[]; names: NameMap; author: string; canDelete: boolean };
-export function OrderForm({ initial, customer: first, extra }: { initial: SaleDraft; customer: CustomerPick | null; extra?: Extra }) {
+type Extra = { status: OrderStatus; stockUse: StockUse[] | null; payments: Payment[]; names: NameMap; author: string; canDelete: boolean };
+export function OrderForm({ initial, customer: first, tracking, extra }: { initial: SaleDraft; customer: CustomerPick | null; tracking: boolean; extra?: Extra }) {
   const router = useRouter(), { busy, exec } = useRun();
-  const [o, setO] = useState(() => ({ ...initial, items: initial.items.map(keyed) })), [customer, setCustomer] = useState(first), [fresh, setFresh] = useState<{ name: string; contact: string; phone: string } | null>(null), [win, setWin] = useState<"" | "urun" | "mesaj">("");
+  const [o, setO] = useState(() => ({ ...initial, items: initial.items.map(keyed) })), [customer, setCustomer] = useState(first), [fresh, setFresh] = useState<{ name: string; contact: string; phone: string } | null>(null), [win, setWin] = useState<"" | "urun" | "mesaj">(""), [short, setShort] = useState<string[]>([]);
   const set = (v: Partial<typeof o>) => setO((x) => ({ ...x, ...v })), line = (k: number, v: Partial<OrderLine>) => setO((x) => ({ ...x, items: x.items.map((l) => (l.k === k ? { ...l, ...v } : l)) }));
   const body = (): SaleInput => ({ ...o, items: o.items.map(bare), customerId: customer?.id ?? null, newCustomer: customer ? null : fresh });
   const print = JSON.stringify(body()), [saved, setSaved] = useState(print), dirty = print !== saved;
   useLeaveGuard(dirty && !busy);
   const t = orderTotals(o), paid = extra?.payments.reduce((n, p) => n + p.amount, 0) ?? 0, cur = o.currency, f = (v: number) => formatMoney(v, cur), firm = FIRM.includes(o.status);
-  const save = () => {
+  const save = (force = false) => {
     if (!customer && !fresh) return notify("Önce müşteriyi seçin.", true);
     const empty = o.items.find((l) => !l.sizes.length);
     if (empty) return notify(`“${empty.name || "Elle eklenen ürün"}” için adet yazın ya da satırı silin.`, true);
-    exec(() => saveOrder(body()), o.id ? "Sipariş kaydedildi." : "Sipariş oluşturuldu.", (r) => { setSaved(print); if (!o.id) router.replace(`/admin/siparisler/${r.id}`); });
+    exec(() => saveOrder({ ...body(), force }), undefined, (r) => { if (!r.id) return setShort(r.short); setShort([]); setSaved(print); notify(`${o.id ? "Sipariş kaydedildi." : "Sipariş oluşturuldu."}${r.moved < 0 ? " Stoktan düşüldü." : r.moved > 0 ? " Stok geri eklendi." : ""}`); if (!o.id) router.replace(`/admin/siparisler/${r.id}`); });
   };
   /** Aynı ürünün aynı rengi zaten varsa adetler o satıra eklenir. */
   const add = (list: OrderLine[]) => setO((x) => {
@@ -84,6 +84,8 @@ export function OrderForm({ initial, customer: first, extra }: { initial: SaleDr
     }
     return { ...x, items };
   });
+  const use = extra?.stockUse, lack = use?.reduce((n, u) => n + u.units - u.taken, 0) ?? 0, wasFirm = !!extra && FIRM.includes(extra.status);
+  const stockNote = use ? (firm ? `Ürünler stoktan düşüldü.${lack ? ` ${lack} eksik çıktı.` : ""}` : "Kaydedince ürünler stoğa geri eklenir.") : !tracking ? "Stok takibi kapalı, sipariş stoktan düşmez." : wasFirm ? "Stok takibi açılmadan onaylandı, stoktan düşülmedi." : firm ? "Kaydedince stoktan düşer." : "Onaylanınca stoktan düşer.";
   const text = o.id && !dirty ? orderMessage({ ...o, id: o.id }, customer?.lang ?? "tr", extra?.names) : "";
   return (
     <>
@@ -107,7 +109,7 @@ export function OrderForm({ initial, customer: first, extra }: { initial: SaleDr
           <Panel icon="file" title="Sipariş notu"><textarea rows={3} value={o.note} onChange={(e) => set({ note: e.target.value })} aria-label="Sipariş notu" placeholder="Paketleme, etiket, özel istek… Müşteri görmez." className={input} /></Panel>
         </div>
         <div className="space-y-4 lg:space-y-5 xl:sticky xl:top-20">
-          <Panel icon="list" title="Durum"><div className="space-y-4"><Select label="Sipariş durumu" help={firm ? undefined : o.status === "yeni" ? "Onaylanana kadar müşterinin borcuna yazılmaz." : "İptal edilen sipariş borca yazılmaz."} value={o.status} onChange={(v) => set({ status: v as OrderStatus })} options={ORDER_STATUSES.map((s) => [s, ORDER_NAMES[s]] as const)} /><Text label="Sipariş tarihi" type="date" value={o.orderedOn} onChange={(orderedOn) => set({ orderedOn })} />
+          <Panel icon="list" title="Durum"><div className="space-y-4"><Select label="Sipariş durumu" help={firm ? undefined : o.status === "yeni" ? "Onaylanana kadar müşterinin borcuna yazılmaz." : "İptal edilen sipariş borca yazılmaz."} value={o.status} onChange={(v) => set({ status: v as OrderStatus })} options={ORDER_STATUSES.map((s) => [s, ORDER_NAMES[s]] as const)} />{o.status !== "iptal" || use ? <p className={`!mt-2 flex items-center gap-1.5 text-xs ${lack ? "text-warn" : "text-soft"}`}><Sign name="box" className="size-3.5" />{stockNote}</p> : null}<Text label="Sipariş tarihi" type="date" value={o.orderedOn} onChange={(orderedOn) => set({ orderedOn })} />
             {(["kargoda", "teslim"].includes(o.status) || o.carrier || o.tracking) && <div className="grid grid-cols-2 gap-3"><Text label="Kargo firması" value={o.carrier} onChange={(carrier) => set({ carrier })} /><Text label="Takip no" value={o.tracking} onChange={(tracking) => set({ tracking })} /></div>}</div></Panel>
           <Panel icon="wallet" title="Tutar">
             <div className="space-y-3 text-sm"><Select label="Para birimi" value={cur} onChange={(v) => { set({ currency: v as Currency }); if (o.items.some((l) => l.price !== null)) notify("Para birimi değişti. Fiyatlar çevrilmedi, kontrol edin."); }} options={CURRENCIES.map((c) => [c, CURRENCY_NAMES[c]] as const)} />
@@ -123,10 +125,11 @@ export function OrderForm({ initial, customer: first, extra }: { initial: SaleDr
           {o.id && extra && <Panel icon="send" title="Müşteriye gönder" text={customer ? `Özet ${LANG_NAMES[customer.lang]} yazılır` : undefined}>
             {dirty ? <p className="text-sm text-soft">Göndermek için önce siparişi kaydedin.</p> : <div className="flex flex-wrap gap-2">{customer?.phoneKey ? <ButtonA size="s" href={waUrl(customer.phoneKey, text)} target="_blank" rel="noreferrer"><Sign name="chat" className="size-4" />WhatsApp&apos;tan gönder</ButtonA> : <p className="w-full text-sm text-soft">Müşterinin telefonu kayıtlı değil.</p>}<Button kind="quiet" size="s" onClick={() => navigator.clipboard.writeText(text).then(() => notify("Özet kopyalandı."), () => notify("Kopyalanamadı.", true))}>Özeti kopyala</Button></div>}
           </Panel>}
-          {o.id && extra && <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-soft"><span>{extra.author && `Giren: ${extra.author}`}</span>{extra.canDelete && <Confirm title={`${orderNo(o.id)} silinsin mi?`} text="Sipariş kalıcı olarak silinir. Kaydı tutmak isterseniz durumunu “İptal” yapın." disabled={busy} onYes={() => exec(() => deleteOrder(o.id!), "Sipariş silindi.", () => router.replace("/admin/siparisler"))}>Siparişi sil</Confirm>}</div>}
+          {o.id && extra && <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-soft"><span>{extra.author && `Giren: ${extra.author}`}</span>{extra.canDelete && <Confirm title={`${orderNo(o.id)} silinsin mi?`} text={`Sipariş kalıcı olarak silinir.${use ? (extra.status === "teslim" ? " Teslim edildiği için stok geri eklenmez." : " Ürünler stoğa geri eklenir.") : ""} Kaydı tutmak isterseniz durumunu “İptal” yapın.`} disabled={busy} onYes={() => exec(() => deleteOrder(o.id!), "Sipariş silindi.", () => router.replace("/admin/siparisler"))}>Siparişi sil</Confirm>}</div>}
         </div>
       </div>
-      <SaveBar dirty={dirty || !o.id} busy={busy} onSave={save} />
+      <SaveBar dirty={dirty || !o.id} busy={busy} onSave={() => save()} />
+      <Sheet open={short.length > 0} onClose={() => setShort([])} label="Stok yetmiyor" side="up"><DialogHead title="Stok yetmiyor" onClose={() => setShort([])} /><div className="p-5"><ul className="max-h-60 list-disc space-y-1 overflow-y-auto ps-5 text-sm">{short.map((x) => <li key={x}>{x}</li>)}</ul><p className="mt-4 text-sm text-soft">Yine de kaydederseniz eldeki stok düşer, bu renkler sitede “Tükendi” görünür. Sipariş henüz kaydedilmedi.</p></div><div className="flex justify-end gap-2 border-t border-line p-4"><Button kind="quiet" onClick={() => setShort([])}>Vazgeç</Button><Button disabled={busy} onClick={() => save(true)}>Yine de kaydet</Button></div></Sheet>
       <Sheet open={win === "urun"} onClose={() => setWin("")} label="Katalogdan ekle"><AddProduct customerId={customer?.id ?? null} currency={cur} lines={o.items} onAdd={(l) => { add(l); notify(`${l.reduce((n, x) => n + linePieces(x), 0)} adet eklendi.`); }} onClose={() => setWin("")} /></Sheet>
       <Sheet open={win === "mesaj"} onClose={() => setWin("")} label="WhatsApp mesajından doldur" side="up"><FromMessage onClose={() => setWin("")} onDone={(l, request) => { add(l); if (request && !o.id) set({ request }); setWin(""); }} /></Sheet>
     </>
@@ -148,16 +151,16 @@ function CustomerSearch({ onPick, onNew }: { onPick: (c: CustomerPick) => void; 
   );
 }
 function AddProduct({ customerId, currency, lines, onAdd, onClose }: { customerId: number | null; currency: Currency; lines: OrderLine[]; onAdd: (l: OrderLine[]) => void; onClose: () => void }) {
-  const s = useSearch(findProducts, 1), { busy, exec } = useRun(), [p, setP] = useState<OrderProduct | null>(null), [units, setUnitsOf] = useState<Record<string, OrderLine["sizes"]>>({}), [price, setPrice] = useState<number | null>(null), [old, setOld] = useState("");
-  const pick = (id: number) => exec(() => orderProduct({ productId: id, customerId }), undefined, ({ product, last: l }) => { setP(product); setUnitsOf({}); setPrice(lines.find((x) => x.productId === id && x.price !== null)?.price ?? (l?.currency === currency ? l.price : null)); setOld(l ? `Bu müşteriye son fiyat: ${formatMoney(l.price, l.currency)} (${day(l.on)})` : ""); });
-  const colors = p ? (p.colors.length ? p.colors : [{ slug: "", name: "", names: {}, hex: "", image: "" }]) : [];
+  const s = useSearch(findProducts, 1), { busy, exec } = useRun(), [p, setP] = useState<(OrderProduct & { tracking: boolean }) | null>(null), [units, setUnitsOf] = useState<Record<string, OrderLine["sizes"]>>({}), [price, setPrice] = useState<number | null>(null), [old, setOld] = useState("");
+  const pick = (id: number) => exec(() => orderProduct({ productId: id, customerId }), undefined, ({ product, tracking, last: l }) => { setP({ ...product, tracking }); setUnitsOf({}); setPrice(lines.find((x) => x.productId === id && x.price !== null)?.price ?? (l?.currency === currency ? l.price : null)); setOld(l ? `Bu müşteriye son fiyat: ${formatMoney(l.price, l.currency)} (${day(l.on)})` : ""); });
+  const colors = p ? (p.colors.length ? p.colors : [{ slug: "", name: "", names: {}, hex: "", stock: 0, image: "" }]) : [];
   const made = p ? colors.flatMap((c): OrderLine[] => (units[c.slug]?.length ? [{ productId: p.id, code: p.code, name: p.name, image: c.image, color: c.slug, colorName: c.name, saleUnit: p.saleUnit, pack: p.pack, sizes: units[c.slug], price }] : [])) : [], n = made.reduce((a, l) => a + linePieces(l), 0);
   return (
     <div className="flex h-full flex-col"><DialogHead title={p ? p.name : "Katalogdan ekle"} onClose={onClose} />
       {!p ? <><div className="border-b border-line p-4"><input autoFocus type="search" value={s.q} onChange={(e) => s.setQ(e.target.value)} aria-label="Ürün ara" placeholder="Model kodu ya da ürün adı" className={input} /></div>
         <ul className="flex-1 divide-y divide-line overflow-y-auto">{s.list.map((x) => <li key={x.id}><button type="button" disabled={busy} onClick={() => pick(x.id)} className="flex w-full items-center gap-3 px-4 py-2.5 text-start text-sm hover:bg-paper"><span className={`${THUMB} h-14 w-11`}>{x.image && <Image src={x.image} alt="" fill sizes="44px" className="object-cover" />}</span><span className="min-w-0 flex-1"><span className="block font-semibold">{x.name}</span><span className="block text-xs break-all text-soft">{x.code}</span></span><Icon name="right" className="size-4 text-soft" /></button></li>)}{s.none && <li role="status" className="px-4 py-10 text-center text-sm text-soft">Bu aramaya uyan ürün yok.</li>}{!s.term && <li className="px-4 py-10 text-center text-sm text-soft">Ürünü bulmak için kodunu ya da adını yazın.</li>}</ul></>
         : <><div className="flex-1 overflow-y-auto"><div className="border-b border-line p-4"><Field label="Adet fiyatı" help={old || "Fiyat henüz belli değilse boş bırakın, sonra yazabilirsiniz."}><Money label="Adet fiyatı" currency={currency} value={price} onChange={setPrice} className="w-40" /></Field></div>
-          <ul className="divide-y divide-line">{colors.map((c, i) => <li key={c.slug} className="flex gap-3 p-4"><span className={`${THUMB} h-16 w-12`}>{c.image && <Image src={c.image} alt="" fill sizes="48px" className="object-cover" />}</span><div className="min-w-0 flex-1">{c.name && <p className="mb-1.5 flex items-center gap-2 text-sm font-semibold"><span aria-hidden className="size-3.5 rounded-full ring-1 ring-ink/15" style={{ background: c.hex }} />{c.name}</p>}<Sizes focus={i === 0} line={{ saleUnit: p.saleUnit, pack: p.pack, sizes: units[c.slug] ?? [], name: p.name, colorName: c.name }} onChange={(v) => setUnitsOf((x) => ({ ...x, [c.slug]: v }))} /></div></li>)}</ul></div>
+          <ul className="divide-y divide-line">{colors.map((c, i) => <li key={c.slug} className="flex gap-3 p-4"><span className={`${THUMB} h-16 w-12`}>{c.image && <Image src={c.image} alt="" fill sizes="48px" className="object-cover" />}</span><div className="min-w-0 flex-1">{c.name && <p className="mb-1.5 flex items-center gap-2 text-sm font-semibold"><span aria-hidden className="size-3.5 rounded-full ring-1 ring-ink/15" style={{ background: c.hex }} />{c.name}{p.tracking && <span className={`ms-auto text-xs font-medium ${c.stock ? "text-soft" : "text-danger"}`}>{c.stock ? `Stok ${c.stock} ${p.saleUnit}` : "Tükendi"}</span>}</p>}<Sizes focus={i === 0} line={{ saleUnit: p.saleUnit, pack: p.pack, sizes: units[c.slug] ?? [], name: p.name, colorName: c.name }} onChange={(v) => setUnitsOf((x) => ({ ...x, [c.slug]: v }))} /></div></li>)}</ul></div>
           <div className="flex items-center gap-2 border-t border-line p-4"><Button kind="quiet" onClick={() => setP(null)}>Başka ürün</Button><Button className="ms-auto" disabled={!n} onClick={() => { onAdd(made); setP(null); s.setQ(""); }}>{n ? `${n} adet ekle` : "Adet yazın"}</Button></div></>}
     </div>
   );

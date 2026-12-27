@@ -29,6 +29,13 @@
       "when": 1798414451763,
       "tag": "0003_musteri_siparis",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798415230609,
+      "tag": "0004_siparis_stok",
+      "breakpoints": true
     }
   ]
 }

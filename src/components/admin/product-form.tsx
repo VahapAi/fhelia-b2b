@@ -28,7 +28,7 @@ export function ProductForm({ initial, options: o, canEdit }: { initial: Product
   /** Kayıt sürerken yazılanlar silinmez: yalnızca o sırada değişmemiş alanlar sunucudan gelenle yenilenir. */
   const merge = (v: Partial<ProductInput>) => { setP((x) => ({ ...x, ...Object.fromEntries(Object.entries(v).filter(([k]) => x[k as "slug"] === p[k as "slug"])) })); setSaved(JSON.stringify({ ...p, ...v })); };
   const save = (status = p.status) => exec(() => saveProduct({ ...p, status }), undefined, (r) => {
-    merge({ status, id: r.id, slug: r.slug, ...r.texts });
+    merge({ status, id: r.id, slug: r.slug, ...r.texts, colors: p.colors.map((c) => ({ ...c, was: c.stock })) });
     notify(`${status === "yayinda" ? "Kaydedildi ve sitede yayında." : "Kaydedildi."}${r.state === "tamam" ? " Diğer dillere çevrildi." : ""}`);
     if (r.state === "eksik") notify("Çeviri tamamlanamadı. Ürün kayıtlı; eksik dillerde Türkçesi görünür. Ürün listesinden yeniden deneyebilirsiniz.", true);
     if (!p.id) router.replace(`/admin/urunler/${r.id}`);

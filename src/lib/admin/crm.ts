@@ -76,12 +76,12 @@ async function nameMap(d: DB, items: OrderLine[]): Promise<NameMap> {
 /** Sipariş satırı için ürünler: arşivdeki ve taslaktaki ürün de sipariş edilebilir. */
 export async function orderProducts(d: DB, ids: number[]) {
   if (!ids.length) return [];
-  const rows = await d.select({ id: s.products.id, code: s.products.code, name: s.products.name, saleUnit: s.products.saleUnit, pack: s.products.pack }).from(s.products).where(inArray(s.products.id, ids));
-  const cols = await d.select({ productId: s.productColors.productId, id: s.colors.id, slug: s.colors.slug, name: s.colors.name, hex: s.colors.hex }).from(s.productColors).innerJoin(s.colors, eq(s.colors.id, s.productColors.colorId)).where(inArray(s.productColors.productId, ids)).orderBy(asc(s.productColors.position));
+  const rows = await d.select({ id: s.products.id, code: s.products.code, name: s.products.name, saleUnit: s.products.saleUnit, pack: s.products.pack, made: s.products.madeToOrder }).from(s.products).where(inArray(s.products.id, ids));
+  const cols = await d.select({ productId: s.productColors.productId, id: s.colors.id, slug: s.colors.slug, name: s.colors.name, hex: s.colors.hex, stock: s.productColors.stock }).from(s.productColors).innerJoin(s.colors, eq(s.colors.id, s.productColors.colorId)).where(inArray(s.productColors.productId, ids)).orderBy(asc(s.productColors.position));
   const imgs = await d.select({ productId: s.productImages.productId, colorId: s.productImages.colorId, url: s.productImages.url }).from(s.productImages).where(inArray(s.productImages.productId, ids)).orderBy(asc(s.productImages.position), asc(s.productImages.id));
   return rows.map((p) => {
     const own = imgs.filter((i) => i.productId === p.id);
-    return { id: p.id, code: p.code, name: pick(p.name, "tr"), saleUnit: p.saleUnit, pack: p.pack, colors: cols.filter((c) => c.productId === p.id).map((c) => ({ slug: c.slug, name: pick(c.name, "tr"), names: c.name, hex: c.hex, image: own.find((i) => i.colorId === c.id)?.url ?? own[0]?.url ?? "" })) };
+    return { id: p.id, code: p.code, name: pick(p.name, "tr"), saleUnit: p.saleUnit, pack: p.pack, made: p.made, colors: cols.filter((c) => c.productId === p.id).map((c) => ({ slug: c.slug, name: pick(c.name, "tr"), names: c.name, hex: c.hex, stock: c.stock, image: own.find((i) => i.colorId === c.id)?.url ?? own[0]?.url ?? "" })) };
   });
 }
 export type OrderProduct = Awaited<ReturnType<typeof orderProducts>>[number];

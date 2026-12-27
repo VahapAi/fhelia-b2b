@@ -1,15 +1,17 @@
 "use server";
 import { and, eq, ne, sql } from "drizzle-orm";
 import { z } from "zod";
+import { getSettings } from "@/lib/catalog";
 import { FIRM, orderTotals, phoneKey, today, type OrderLine } from "@/lib/crm";
 import type { DB } from "@/lib/db";
 import * as s from "@/lib/db/schema";
 import { fold } from "@/lib/i18n/config";
 import { lastPrice, lineOf, orderProducts, readMessage, searchCustomers } from "../crm";
-import { run, UserError } from "../run";
+import { refresh, run, UserError } from "../run";
 import { id, zCustomer, zFollow, zNote, zPayment, zSale, type CustomerInput, type PaymentInput, type SaleInput } from "../schemas";
+import { planStock } from "../stock";
 
-/* Bu kayıtlar sitede görünmez; bu yüzden site önbelleği yenilenmez. İzleyici yetkisi müşteri bilgisine erişemez. */
+/* Bu kayıtlar sitede görünmez; site önbelleği yalnızca stok değişince yenilenir. İzleyici yetkisi müşteri bilgisine erişemez. */
 type Person = { name: string; contact: string; phone: string; email: string; city: string; country: string; taxNo: string };
 const searchable = (c: Person) => `${fold([c.name, c.contact, c.city, c.country, c.email, c.taxNo].join(" "))} ${phoneKey(c.phone)}`;
 async function freePhone(d: DB, phone: string, own?: number) {
@@ -66,14 +68,19 @@ async function settle(d: DB, items: OrderLine[], before: OrderLine[]): Promise<O
   });
 }
 export async function saveOrder(input: SaleInput) {
-  return run("editor", zSale, input, (v, db, user) => db.transaction(async (d) => {
-    const { id: oid, newCustomer, customerId: picked, request, ...o } = v;
+  const { stockTracking } = await getSettings();
+  const r = await run("editor", zSale, input, (v, db, user) => db.transaction(async (d) => {
+    const { id: oid, newCustomer, customerId: picked, request, force, ...o } = v;
     const [old] = oid ? await d.select().from(s.orders).where(eq(s.orders.id, oid)).for("update") : [];
     if (oid && !old) throw new UserError("Sipariş bulunamadı. Silinmiş olabilir.");
     const [list] = request && !old ? await d.select().from(s.orderRequests).where(eq(s.orderRequests.token, request)) : [];
     if (list) { const [same] = await d.select({ id: s.orders.id }).from(s.orders).where(eq(s.orders.request, list.token)); if (same) throw new UserError(`Bu talep zaten #${1000 + same.id} numaralı siparişe çevrildi.`); }
     const items = await settle(d, v.items, old?.items ?? []), t = orderTotals({ ...o, items });
     if (t.total < 0) throw new UserError("İndirim, siparişin tutarından büyük olamaz.");
+    // Stok takibi kapalıyken onaylanmış sipariş sonradan stoktan düşmez; stoktan düşmüş sipariş ise iptalde geri verir
+    const firm = FIRM.includes(o.status), counts = firm && (old?.stockUse ? true : stockTracking && !(old && FIRM.includes(old.status)));
+    const stock = counts || old?.stockUse ? await planStock(d, counts ? items : null, old?.stockUse ?? null) : null;
+    if (stock?.short.length && !force) return { id: null, short: stock.short, moved: 0 };
     let customerId = picked;
     if (newCustomer) {
       const c = { ...newCustomer, email: "", city: "", country: "", taxNo: "" };
@@ -81,24 +88,34 @@ export async function saveOrder(input: SaleInput) {
     }
     const [customer] = customerId ? await d.select({ id: s.customers.id, stage: s.customers.stage }).from(s.customers).where(eq(s.customers.id, customerId)) : [];
     if (!customer) throw new UserError("Müşteri seçin ya da yeni müşterinin adını yazın.");
-    const values = { ...o, customerId: customer.id, items, total: t.total, pieces: t.pieces, updatedAt: new Date() };
+    const values = { ...o, customerId: customer.id, items, total: t.total, pieces: t.pieces, stockUse: stock?.use ?? null, updatedAt: new Date() };
     let saved = oid;
     if (old) {
       if (old.currency !== o.currency && (await d.select({ id: s.payments.id }).from(s.payments).where(eq(s.payments.orderId, old.id)).limit(1)).length) throw new UserError("Bu siparişe ödeme girilmiş, para birimi değiştirilemez. Önce ödemeyi silin.");
       await d.update(s.orders).set(values).where(eq(s.orders.id, old.id));
       if (old.customerId !== customer.id) await d.update(s.payments).set({ customerId: customer.id }).where(eq(s.payments.orderId, old.id));
     } else saved = (await d.insert(s.orders).values({ ...values, request: list?.token ?? null, author: user.name }).returning({ id: s.orders.id }))[0].id;
+    await stock?.apply();
     if (list) await d.update(s.orderRequests).set({ seen: true }).where(eq(s.orderRequests.token, list.token));
     // Onaylanan ilk siparişle aday müşteri olur
     await d.update(s.customers).set({ updatedAt: new Date(), ...(customer.stage !== "aktif" && FIRM.includes(o.status) && { stage: "aktif" as const }) }).where(eq(s.customers.id, customer.id));
-    return { id: saved! };
+    return { id: saved!, short: stock?.short ?? [], moved: stock?.moved ?? 0 };
   }));
+  if (r.ok && r.data.moved) refresh();
+  return r;
 }
 export async function deleteOrder(input: number) {
-  return run("yonetici", id, input, async (oid, d) => {
+  const r = await run("yonetici", id, input, (oid, db) => db.transaction(async (d) => {
+    const [o] = await d.select({ status: s.orders.status, stockUse: s.orders.stockUse }).from(s.orders).where(eq(s.orders.id, oid)).for("update");
     if ((await d.select({ id: s.payments.id }).from(s.payments).where(eq(s.payments.orderId, oid)).limit(1)).length) throw new UserError("Bu siparişe ödeme girilmiş. Önce ödemeyi silin ya da siparişi “İptal” yapın.");
+    // Teslim edilen mal depoda değildir; kaydı silinince stok geri eklenmez
+    const stock = o?.stockUse && o.status !== "teslim" ? await planStock(d, null, o.stockUse) : null;
+    await stock?.apply();
     await d.delete(s.orders).where(eq(s.orders.id, oid));
-  });
+    return { moved: stock?.moved ?? 0 };
+  }));
+  if (r.ok && r.data.moved) refresh();
+  return r;
 }
 export async function addPayment(input: PaymentInput) {
   return run("editor", zPayment, input, async (v, d, user) => {
@@ -114,10 +131,11 @@ export async function deletePayment(input: number) {
   return run("editor", id, input, async (v, d) => { await d.delete(s.payments).where(eq(s.payments.id, v)); });
 }
 export async function orderProduct(input: { productId: number; customerId: number | null }) {
+  const { stockTracking } = await getSettings();
   return run("editor", z.object({ productId: id, customerId: id.nullable() }), input, async (v, d) => {
     const [product] = await orderProducts(d, [v.productId]);
     if (!product) throw new UserError("Ürün bulunamadı. Silinmiş olabilir.");
-    return { product, last: v.customerId ? await lastPrice(d, v.customerId, v.productId) : null };
+    return { product, tracking: stockTracking && !product.made, last: v.customerId ? await lastPrice(d, v.customerId, v.productId) : null };
   });
 }
 export async function readOrderMessage(input: string) {

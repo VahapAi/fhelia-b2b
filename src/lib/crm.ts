@@ -27,6 +27,8 @@ export type OrderLine = {
   saleUnit: SaleUnit; pack: PackItem[]; /** Seri satışta tek satırdır ve bedeni boştur */ sizes: { size: string; units: number }[];
   /** Bir ürünün (adedin) fiyatı, kuruş. Fiyat henüz verilmediyse boştur. */ price: number | null;
 };
+/** Siparişin stoktan aldığı. `taken`, stok yetmediyse `units`ten azdır; iptalde yalnızca alınan geri verilir. */
+export type StockUse = { productId: number; colorId: number; units: number; taken: number };
 export const linePieces = (l: Pick<OrderLine, "sizes" | "saleUnit" | "pack">) => l.sizes.reduce((n, x) => n + x.units, 0) * unitPieces(l.saleUnit, l.pack);
 export const lineTotal = (l: OrderLine) => linePieces(l) * (l.price ?? 0);
 export function orderTotals(o: { items: OrderLine[]; discount: number; shipping: number }) {

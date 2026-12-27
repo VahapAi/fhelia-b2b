@@ -2,7 +2,7 @@
  *  Her tabloda satır güvenliği (RLS) açıktır ve hiç izin tanımlanmaz: tablolara yalnızca sunucunun bağlantısı erişir. */
 import { sql } from "drizzle-orm";
 import { bigint, bigserial, boolean, check, date, index, integer, jsonb, pgTable, primaryKey, serial, text, timestamp, unique, uniqueIndex, type AnyPgColumn } from "drizzle-orm/pg-core";
-import type { Currency, CustomerStage, Method, OrderLine, OrderStatus, Source } from "../crm.ts";
+import type { Currency, CustomerStage, Method, OrderLine, OrderStatus, Source, StockUse } from "../crm.ts";
 import type { L10n, Lang } from "../i18n/config.ts";
 import type { Faq, ListItem, PackItem, Role, SaleUnit, Season, Status } from "../types.ts";
 
@@ -112,7 +112,7 @@ export const orders = pgTable("orders", {
   discount: money("discount"), shipping: money("shipping"), /** Sunucuda hesaplanır */ total: money("total"), pieces: integer("pieces").notNull().default(0),
   carrier: text("carrier").notNull().default(""), tracking: text("tracking").notNull().default(""), note: text("note").notNull().default(""),
   /** Sitedeki paylaşılan listeden açıldıysa o listenin anahtarı */
-  request: text("request"), author: text("author").notNull().default(""), createdAt: created(), updatedAt: updated(),
+  request: text("request"), /** Boşsa sipariş stoğa dokunmamıştır (onaysız ya da stok takibi kapalıyken onaylandı) */ stockUse: jsonb("stock_use").$type<StockUse[]>(), author: text("author").notNull().default(""), createdAt: created(), updatedAt: updated(),
 }, (t) => [index("orders_customer").on(t.customerId), index("orders_status").on(t.status, t.orderedOn), uniqueIndex("orders_request").on(t.request), check("orders_status_ok", sql`${t.status} in ('yeni','onaylandi','hazirlaniyor','kargoda','teslim','iptal')`), check("orders_total_ok", sql`${t.total} >= 0`)]).enableRLS();
 export const payments = pgTable("payments", {
   id: serial("id").primaryKey(), customerId: integer("customer_id").notNull().references(() => customers.id, { onDelete: "restrict" }), orderId: integer("order_id").references(() => orders.id, { onDelete: "set null" }),

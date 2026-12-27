@@ -8,6 +8,7 @@
 - Gizli değerler (veritabanı adresi, API anahtarı) koda, commit'e ya da sohbete yazılmaz; Vercel ortam değişkenlerinde durur.
 - Sitede fiyat gösterilmez, ödeme alınmaz. Fiyat ve onay WhatsApp'tan verilir; WhatsApp'a geçiş satış olarak kaydedilmez.
 - Müşteri, sipariş, fiyat ve ödeme kayıtları (`/admin/musteriler`, `/admin/siparisler`) yalnızca panelde görünür; izleyici yetkisi göremez. Tutarlar kuruş olarak tam sayı tutulur, toplam sunucuda hesaplanır, `src/lib/crm.ts` ortak kuraldır.
+- Stok takibi açıkken onaylanan sipariş stoktan düşer, iptalde geri döner. Siparişin aldığı miktar `orders.stock_use` alanında durur; stoğu sipariş yüzünden değiştiren tek yer `src/lib/admin/stock.ts` dosyasıdır.
 - Stok, toplam adet ve yetki her zaman sunucuda hesaplanır; tarayıcıdan gelen değere güvenilmez.
 - Tablo değişikliği: `src/lib/db/schema.ts` düzenlenir, `npm run db:degisiklik` çalıştırılır, oluşan dosya da kaydedilir.
 - Göndermeden önce: `npm run lint`, `npm run typecheck`, `npm run build`.

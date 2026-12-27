@@ -13,13 +13,13 @@ export async function saveProduct(input: ProductInput) {
   const r = await run("editor", zProduct, input, (p, db) => db.transaction(async (d) => {
     const { colors, images, collectionIds, id: pid, ...row } = p, sizes = new Set(p.pack.map((x) => x.size));
     if (!(await d.select({ id: s.categories.id }).from(s.categories).where(eq(s.categories.id, p.categoryId))).length) throw new UserError("Kategori bulunamadı.");
-    const slug = await freeSlug(d, p.slug || `${p.name.tr} ${p.code}`, pid), old = pid ? (await d.select({ publishedAt: s.products.publishedAt }).from(s.products).where(eq(s.products.id, pid)))[0] : undefined;
+    const slug = await freeSlug(d, p.slug || `${p.name.tr} ${p.code}`, pid), old = pid ? (await d.select({ publishedAt: s.products.publishedAt }).from(s.products).where(eq(s.products.id, pid)).for("no key update"))[0] : undefined, now = pid ? await d.select({ colorId: s.productColors.colorId, stock: s.productColors.stock }).from(s.productColors).where(eq(s.productColors.productId, pid)) : [];
     if (pid && !old) throw new UserError("Ürün bulunamadı. Silinmiş olabilir.");
     const values = { ...row, slug, publishedAt: old?.publishedAt ?? (p.status === "yayinda" ? new Date() : null), updatedAt: new Date() };
     const productId = pid ?? (await d.insert(s.products).values(values).returning({ id: s.products.id }))[0].id;
     if (pid) await d.update(s.products).set(values).where(eq(s.products.id, pid));
     await d.delete(s.productColors).where(eq(s.productColors.productId, productId));
-    if (colors.length) await d.insert(s.productColors).values(colors.map((c, position) => ({ ...c, soldOutSizes: c.soldOutSizes.filter((x) => sizes.has(x)), productId, position })));
+    if (colors.length) await d.insert(s.productColors).values(colors.map(({ was, ...c }, position) => ({ ...c, stock: c.stock === was ? now.find((x) => x.colorId === c.colorId)?.stock ?? c.stock : c.stock, soldOutSizes: c.soldOutSizes.filter((x) => sizes.has(x)), productId, position })));
     await d.delete(s.productImages).where(eq(s.productImages.productId, productId));
     const own = new Set(colors.map((c) => c.colorId));
     if (images.length) await d.insert(s.productImages).values(images.map((i, position) => ({ url: i.url, colorId: i.colorId && own.has(i.colorId) ? i.colorId : null, productId, position })));
