@@ -71,6 +71,6 @@ export const seedSite: SiteDoc = {
       { title: L("Sipariş rehberi", "Ordering guide", "Как заказать", "دليل الطلب"), links: [{ label: how, href: "/nasil-siparis-verilir" }, { label: L("Sıkça Sorulan Sorular", "FAQ", "Частые вопросы", "الأسئلة الشائعة"), href: "/sikca-sorulan-sorular" }, { label: L("İade ve Toptan Satış Koşulları", "Returns and Wholesale Terms", "Возврат и условия опта", "الإرجاع وشروط الجملة"), href: "/iade-ve-toptan-satis-kosullari" }] },
       { title: L("Yasal", "Legal", "Правовая информация", "قانوني"), links: [{ label: L("Gizlilik Politikası", "Privacy Policy", "Политика конфиденциальности", "سياسة الخصوصية"), href: "/gizlilik-politikasi" }, { label: L("Çerez Politikası", "Cookie Policy", "Политика cookie", "سياسة ملفات الارتباط"), href: "/cerez-politikasi" }, { label: L("KVKK Aydınlatma Metni", "Data Protection Notice (KVKK)", "Уведомление о защите данных (KVKK)", "إشعار حماية البيانات (KVKK)"), href: "/kvkk-aydinlatma-metni" }] },
     ],
-    agency: L("Tasarım ve yazılım: Neksus Digital", "Design and development: Neksus Digital", "Дизайн и разработка: Neksus Digital", "تصميم وتطوير: Neksus Digital"), agencyHref: "",
+    agency: L("Tasarım ve yazılım: Neksus Digital", "Design and development: Neksus Digital", "Дизайн и разработка: Neksus Digital", "تصميم وتطوير: Neksus Digital"), agencyHref: "https://neksusdigital.com/",
   },
 };
