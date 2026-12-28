@@ -4,6 +4,9 @@
 @theme {
   --color-paper: #faf9f6;
   --color-ink: #151515;
+  /* Logo rengi ve koyu zemindeki açık tonu */
+  --color-brand: #685514;
+  --color-brand-light: #dccb94;
   --color-sand: #e5ded3;
   --color-white: #ffffff;
   --color-wa: #25d366;

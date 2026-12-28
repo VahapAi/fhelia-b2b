@@ -5,7 +5,7 @@ import type { SiteDoc } from "@/lib/site/doc";
 import type { Settings } from "@/lib/types";
 import { ConsentLink } from "./consent";
 import { WaLink } from "./context";
-import { Logo } from "./header";
+import { Logo } from "@/components/ui/brand";
 
 export const socials = (s: Settings) => [["Instagram", s.social.instagram], ["Facebook", s.social.facebook], ["TikTok", s.social.tiktok], ["YouTube", s.social.youtube], ["LinkedIn", s.social.linkedin], ["Telegram", s.telegram]].filter((x): x is [string, string] => !!x[1]);
 
@@ -15,7 +15,8 @@ export function Footer({ lang, footer, settings: s }: { lang: Lang; footer: Site
     <footer className="on-dark mt-24 bg-ink px-gutter pt-14 pb-24 text-paper lg:pb-10">
       <div className="grid gap-x-8 gap-y-10 lg:grid-cols-[1.4fr_3fr]">
         <div>
-          <Logo name={s.name} logo={s.logo && "" /* koyu zeminde yazı */} />
+          {/* Yüklenen logo koyu zeminde okunmayabilir; burada çizim kullanılır */}
+          <span className="text-brand-light"><Logo name={s.name} className="h-10" /></span>
           <p className="mt-4 max-w-xs text-sm text-paper/70">{pick(footer.about, lang)}</p>
           <address className="mt-6 space-y-1 text-sm not-italic text-paper/70">
             {s.phone && <p><a href={`tel:${s.phone.replace(/[^\d+]/g, "")}`} className="hover:text-paper"><bdi>{s.phone}</bdi></a></p>}

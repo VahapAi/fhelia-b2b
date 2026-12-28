@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { Logo } from "@/components/ui/brand";
 import { Icon, WaIcon } from "@/components/ui/icons";
 import { Sheet } from "@/components/ui/sheet";
 import { fill, LANG_NAMES, type Lang } from "@/lib/i18n/config";
@@ -15,9 +16,6 @@ export type NavCat = { name: string; path: string; children: NavCat[] };
 export type NavItem = { label: string; href: string; mega?: { items: NavCat[]; image: string; all: string } };
 type Props = { name: string; logo: string; nav: NavItem[]; langs: Lang[]; popular: { name: string; href: string }[] };
 
-export const Logo = ({ name, logo }: { name: string; logo: string }) => logo
-  // eslint-disable-next-line @next/next/no-img-element -- ölçüsü bilinmeyen logo
-  ? <img src={logo} alt={name} className="h-7 w-auto max-w-40 object-contain" /> : <span className="text-[1.625rem] leading-none font-bold tracking-[-0.055em] lowercase">{name}</span>;
 
 const saveLang = (l: Lang) => { document.cookie = `dil=${l}; path=/; max-age=31536000; samesite=lax`; };
 function LangSwitch({ langs, full }: { langs: Lang[]; full?: boolean }) {
@@ -53,7 +51,7 @@ export function Header({ name, logo, nav, langs, popular }: Props) {
     <header className="sticky top-0 z-40 border-b border-line bg-paper" onMouseLeave={() => hover(null)}>
       <div className="flex h-15 items-center gap-2 px-gutter lg:h-17 lg:gap-6">
         <button type="button" onClick={() => setMenu(true)} aria-label={t.menu} className="-ms-2.5 grid size-11 place-items-center lg:hidden"><Icon name="menu" className="size-6" /></button>
-        <Link href={href("/")} aria-label={`${name}, ${t.home}`} className="me-auto lg:me-0 lg:min-w-40"><Logo name={name} logo={logo} /></Link>
+        <Link href={href("/")} aria-label={`${name}, ${t.home}`} className="me-auto lg:me-0 lg:min-w-40"><span className="text-brand"><Logo name={name} logo={logo} /></span></Link>
         <div className="hidden flex-1 justify-center lg:flex"><div className="w-full max-w-xl"><SearchBox popular={popular} /></div></div>
         <button type="button" onClick={() => setSearch(true)} aria-label={t.search} className="grid size-11 place-items-center lg:hidden"><Icon name="search" className="size-6" /></button>
         <div className="hidden lg:block"><LangSwitch langs={langs} /></div>
@@ -89,7 +87,7 @@ export function Header({ name, logo, nav, langs, popular }: Props) {
       )}
       <Sheet open={menu} onClose={() => setMenu(false)} label={t.menu} side="start">
         <div className="flex h-full flex-col">
-          <div className="flex h-15 items-center justify-between border-b border-line px-4"><Logo name={name} logo={logo} /><button type="button" onClick={() => setMenu(false)} aria-label={t.close} className="-me-2 grid size-11 place-items-center"><Icon name="close" /></button></div>
+          <div className="flex h-15 items-center justify-between border-b border-line px-4"><span className="text-brand"><Logo name={name} logo={logo} /></span><button type="button" onClick={() => setMenu(false)} aria-label={t.close} className="-me-2 grid size-11 place-items-center"><Icon name="close" /></button></div>
           <nav aria-label={t.mainNav} className="flex-1 overflow-y-auto overscroll-contain px-4 py-2">
             <ul className="divide-y divide-line">
               {nav.map((n, i) => n.mega ? (

@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import { Icon } from "@/components/ui/icons";
 import { Sheet } from "@/components/ui/sheet";
+import { Logo } from "@/components/ui/brand";
 import { logout } from "@/lib/admin/actions/auth";
 import { atLeast, type Role } from "@/lib/types";
 import { Sign, type SignName } from "./icons";
@@ -11,7 +12,6 @@ import { groupsFor, isOn } from "./nav";
 import { QuickSearch } from "./quick-search";
 
 export const ROLE_NAMES: Record<Role, string> = { yonetici: "Yönetici", editor: "Editör", izleyici: "İzleyici" };
-export const Mark = ({ className = "size-9 rounded-xl bg-white text-[#121419]" }: { className?: string }) => <span aria-hidden className={`grid shrink-0 place-items-center ${className}`}><svg viewBox="19 9 30 46" fill="currentColor" className="h-1/2"><path d="M27 50V31h-6v-6h6v-3c0-6 3.500-9 9-9 2 0 4 .3 5.500.8v6c-1.200-.4-2.600-.6-4-.6-2.500 0-3.500 1.200-3.500 3.500V25h7v6h-7v19z" /></svg></span>;
 export const Avatar = ({ name, className = "size-9 bg-accent text-white" }: { name: string; className?: string }) => <span aria-hidden className={`grid shrink-0 place-items-center rounded-full text-xs font-bold ${className}`}>{name.trim().split(/\s+/).slice(0, 2).map((w) => w[0]?.toLocaleUpperCase("tr")).join("") || "?"}</span>;
 
 type Props = { name: string; user: { name: string; role: Role }; waiting: number; children: ReactNode };
@@ -21,7 +21,7 @@ export function Shell({ name, user, waiting, children }: Props) {
   const count = (href: string, cls: string) => href === "/admin/talepler" && waiting > 0 && <span className={`grid h-5 min-w-5 place-items-center rounded-full bg-accent px-1.5 text-micro font-bold text-white ${cls}`}>{waiting}</span>;
   const nav = (
     <nav aria-label="Panel" className="koyu flex min-h-full flex-col bg-[#121419] p-3 text-[#c5c9d2]">
-      <div className="flex items-center gap-3 px-2 pt-2 pb-5"><Mark /><span className="leading-tight"><span className="block text-lg font-bold tracking-tight text-white lowercase">{name}</span><span className="text-xs text-[#979daa]">Toptan satış paneli</span></span></div>
+      <div className="px-2 pt-3 pb-6 text-brand-light"><Logo name={name} className="h-8" /><p className="mt-2.5 text-xs text-[#979daa]">Toptan satış paneli</p></div>
       <div className="flex-1 space-y-5">{groups.map((g, i) => <div key={i}>{g.title && <p className="px-3 pb-1.5 text-xs font-semibold text-[#8b919e]">{g.title}</p>}<ul className="space-y-0.5">{g.items.map((n) => { const on = isOn(path, n.href); return <li key={n.href}><Link href={n.href} aria-current={on ? "page" : undefined} className={`flex min-h-10 items-center gap-3 rounded-lg px-3 text-sm transition-colors ${on ? "bg-white/12 font-semibold text-white" : "font-medium hover:bg-white/6 hover:text-white"}`}><Sign name={n.icon} className={`size-[1.125rem] ${on ? "text-[#8ea8ff]" : "text-[#8b919e]"}`} />{n.label}{count(n.href, "ms-auto")}</Link></li>; })}</ul></div>)}</div>
       <div className="mt-6 flex items-center gap-1 rounded-xl bg-white/6 p-1.5">
         <Link href="/admin/hesap" className="flex min-w-0 flex-1 items-center gap-2.5 rounded-lg p-1.5 hover:bg-white/6"><Avatar name={user.name} /><span className="min-w-0 leading-tight"><span className="block truncate text-sm font-semibold text-white">{user.name}</span><span className="text-xs text-[#979daa]">{ROLE_NAMES[user.role]}</span></span></Link>
@@ -35,7 +35,7 @@ export function Shell({ name, user, waiting, children }: Props) {
       <aside className="sticky top-0 h-dvh overflow-y-auto bg-[#121419] max-lg:hidden">{nav}</aside>
       <div className="min-w-0">
         <header className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b border-line bg-white/90 px-4 backdrop-blur-md lg:px-8">
-          <Link href="/admin" aria-label="Panelin ana sayfası" className="flex items-center gap-2.5 lg:hidden"><Mark className="size-8 rounded-lg bg-ink text-white" /><span className="text-lg font-bold tracking-tight lowercase">{name}</span></Link>
+          <Link href="/admin" aria-label="Panelin ana sayfası" className="flex items-center gap-2.5 lg:hidden"><span className="text-brand"><Logo name={name} className="h-7" /></span></Link>
           <QuickSearch role={user.role} />
           <a href="/tr" target="_blank" className="ms-auto flex min-h-9 items-center gap-2 rounded-lg px-2.5 text-[0.8125rem] font-semibold text-soft hover:bg-fill hover:text-ink max-lg:ms-0"><Sign name="external" className="size-[1.125rem]" /><span className="max-lg:sr-only">Siteyi aç</span></a>
           <Link href="/admin/hesap" aria-label="Hesabım" className="rounded-full"><Avatar name={user.name} className="size-8 bg-accent text-white" /></Link>
