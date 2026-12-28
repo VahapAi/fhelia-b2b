@@ -25,7 +25,7 @@ export type Settings = {
   ga4: string; gtm: string;
 };
 
-export type CardColor = { slug: string; name: L10n; hex: string; image: string; stock: Stock; soldOutSizes: string[] };
+export type CardColor = { slug: string; name: L10n; hex: string; image: string; /** Aynı rengin sonraki görselleri */ more: string[]; stock: Stock; soldOutSizes: string[] };
 export type Card = {
   id: number; slug: string; code: string; name: L10n; category: L10n; categoryPath: string;
   colors: CardColor[]; pack: PackItem[]; saleUnit: SaleUnit; minOrder: number; stock: Stock; isNew: boolean; images: string[];

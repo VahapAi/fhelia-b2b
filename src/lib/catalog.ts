@@ -81,11 +81,11 @@ async function cardsRaw(ids: number[]): Promise<(Card & { gallery: Product["gall
   ]);
   const cards = rows.map((p) => {
     const mine = images.filter((i) => i.productId === p.id), path = pathOf(cats, p.categoryId);
-    const colors = cols.filter((c) => c.productId === p.id).map((c) => ({ slug: c.slug, name: c.name, hex: c.hex, stock: colorStock(p, c.stock, settings), soldOutSizes: c.soldOutSizes, image: (mine.find((i) => i.colorId === c.colorId) ?? mine[0])?.url ?? "", id: c.colorId }));
+    const colors = cols.filter((c) => c.productId === p.id).map((c) => ({ slug: c.slug, name: c.name, hex: c.hex, stock: colorStock(p, c.stock, settings), soldOutSizes: c.soldOutSizes, image: (mine.find((i) => i.colorId === c.colorId) ?? mine[0])?.url ?? "", more: mine.filter((i) => i.colorId === c.colorId).slice(1, 3).map((i) => i.url), id: c.colorId }));
     return {
       id: p.id, slug: p.slug, code: p.code, name: p.name, category: path.at(-1)?.name ?? {}, categoryPath: path.map((c) => c.slug).join("/"), pack: p.pack, saleUnit: p.saleUnit, minOrder: p.minOrder,
       stock: bestOf(colors.map((c) => c.stock)), isNew: isNewAt({ newMode: p.newMode, at: (p.publishedAt ?? p.createdAt).getTime() }, settings.newDays), images: mine.slice(0, 4).map((i) => i.url),
-      gallery: mine.map((i) => ({ url: i.url, color: colors.find((c) => c.id === i.colorId)?.slug ?? null })), colors: colors.map(({ slug, name, hex, stock, soldOutSizes, image }) => ({ slug, name, hex, stock, soldOutSizes, image })),
+      gallery: mine.map((i) => ({ url: i.url, color: colors.find((c) => c.id === i.colorId)?.slug ?? null })), colors: colors.map(({ slug, name, hex, stock, soldOutSizes, image, more }) => ({ slug, name, hex, stock, soldOutSizes, image, more })),
     };
   });
   return ids.flatMap((id) => cards.find((c) => c.id === id) ?? []);

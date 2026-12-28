@@ -17,6 +17,8 @@ import { ChoiceActions, ChoiceFields, useChoice } from "./order";
 export function ProductView({ p, category }: { p: Product; category: string }) {
   const { lang, t, wa } = useShop(), c = useChoice(p), name = pick(p.name, lang), form = useRef<HTMLDivElement>(null);
   useEffect(() => { track("view_item", { item_id: p.code, item_name: p.name.tr }, p.id); }, [p]);
+  // Karttan seçilerek gelinen renk. Sayfa herkes için aynı kayıttan açıldığından adres tarayıcıda okunur.
+  useEffect(() => { const slug = new URLSearchParams(location.search).get("renk"); if (slug && p.colors.some((x) => x.slug === slug)) c.chooseColor(slug); }, [p]); // eslint-disable-line react-hooks/exhaustive-deps
   const own = c.color ? p.gallery.filter((g) => g.color === c.color || !g.color) : p.gallery, images = (own.length ? own : p.gallery).map((g) => g.url);
   const text = (v: Product["fabric"]) => pick(v, lang);
   const facts: [string, React.ReactNode][] = [
