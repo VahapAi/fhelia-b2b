@@ -8,7 +8,7 @@ import { DraftBar } from "@/components/shop/draft-bar";
 import { Footer } from "@/components/shop/footer";
 import { Header, type NavCat, type NavItem } from "@/components/shop/header";
 import { OrderList } from "@/components/shop/order-list";
-import { flat, getCategories, getEmptyPaths, getSettings, getSite } from "@/lib/catalog";
+import { getCategories, getEmptyPaths, getSettings, getSite } from "@/lib/catalog";
 import { dirOf, isLang, LANGS, pick } from "@/lib/i18n/config";
 import { dict } from "@/lib/i18n/dict";
 import { origin } from "@/lib/origin";
@@ -36,7 +36,6 @@ export default async function ShopLayout({ children, params }: LayoutProps<"/[la
     const cat = tree.find((c) => n.href === `/kategori/${c.path}`), label = pick(n.label, lang);
     return { label, href: n.href, ...(cat?.children.length && { mega: { items: nav(cat).children, image: cat.image, all: t.all } }) };
   }).filter((n) => n.label && n.href && !empty.includes(n.href));
-  const popular = flat(tree).filter((c) => c.parentId && c.count > 0).sort((a, b) => b.count - a.count).slice(0, 6).map((c) => ({ name: `${pick(tree.find((r) => c.path.startsWith(`${r.path}/`))?.name, lang)} · ${pick(c.name, lang)}`, href: `/kategori/${c.path}` }));
   return (
     <html lang={lang} dir={dirOf(lang)} className={fonts}>
       <body>
@@ -44,7 +43,7 @@ export default async function ShopLayout({ children, params }: LayoutProps<"/[la
           <a href="#icerik" className="sr-only z-60 bg-ink px-4 py-3 text-paper focus:not-sr-only focus:absolute">{t.skip}</a>
           {settings.placeholder && <p className="bg-sand px-gutter py-1.5 text-center text-xs">{t.placeholder}</p>}
           {site.announcement.on && <Announcement items={site.announcement.items.map((a) => ({ text: pick(a.text, lang), href: a.href })).filter((a) => a.text)} />}
-          <Header name={settings.name} logo={settings.logo} nav={items} langs={settings.langs} popular={popular} />
+          <Header name={settings.name} logo={settings.logo} nav={items} langs={settings.langs} />
           <main id="icerik" tabIndex={-1} className="min-h-[55svh] outline-none">{children}</main>
           <Footer lang={lang} footer={site.footer} settings={settings} />
           <OrderList />

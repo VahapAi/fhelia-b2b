@@ -69,6 +69,21 @@
 .panel-start { --from: -100%; animation: slide-end 320ms var(--ease-out) both; }
 [dir="rtl"] .panel-start { --from: 100%; }
 .panel-up { animation: slide-up 320ms var(--ease-out) both; }
+/* Arama paneli: telefonda tam ekran, geniş ekranda başlığın altında */
+@keyframes unveil { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@keyframes veil { from { clip-path: inset(0); } to { clip-path: inset(0 0 100% 0); } }
+@keyframes rise { from { opacity: 0; transform: translateY(0.75rem); } }
+.search-panel { position: fixed; inset: 0; width: 100%; height: 100dvh; animation: unveil 460ms var(--ease-out) both; }
+.search-panel::backdrop { background: rgb(21 21 21 / 0.28); animation-duration: 320ms; }
+.search-in { animation: rise 520ms 90ms var(--ease-out) both; }
+.search-panel[data-closing] { animation: veil 240ms cubic-bezier(0.4, 0, 1, 1) both; }
+.search-panel[data-closing]::backdrop { opacity: 0; transition: opacity 220ms; }
+@media (width >= 64rem) {
+  .search-panel { top: var(--search-top, 0); bottom: auto; height: auto; max-height: calc(100dvh - var(--search-top, 0px)); }
+  .search-panel::backdrop { top: var(--search-top, 0); }
+  .search-panel [data-body] { min-height: min(26rem, 50dvh); }
+}
+html:has(.search-panel[open]), .search-panel { padding-right: var(--scrollbar, 0px); }
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after, ::backdrop { animation-duration: 1ms !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
 }

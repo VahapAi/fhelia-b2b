@@ -43,3 +43,9 @@ export type ListItem = {
   key: string; productId: number; slug: string; code: string; name: L10n; image: string;
   color: string; colorName: L10n; size: string; saleUnit: SaleUnit; pack: PackItem[]; minOrder: number; units: number;
 };
+
+/* ── Arama ── */
+export type SearchItem = { id: number; slug: string; code: string; name: string; image: string; /** Aranan renk */ color: string };
+export type SearchLink = { name: string; href: string; image: string };
+export type SearchStart = { popular: string[]; categories: SearchLink[]; fresh: SearchItem[] };
+export type SearchResult = { total: number; items: SearchItem[]; categories: SearchLink[]; collections: SearchLink[]; words: string[]; /** Yazılanın tamamlanmış hâli */ complete: string; /** Yazım hatası düzeltildiyse aranan sözcük */ fixed: string };

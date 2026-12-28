@@ -12,7 +12,7 @@ export const gtag: (...a: unknown[]) => void = function () { const w = window as
 
 const lang = () => document.documentElement.lang;
 /** Sitenin kendi sayacı: çerez kullanmaz, kişiyi tanımlamaz. */
-export function count(type: string, productId?: number, extra?: { ref?: string }) {
+export function count(type: string, productId?: number, extra?: { ref?: string; term?: string }) {
   const body = JSON.stringify({ type, productId, lang: lang(), ...extra });
   if (!navigator.sendBeacon?.("/api/olay", new Blob([body], { type: "application/json" }))) void fetch("/api/olay", { method: "POST", body, keepalive: true, headers: { "content-type": "application/json" } }).catch(() => {});
 }

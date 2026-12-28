@@ -1,12 +1,12 @@
 import "server-only";
-import { and, asc, eq, inArray, like, sql } from "drizzle-orm";
+import { and, asc, eq, inArray, sql } from "drizzle-orm";
 import { unstable_cache } from "next/cache";
 import { draftMode } from "next/headers";
 import { cache } from "react";
 import { db, hasDb } from "./db";
 import * as s from "./db/schema";
 import type { IndexRow } from "./filters";
-import { fold, type L10n } from "./i18n/config";
+import type { L10n } from "./i18n/config";
 import { seedSettings, seedSite } from "./seed/site";
 import type { SiteDoc } from "./site/doc";
 import type { Card, Category, Collection, Product, Settings, Stock } from "./types";
@@ -14,7 +14,7 @@ import type { Card, Category, Collection, Product, Settings, Stock } from "./typ
 /** Paneldeki her kayıt bu etiketi yeniler (src/lib/admin/refresh.ts). */
 export const TAG = "icerik";
 const VERSION = `${hasDb() ? "db" : "gecici"}-${process.env.VERCEL_DEPLOYMENT_ID ?? "yerel"}`;
-const cached = <A extends unknown[], R>(name: string, fn: (...a: A) => Promise<R>) => cache(unstable_cache(fn, [name, VERSION], { tags: [TAG], revalidate: 86400 }));
+export const cached = <A extends unknown[], R>(name: string, fn: (...a: A) => Promise<R>, seconds = 86400) => cache(unstable_cache(fn, [name, VERSION], { tags: [TAG], revalidate: seconds }));
 
 const readDoc = async (key: string) => (await (await db()).select().from(s.documents).where(eq(s.documents.key, key)))[0]?.data;
 export const withDefaults = (d: Partial<Settings> | undefined): Settings => ({ ...seedSettings, ...d, social: { ...seedSettings.social, ...d?.social }, company: { ...seedSettings.company, ...d?.company }, messages: { ...seedSettings.messages, ...d?.messages }, seo: { ...seedSettings.seo, ...d?.seo } });
@@ -117,14 +117,4 @@ export const getPage = cached("sayfa", async (slug: string) => {
 export const getPageSlugs = cached("sayfalar", async () => (await (await db()).select({ slug: s.pages.slug, at: s.pages.updatedAt }).from(s.pages).where(eq(s.pages.visible, true)).orderBy(asc(s.pages.position))).map((p) => ({ slug: p.slug, at: p.at.toISOString() })));
 export const getProductSlugs = cached("urun-yollari", async () => (await (await db()).select({ slug: s.products.slug, at: s.products.updatedAt }).from(s.products).where(eq(s.products.status, "yayinda"))).map((p) => ({ slug: p.slug, at: p.at.toISOString() })));
 
-/** Her sözcüğün geçtiği ürünler. Model koduyla birebir başlayanlar öne gelir. */
-export async function searchIds(q: string, limit = 500): Promise<number[]> {
-  const words = fold(q).split(" ").filter(Boolean).slice(0, 6);
-  if (!words.length) return [];
-  const esc = (w: string) => `%${w.replace(/[\\%_]/g, "\\$&")}%`, code = fold(q).replace(/[^a-z0-9]/g, "");
-  const rows = await (await db()).select({ id: s.products.id }).from(s.products)
-    .where(and(eq(s.products.status, "yayinda"), ...words.map((w) => like(s.products.searchText, esc(w)))))
-    .orderBy(sql`case when ${code} <> '' and lower(regexp_replace(${s.products.code}, '[^a-zA-Z0-9]', '', 'g')) like ${`${code}%`} then 0 else 1 end`, sql`${s.products.bestSeller} desc`, sql`${s.products.publishedAt} desc nulls last`).limit(limit);
-  return rows.map((r) => r.id);
-}
 export type { L10n };

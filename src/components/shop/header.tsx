@@ -2,7 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/ui/brand";
 import { Icon, WaIcon } from "@/components/ui/icons";
 import { Sheet } from "@/components/ui/sheet";
@@ -10,12 +10,11 @@ import { fill, LANG_NAMES, type Lang } from "@/lib/i18n/config";
 import { track } from "@/lib/track";
 import { useShop, WaLink } from "./context";
 import { setListOpen, useList } from "./list-store";
-import { SearchBox } from "./search";
+import { SearchPanel, warmSearch } from "./search";
 
 export type NavCat = { name: string; path: string; children: NavCat[] };
 export type NavItem = { label: string; href: string; mega?: { items: NavCat[]; image: string; all: string } };
-type Props = { name: string; logo: string; nav: NavItem[]; langs: Lang[]; popular: { name: string; href: string }[] };
-
+type Props = { name: string; logo: string; nav: NavItem[]; langs: Lang[] };
 
 const saveLang = (l: Lang) => { document.cookie = `dil=${l}; path=/; max-age=31536000; samesite=lax`; };
 function LangSwitch({ langs, full }: { langs: Lang[]; full?: boolean }) {
@@ -38,22 +37,22 @@ function ListButton() {
   return <button type="button" onClick={() => setListOpen(true)} aria-label={fill(t.listCount, { n })} className="relative grid size-11 place-items-center"><Icon name="list" className="size-6" />{n > 0 && <span className="absolute end-0 top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-ink px-1 text-micro font-bold text-paper tabular-nums" aria-hidden>{n}</span>}</button>;
 }
 
-export function Header({ name, logo, nav, langs, popular }: Props) {
-  const { t, href } = useShop(), path = usePathname();
+export function Header({ name, logo, nav, langs }: Props) {
+  const { lang, t, href } = useShop(), path = usePathname(), bar = useRef<HTMLElement>(null);
   const [mega, setMega] = useState<number | null>(null), [menu, setMenu] = useState(false), [search, setSearch] = useState(false), timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const [seen, setSeen] = useState(path);
   if (seen !== path) { setSeen(path); setMega(null); setMenu(false); setSearch(false); }
+  const closeSearch = useCallback(() => setSearch(false), []);
   const hover = (i: number | null) => { clearTimeout(timer.current); timer.current = setTimeout(() => setMega(i), i === null ? 180 : 90); };
   useEffect(() => { const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setMega(null); }; addEventListener("keydown", esc); return () => { removeEventListener("keydown", esc); clearTimeout(timer.current); }; }, []);
   const active = (h: string) => { const p = href(h); return path === p || path.startsWith(`${p}/`); };
   const current = mega === null ? undefined : nav[mega];
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-paper" onMouseLeave={() => hover(null)}>
+    <header ref={bar} className="sticky top-0 z-40 border-b border-line bg-paper" onMouseLeave={() => hover(null)}>
       <div className="flex h-15 items-center gap-2 px-gutter lg:h-17 lg:gap-6">
         <button type="button" onClick={() => setMenu(true)} aria-label={t.menu} className="-ms-2.5 grid size-11 place-items-center lg:hidden"><Icon name="menu" className="size-6" /></button>
-        <Link href={href("/")} aria-label={`${name}, ${t.home}`} className="me-auto lg:me-0 lg:min-w-40"><span className="text-brand"><Logo name={name} logo={logo} /></span></Link>
-        <div className="hidden flex-1 justify-center lg:flex"><div className="w-full max-w-xl"><SearchBox popular={popular} /></div></div>
-        <button type="button" onClick={() => setSearch(true)} aria-label={t.search} className="grid size-11 place-items-center lg:hidden"><Icon name="search" className="size-6" /></button>
+        <Link href={href("/")} aria-label={`${name}, ${t.home}`} className="me-auto"><span className="text-brand"><Logo name={name} logo={logo} /></span></Link>
+        <button type="button" onClick={() => { setMega(null); setSearch(true); }} onPointerEnter={() => warmSearch(lang)} onFocus={() => warmSearch(lang)} aria-label={t.search} aria-haspopup="dialog" aria-expanded={search} className="grid size-11 place-items-center"><Icon name="search" className="size-6" /></button>
         <div className="hidden lg:block"><LangSwitch langs={langs} /></div>
         <WaLink where="header" label={t.waWrite} className="grid size-11 place-items-center text-ink max-sm:hidden lg:flex lg:w-auto lg:items-center lg:gap-2 lg:bg-wa lg:px-4 lg:text-sm lg:font-semibold lg:transition-colors lg:hover:bg-wa-dark"><WaIcon className="size-6 lg:size-5" /><span className="hidden lg:inline">{t.wa}</span></WaLink>
         <div className="-me-2.5 lg:me-0"><ListButton /></div>
@@ -100,7 +99,7 @@ export function Header({ name, logo, nav, langs, popular }: Props) {
           <div className="space-y-3 border-t border-line p-4 pb-[max(1rem,env(safe-area-inset-bottom))]"><LangSwitch langs={langs} full /><WaLink where="menu" className="flex min-h-12 items-center justify-center gap-2 bg-wa font-semibold"><WaIcon />{t.waWrite}</WaLink></div>
         </div>
       </Sheet>
-      <Sheet open={search} onClose={() => setSearch(false)} label={t.search} side="full"><SearchBox popular={popular} full onClose={() => setSearch(false)} /></Sheet>
+      <SearchPanel open={search} onClose={closeSearch} anchor={bar} />
     </header>
   );
 }

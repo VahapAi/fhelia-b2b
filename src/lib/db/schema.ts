@@ -89,6 +89,9 @@ export const events = pgTable("events", {
   lang: text("lang").notNull().default(""), country: text("country").notNull().default(""), source: text("source").notNull().default(""), device: text("device").notNull().default(""), visitor: text("visitor").notNull(), createdAt: created(),
 }, (t) => [index("events_type_time").on(t.type, t.createdAt), index("events_product").on(t.productId)]).enableRLS();
 
+/** Popüler aramalar. Yalnızca katalogda karşılığı olan sözcükler, kişi bilgisi olmadan sayılır. */
+export const searchTerms = pgTable("search_terms", { term: text("term").notNull(), lang: text("lang").notNull(), hits: integer("hits").notNull().default(1), updatedAt: updated() }, (t) => [primaryKey({ columns: [t.term, t.lang] })]).enableRLS();
+
 export const orderRequests = pgTable("order_requests", {
   token: text("token").primaryKey(), lang: text("lang").notNull(), items: jsonb("items").$type<ListItem[]>().notNull(), seen: boolean("seen").notNull().default(false), createdAt: created(), expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
 }, (t) => [index("order_requests_time").on(t.createdAt)]).enableRLS();
