@@ -7,6 +7,7 @@ import { Icon } from "@/components/ui/icons";
 import { Rich } from "@/components/ui/rich";
 import { getPage, getPageSlugs, getSettings } from "@/lib/catalog";
 import { fill, pick } from "@/lib/i18n/config";
+import { showPhone } from "@/lib/contact";
 import { dict } from "@/lib/i18n/dict";
 import { meta, seoText } from "@/lib/seo";
 
@@ -15,7 +16,7 @@ type P = PageProps<"/[lang]/[sayfa]">;
 async function load(params: P["params"]) {
   const { lang: l, sayfa } = await params, lang = langParam(l), [page, s] = await Promise.all([getPage(sayfa), getSettings()]);
   if (!page) notFound();
-  const values = { marka: s.name, unvan: s.company.title || s.name, adres: pick(s.address, lang) || "-", eposta: s.email || "-", telefon: s.phone || "-" };
+  const values = { marka: s.name, unvan: s.company.title || s.name, adres: pick(s.address, lang) || "-", eposta: s.email || "-", telefon: s.phone || showPhone(s.whatsapp) || "-" };
   return { lang, page, s, put: (v: string) => fill(v, values) };
 }
 export async function generateMetadata({ params }: P): Promise<Metadata> {
@@ -33,10 +34,10 @@ export default async function Page({ params }: P) {
         <div className="max-w-2xl">
           {page.needsReview && <p className="mb-7 bg-sand px-4 py-3 text-sm">{t.draftText}</p>}
           {body && <Rich text={body} lang={lang} />}
-          {page.slug === "iletisim" && <ContactDetails lang={lang} settings={s} />}
           {faqs.length > 0 && <div className={`divide-y divide-line border-y border-line ${body ? "mt-10" : ""}`}>{faqs.map((f, i) => <details key={i} className="group" open={i === 0}><summary className="flex items-center justify-between gap-6 py-4 font-semibold">{f.q}<Icon name="plus" className="size-4 shrink-0 transition-transform group-open:rotate-45" /></summary><div className="pb-5"><Rich text={f.a} lang={lang} /></div></details>)}</div>}
         </div>
       </div>
+      {page.slug === "iletisim" && <ContactDetails lang={lang} settings={s} />}
       {faqs.length > 0 && <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }} />}
     </div>
   );

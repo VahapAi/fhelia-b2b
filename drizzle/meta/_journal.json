@@ -36,6 +36,13 @@
       "when": 1798415230609,
       "tag": "0004_siparis_stok",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798473446290,
+      "tag": "0005_iletisim_bilgileri",
+      "breakpoints": true
     }
   ]
 }

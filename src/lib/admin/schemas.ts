@@ -36,11 +36,11 @@ export type CollectionInput = z.input<typeof zCollection>;
 export type ColorInput = z.input<typeof zColor>;
 export type PageInput = z.input<typeof zPage>;
 
-const url = (what: string) => z.string().trim().max(300).refine((v) => v === "" || (/^https:\/\//i.test(v) && URL.canParse(v)), `${what} https:// ile başlamalı.`);
+const url = (what: string, max = 300) => z.string().trim().max(max).refine((v) => v === "" || (/^https:\/\//i.test(v) && URL.canParse(v)), `${what} https:// ile başlamalı.`);
 export const zSettings = z.object({
   name: z.string().trim().min(1, "Marka adı gerekli.").max(60), logo: zImage, siteOpen: z.boolean(), placeholder: z.boolean(),
   phone: z.string().trim().max(40), whatsapp: z.string().trim().max(30).refine((v) => v === "" || /^[1-9]\d{9,14}$/.test(v.replace(/\D/g, "")), "WhatsApp numarasını ülke koduyla yazın: 90 5XX XXX XX XX"),
-  telegram: url("Telegram bağlantısı"), email: z.union([z.literal(""), z.email("E-posta adresi hatalı.")]), address: zL10n(500), hours: zL10n(300), mapUrl: url("Harita bağlantısı"),
+  telegram: url("Telegram bağlantısı"), email: z.union([z.literal(""), z.email("E-posta adresi hatalı.")]), address: zL10n(500), hours: zL10n(300), mapUrl: url("Harita bağlantısı", 1000),
   social: z.object({ instagram: url("Instagram bağlantısı"), facebook: url("Facebook bağlantısı"), tiktok: url("TikTok bağlantısı"), youtube: url("YouTube bağlantısı"), linkedin: url("LinkedIn bağlantısı") }),
   company: z.object({ title: z.string().trim().max(200), taxOffice: z.string().trim().max(100), taxNo: z.string().trim().max(20), mersis: z.string().trim().max(30) }),
   langs: z.array(z.enum(LANGS)).refine((l) => l.includes("tr"), "Türkçe kapatılamaz.").transform((l) => LANGS.filter((x) => l.includes(x))), newDays: z.number().int().min(1).max(365), lowStock: z.number().int().min(0).max(10000), stockTracking: z.boolean(),

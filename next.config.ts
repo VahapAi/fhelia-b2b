@@ -4,7 +4,7 @@ import type { NextConfig } from "next";
 const dev = process.env.NODE_ENV === "development", GOOGLE = "https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com";
 const SITE_CSP = [
   "default-src 'self'", `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""} https://*.googletagmanager.com`, "style-src 'self' 'unsafe-inline'",
-  `img-src 'self' data: blob: https://*.public.blob.vercel-storage.com ${GOOGLE}`, "font-src 'self'", `connect-src 'self' ${GOOGLE}`, "frame-src 'self' https://www.googletagmanager.com",
+  `img-src 'self' data: blob: https://*.public.blob.vercel-storage.com ${GOOGLE}`, "font-src 'self'", `connect-src 'self' ${GOOGLE}`, "frame-src 'self' https://www.googletagmanager.com https://www.google.com https://maps.google.com",
   "frame-ancestors 'self'", "object-src 'none'", "base-uri 'self'", "form-action 'self'",
 ].join("; ");
 
