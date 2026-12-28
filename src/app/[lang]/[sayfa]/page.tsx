@@ -16,7 +16,7 @@ type P = PageProps<"/[lang]/[sayfa]">;
 async function load(params: P["params"]) {
   const { lang: l, sayfa } = await params, lang = langParam(l), [page, s] = await Promise.all([getPage(sayfa), getSettings()]);
   if (!page) notFound();
-  const values = { marka: s.name, unvan: s.company.title || s.name, adres: pick(s.address, lang) || "-", eposta: s.email || "-", telefon: s.phone || showPhone(s.whatsapp) || "-" };
+  const values = { marka: s.name, unvan: s.company.title || s.name, adres: pick(s.address, lang).replace(/\s*\n\s*/g, " ") || "-", eposta: s.email || "-", telefon: s.phone || showPhone(s.whatsapp) || "-" };
   return { lang, page, s, put: (v: string) => fill(v, values) };
 }
 export async function generateMetadata({ params }: P): Promise<Metadata> {
