@@ -1,12 +1,12 @@
+import { langParam } from "@/lib/i18n/param";
 import { JsonLd } from "@/components/shop/bits";
 import { socials } from "@/components/shop/footer";
 import { Sections } from "@/components/shop/sections";
 import { getSettings, getSite } from "@/lib/catalog";
-import type { Lang } from "@/lib/i18n/config";
 import { origin } from "@/lib/origin";
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
-  const lang = (await params).lang as Lang, [site, s] = await Promise.all([getSite(), getSettings()]), base = origin();
+  const lang = langParam((await params).lang), [site, s] = await Promise.all([getSite(), getSettings()]), base = origin();
   return (
     <>
       <Sections sections={site.sections} lang={lang} />

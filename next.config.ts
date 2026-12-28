@@ -1,5 +1,13 @@
 import type { NextConfig } from "next";
 
+/** Sitede yalnızca bu adreslerden kod ve veri yüklenir. Google Etiket Yöneticisi ile başka bir servis (Meta Pixel, Yandex Metrica) eklenirse adresi buraya da yazılmalıdır. Panelin daha sıkı kuralı src/proxy.ts dosyasındadır. */
+const dev = process.env.NODE_ENV === "development", GOOGLE = "https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com";
+const SITE_CSP = [
+  "default-src 'self'", `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""} https://*.googletagmanager.com`, "style-src 'self' 'unsafe-inline'",
+  `img-src 'self' data: blob: https://*.public.blob.vercel-storage.com ${GOOGLE}`, "font-src 'self'", `connect-src 'self' ${GOOGLE}`, "frame-src 'self' https://www.googletagmanager.com",
+  "frame-ancestors 'self'", "object-src 'none'", "base-uri 'self'", "form-action 'self'",
+].join("; ");
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   // Neon bağlı değilken geçici içerik bellek içi veritabanından okunur (src/lib/db/index.ts)
@@ -22,9 +30,9 @@ const nextConfig: NextConfig = {
         { key: "X-Frame-Options", value: "SAMEORIGIN" },
         { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
         { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
-        { key: "Content-Security-Policy", value: "frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" },
+        { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
       ],
-    }];
+    }, { source: "/((?!admin(?:/|$)).*)", headers: [{ key: "Content-Security-Policy", value: SITE_CSP }] }];
   },
 };
 

@@ -1,17 +1,18 @@
+import { langParam } from "@/lib/i18n/param";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Crumbs, JsonLd } from "@/components/shop/bits";
 import { ProductView } from "@/components/shop/product-view";
 import { Rail } from "@/components/shop/rail";
 import { getProduct, getSettings, getSimilar } from "@/lib/catalog";
-import { pick, type Lang } from "@/lib/i18n/config";
+import { pick } from "@/lib/i18n/config";
 import { dict } from "@/lib/i18n/dict";
 import { origin } from "@/lib/origin";
 import { meta, seoText } from "@/lib/seo";
 
 export const generateStaticParams = () => [];
 type P = PageProps<"/[lang]/urun/[slug]">;
-const load = async (params: P["params"]) => { const { lang, slug } = await params, p = await getProduct(slug); return p ? { lang: lang as Lang, p } : notFound(); };
+const load = async (params: P["params"]) => { const { lang: l, slug } = await params, lang = langParam(l), p = await getProduct(slug); return p ? { lang, p } : notFound(); };
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { lang, p } = await load(params);
   return meta({ lang, path: `/urun/${p.slug}`, title: seoText(p.seoTitle, `${pick(p.name, lang)} ${p.code}`, lang), description: seoText(p.seoDescription, p.description, lang), image: p.images[0] });

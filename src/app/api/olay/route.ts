@@ -3,6 +3,7 @@ import { z } from "zod";
 import { db, events, hasDb } from "@/lib/db";
 import { LANGS } from "@/lib/i18n/config";
 import { allowLocal, digest, ipOf } from "@/lib/limits";
+import { logError } from "@/lib/log";
 
 const zBody = z.object({
   type: z.enum(["page_view", "view_item", "view_item_list", "search", "add_to_order_list", "remove_from_order_list", "whatsapp_click", "whatsapp_price_request", "whatsapp_order_click", "whatsapp_order_list_submit", "language_change", "telegram_click"]),
@@ -29,6 +30,6 @@ export async function POST(req: Request) {
   const { type, productId, lang, ref } = parsed.data, day = new Date().toISOString().slice(0, 10);
   try {
     await (await db()).insert(events).values({ type, productId, lang, country: (req.headers.get("x-vercel-ip-country") ?? "").slice(0, 2), source: type === "page_view" ? sourceOf(ref, req.headers.get("host")) : "", device: /mobi|android|iphone/i.test(ua) ? "mobil" : "masaustu", visitor: digest(`${day}|${ip}|${ua}`).slice(0, 22) });
-  } catch (e) { console.error("Olay kaydedilemedi", e instanceof Error ? e.message : e); }
+  } catch (e) { logError("Olay kaydedilemedi", e); }
   return none();
 }

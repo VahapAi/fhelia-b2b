@@ -1,3 +1,4 @@
+import { langParam } from "@/lib/i18n/param";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Crumbs, JsonLd } from "@/components/shop/bits";
@@ -5,14 +6,14 @@ import { ContactDetails } from "@/components/shop/contact";
 import { Icon } from "@/components/ui/icons";
 import { Rich } from "@/components/ui/rich";
 import { getPage, getPageSlugs, getSettings } from "@/lib/catalog";
-import { fill, pick, type Lang } from "@/lib/i18n/config";
+import { fill, pick } from "@/lib/i18n/config";
 import { dict } from "@/lib/i18n/dict";
 import { meta, seoText } from "@/lib/seo";
 
 export const generateStaticParams = async () => (await getPageSlugs()).map((p) => ({ sayfa: p.slug }));
 type P = PageProps<"/[lang]/[sayfa]">;
 async function load(params: P["params"]) {
-  const { lang: l, sayfa } = await params, lang = l as Lang, [page, s] = await Promise.all([getPage(sayfa), getSettings()]);
+  const { lang: l, sayfa } = await params, lang = langParam(l), [page, s] = await Promise.all([getPage(sayfa), getSettings()]);
   if (!page) notFound();
   const values = { marka: s.name, unvan: s.company.title || s.name, adres: pick(s.address, lang) || "-", eposta: s.email || "-", telefon: s.phone || "-" };
   return { lang, page, s, put: (v: string) => fill(v, values) };

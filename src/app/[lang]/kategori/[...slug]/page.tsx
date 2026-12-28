@@ -1,15 +1,16 @@
+import { langParam } from "@/lib/i18n/param";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/shop/bits";
 import { Catalogue, isFiltered } from "@/components/shop/catalogue";
 import { flat, getCategories, getIndex } from "@/lib/catalog";
-import { pick, type Lang } from "@/lib/i18n/config";
+import { pick } from "@/lib/i18n/config";
 import { origin } from "@/lib/origin";
 import { meta, seoText } from "@/lib/seo";
 
 type P = PageProps<"/[lang]/kategori/[...slug]">;
 async function load(params: P["params"]) {
-  const { lang: l, slug } = await params, lang = l as Lang, all = flat(await getCategories()), path = slug.join("/"), cat = all.find((c) => c.path === path);
+  const { lang: l, slug } = await params, lang = langParam(l), all = flat(await getCategories()), path = slug.join("/"), cat = all.find((c) => c.path === path);
   if (!cat) notFound();
   const chain = slug.map((_, i) => all.find((c) => c.path === slug.slice(0, i + 1).join("/"))!);
   // "Tişört" kadında da erkekte de var; başlıkta hangisi olduğu yazılır

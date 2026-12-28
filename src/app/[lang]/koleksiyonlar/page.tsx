@@ -1,18 +1,19 @@
+import { langParam } from "@/lib/i18n/param";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Crumbs } from "@/components/shop/bits";
 import { getCollections } from "@/lib/catalog";
-import { pick, to, type Lang } from "@/lib/i18n/config";
+import { pick, to } from "@/lib/i18n/config";
 import { dict } from "@/lib/i18n/dict";
 import { meta } from "@/lib/seo";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/koleksiyonlar">): Promise<Metadata> {
-  const lang = (await params).lang as Lang, t = dict(lang);
+  const lang = langParam((await params).lang), t = dict(lang);
   return meta({ lang, path: "/koleksiyonlar", title: t.collections, description: t.collectionsText });
 }
 export default async function Page({ params }: PageProps<"/[lang]/koleksiyonlar">) {
-  const lang = (await params).lang as Lang, t = dict(lang), list = await getCollections();
+  const lang = langParam((await params).lang), t = dict(lang), list = await getCollections();
   return (
     <div className="px-gutter">
       <header className="pt-5 pb-8 md:pt-7 md:pb-10"><Crumbs lang={lang} items={[{ name: t.collections }]} /><h1 className="mt-5 text-[clamp(1.875rem,1.4rem+2vw,3.25rem)] leading-[1.05] tracking-[-0.035em]">{t.collections}</h1><p className="mt-3 text-soft">{t.collectionsText}</p></header>

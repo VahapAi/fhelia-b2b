@@ -20,7 +20,7 @@ export type SiteDoc = {
 
 export const zL10n = (max: number) => z.object(Object.fromEntries(LANGS.map((l) => [l, z.string().max(max).optional()])) as Record<(typeof LANGS)[number], z.ZodOptional<z.ZodString>>).strip();
 /** Site içi yol, https, tel ya da mailto. javascript: gibi adresler geçmez. */
-export const zHref = z.string().trim().max(500).refine((v) => v === "" || /^\/(?!\/)/.test(v) || /^(https:\/\/|tel:|mailto:)/i.test(v), "Bağlantı / ya da https:// ile başlamalı");
+export const zHref = z.string().trim().max(500).refine((v) => v === "" || /^\/(?![\/\\])/.test(v) || /^(https:\/\/|tel:|mailto:)/i.test(v), "Bağlantı / ya da https:// ile başlamalı");
 /** Yalnızca bu sitenin görselleri ya da kendi Blob deposu */
 export const zImage = z.string().trim().max(500).refine((v) => v === "" || /^\/(?!\/)[\w\-./]+$/.test(v) || /^https:\/\/[\w-]+\.public\.blob\.vercel-storage\.com\/[^\s"'<>]+$/.test(v), "Görsel medya kütüphanesinden seçilmeli");
 

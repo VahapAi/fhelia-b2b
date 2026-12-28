@@ -3,19 +3,19 @@ import { revalidatePath, updateTag } from "next/cache";
 import type { z } from "zod";
 import { TAG } from "../catalog";
 import { db, type DB } from "../db";
+import { logError, pgCode } from "../log";
 import type { Role } from "../types";
 import { can, currentUser, type User } from "./auth";
 import type { Result } from "./result";
 
 /** Kullanıcıya olduğu gibi gösterilecek hata */
 export class UserError extends Error {}
-const pgCode = (e: unknown): string | undefined => { const x = e as { code?: string; cause?: unknown }; return typeof x?.code === "string" && /^\d{5}$/.test(x.code) ? x.code : x?.cause ? pgCode(x.cause) : undefined; };
 export const failure = (e: unknown): { ok: false; error: string } => {
   if (e instanceof UserError) return { ok: false, error: e.message };
   const code = pgCode(e);
   if (code === "23505") return { ok: false, error: "Aynı kod ya da adres başka bir kayıtta kullanılıyor." };
   if (code === "23503") return { ok: false, error: "Bu kayıt başka yerde kullanıldığı için işlem yapılamadı." };
-  console.error("Panel işlemi başarısız", e);
+  logError("Panel işlemi başarısız", e);
   return { ok: false, error: "İşlem tamamlanamadı. Biraz sonra yeniden deneyin." };
 };
 

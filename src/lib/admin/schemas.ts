@@ -47,7 +47,7 @@ export const zSettings = z.object({
   messages: z.object({ greeting: zL10n(500), closing: zL10n(500) }), seo: z.object({ title: zL10n(120), description: zL10n(320), image: zImage, verification: z.string().trim().max(200).regex(/^[\w-]*$/, "Google doğrulama kodunun yalnızca içeriğini yazın.") }),
   ga4: z.string().trim().toUpperCase().regex(/^(G-[A-Z0-9]{4,20})?$/, "GA4 ölçüm kimliği G- ile başlar."), gtm: z.string().trim().toUpperCase().regex(/^(GTM-[A-Z0-9]{4,12})?$/, "Tag Manager kimliği GTM- ile başlar."),
 });
-export const password = z.string().min(10, "Parola en az 10 karakter olmalı.").max(200);
+export const password = z.string().min(10, "Parola en az 10 karakter olmalı.").max(200).refine((v) => !/^\d+$/.test(v) && new Set(v).size >= 5, "Bu parola kolay tahmin edilir. Harf de içeren, daha karışık bir parola yazın.");
 export const email = z.string().trim().toLowerCase().max(200).pipe(z.email("E-posta adresi hatalı."));
 export const zUser = z.object({ id: id.optional(), email, name: z.string().trim().min(2, "Ad gerekli.").max(80), role: z.enum(ROLES), active: z.boolean(), password: z.union([z.literal(""), password]) });
 export type UserInput = z.input<typeof zUser>;
