@@ -31,7 +31,7 @@ export default async function ShopLayout({ children, params }: LayoutProps<"/[la
   const [settings, site, tree, empty, draft] = await Promise.all([getSettings(), getSite(), getCategories(), getEmptyPaths(), draftMode()]);
   if (lang !== "tr" && !settings.langs.includes(lang)) redirect("/tr");
   const t = dict(lang);
-  const nav = (c: Category): NavCat => ({ name: pick(c.name, lang), path: c.path, count: c.count, children: c.children.filter((x) => !empty.includes(`/kategori/${x.path}`)).map(nav) });
+  const nav = (c: Category): NavCat => ({ name: pick(c.name, lang), path: c.path, children: c.children.filter((x) => !empty.includes(`/kategori/${x.path}`)).map(nav) });
   const items = site.nav.items.map((n): NavItem => {
     const cat = tree.find((c) => n.href === `/kategori/${c.path}`), label = pick(n.label, lang);
     return { label, href: n.href, ...(cat?.children.length && { mega: { items: nav(cat).children, image: cat.image, all: t.all } }) };

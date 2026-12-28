@@ -11,7 +11,7 @@ import { useShop, WaLink } from "./context";
 import { setListOpen, useList } from "./list-store";
 import { SearchBox } from "./search";
 
-export type NavCat = { name: string; path: string; count: number; children: NavCat[] };
+export type NavCat = { name: string; path: string; children: NavCat[] };
 export type NavItem = { label: string; href: string; mega?: { items: NavCat[]; image: string; all: string } };
 type Props = { name: string; logo: string; nav: NavItem[]; langs: Lang[]; popular: { name: string; href: string }[] };
 
@@ -77,7 +77,7 @@ export function Header({ name, logo, nav, langs, popular }: Props) {
               <Link href={href(current.href)} className="text-title font-semibold underline-offset-8 hover:underline">{current.label}</Link>
               <ul className="mt-7 grid grid-cols-3 gap-x-8 gap-y-1">
                 {current.mega.items.map((c) => (
-                  <li key={c.path}><Link href={href(`/kategori/${c.path}`)} className="flex items-baseline gap-2 py-2 underline-offset-4 hover:underline">{c.name}{c.count > 0 && <span className="text-xs text-soft tabular-nums">{c.count}</span>}</Link>
+                  <li key={c.path}><Link href={href(`/kategori/${c.path}`)} className="block py-2 underline-offset-4 hover:underline">{c.name}</Link>
                     {c.children.length > 0 && <ul className="mb-2 text-sm text-soft">{c.children.map((x) => <li key={x.path}><Link href={href(`/kategori/${x.path}`)} className="block py-1 hover:text-ink">{x.name}</Link></li>)}</ul>}
                   </li>
                 ))}
@@ -94,7 +94,7 @@ export function Header({ name, logo, nav, langs, popular }: Props) {
             <ul className="divide-y divide-line">
               {nav.map((n, i) => n.mega ? (
                 <li key={i}><details name="menu" open={active(n.href)}><summary className="flex min-h-13 items-center justify-between text-lg font-semibold">{n.label}<Icon name="plus" className="size-4" /></summary>
-                  <ul className="pb-4 ps-3"><li><Link href={href(n.href)} onClick={() => setMenu(false)} className="block py-2.5 font-semibold">{n.mega.all}</Link></li>{n.mega.items.map((c) => <li key={c.path}><Link href={href(`/kategori/${c.path}`)} onClick={() => setMenu(false)} className="flex justify-between py-2.5">{c.name}{c.count > 0 && <span className="text-xs text-soft">{c.count}</span>}</Link>{c.children.map((x) => <Link key={x.path} href={href(`/kategori/${x.path}`)} onClick={() => setMenu(false)} className="block py-2 ps-4 text-sm text-soft">{x.name}</Link>)}</li>)}</ul>
+                  <ul className="pb-4 ps-3"><li><Link href={href(n.href)} onClick={() => setMenu(false)} className="block py-2.5 font-semibold">{n.mega.all}</Link></li>{n.mega.items.map((c) => <li key={c.path}><Link href={href(`/kategori/${c.path}`)} onClick={() => setMenu(false)} className="block py-2.5">{c.name}</Link>{c.children.map((x) => <Link key={x.path} href={href(`/kategori/${x.path}`)} onClick={() => setMenu(false)} className="block py-2 ps-4 text-sm text-soft">{x.name}</Link>)}</li>)}</ul>
                 </details></li>
               ) : <li key={i}><Link href={href(n.href)} onClick={() => setMenu(false)} className="flex min-h-13 items-center text-lg font-semibold">{n.label}</Link></li>)}
             </ul>
