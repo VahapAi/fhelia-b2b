@@ -127,6 +127,13 @@
       "when": 1798583272193,
       "tag": "0017_iade_metni",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1798583689324,
+      "tag": "0018_iade_onayi",
+      "breakpoints": true
     }
   ]
 }
