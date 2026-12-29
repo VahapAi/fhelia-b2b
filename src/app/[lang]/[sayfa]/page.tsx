@@ -4,7 +4,9 @@ import { notFound } from "next/navigation";
 import { Crumbs, JsonLd } from "@/components/shop/bits";
 import { AboutPage } from "@/components/shop/about";
 import { ContactDetails } from "@/components/shop/contact";
-import { Icon } from "@/components/ui/icons";
+import { WaLink } from "@/components/shop/context";
+import { look } from "@/components/ui/button";
+import { Icon, WaIcon } from "@/components/ui/icons";
 import { Rich } from "@/components/ui/rich";
 import { getPage, getPageSlugs, getSettings } from "@/lib/catalog";
 import { fill, pick } from "@/lib/i18n/config";
@@ -36,6 +38,7 @@ export default async function Page({ params }: P) {
         <div className="max-w-2xl">
           {page.needsReview && <p className="mb-7 bg-sand px-4 py-3 text-sm">{t.draftText}</p>}
           {body && <Rich text={body} lang={lang} />}
+          {page.slug === "iade-ve-toptan-satis-kosullari" && <WaLink where="iade" text={t.waTerms} className={look({ kind: "wa", className: "mt-8 w-full sm:w-auto" })}><WaIcon className="size-5" />{t.waWrite}</WaLink>}
           {faqs.length > 0 && <div className={`divide-y divide-line border-y border-line ${body ? "mt-10" : ""}`}>{faqs.map((f, i) => <details key={i} className="group" open={i === 0}><summary className="flex items-center justify-between gap-6 py-4 font-semibold">{f.q}<Icon name="plus" className="size-4 shrink-0 transition-transform group-open:rotate-45" /></summary><div className="pb-5"><Rich text={f.a} lang={lang} /></div></details>)}</div>}
         </div>
       </div>

@@ -255,56 +255,84 @@ Our representative confirms price, stock and delivery. **An order is final only 
   { slug: "iade-ve-toptan-satis-kosullari", kind: "yasal", review: true, title: L("İade ve Toptan Satış Koşulları", "Returns and Wholesale Terms", "Возврат и условия опта", "الإرجاع وشروط البيع بالجملة"), body: L(
 `Bu koşullar {unvan} ile toptan alım yapan işletmeler arasındaki satışlara uygulanır.
 
-## Sipariş ve fiyat
-Sitedeki ürünler teklif niteliğinde değildir. Fiyat, stok ve teslimat satış temsilcisi tarafından yazılı bildirilir; sipariş karşılıklı onayla kesinleşir.
+## İade ve değişim
+İade ve değişim için satış temsilcimizle **WhatsApp üzerinden görüşmeniz gerekir**. Ürünleri göndermeden önce bize yazın; koşullar ve sonraki adımlar bu görüşmede size bildirilir.
 
-## Satış birimi
-Her bedenden istediğiniz adette sipariş verebilirsiniz. En az sipariş miktarı ürün sayfasında yazar.
+Mesajınıza şunları ekleyin:
+
+- İşletmenizin adı ve sipariş tarihi
+- Ürün kodu, renk, beden ve adet
+- İade ya da değişim nedeni
+- Ürün kusurlu, eksik ya da yanlışsa fotoğrafı
 
 ## Kontrol ve ayıplı ürün
-Teslim aldığınız ürünleri kontrol edin. Eksik, yanlış ya da kusurlu ürünleri fotoğrafıyla birlikte satış temsilcinize bildirin.
+Teslim aldığınız ürünleri kontrol edin. Eksik, yanlış ya da kusurlu ürünleri fotoğrafıyla birlikte WhatsApp üzerinden satış temsilcimize bildirin.
 
-## İade
-İade ve değişim koşulları sipariş onayında yazılı olarak belirlenir.`,
+## Sipariş ve fiyat
+Sitedeki ürünler teklif niteliğinde değildir. Toptan fiyat, stok, ödeme ve teslimat koşulları için de satış temsilcimizle WhatsApp üzerinden görüşün. Bilgiler size yazılı iletilir; sipariş karşılıklı onayla kesinleşir.
+
+## Satış birimi
+Her bedenden istediğiniz adette sipariş verebilirsiniz. En az sipariş miktarı ürün sayfasında yazar.`,
 `These terms apply to sales between {unvan} and businesses buying wholesale.
 
-## Orders and prices
-Products on this site are not a binding offer. A sales representative confirms price, stock and delivery in writing, and an order is final once both sides agree.
+## Returns and exchanges
+For returns and exchanges, you **need to contact our sales representative on WhatsApp**. Write to us before sending any goods back; the terms and next steps are given to you in that conversation.
 
-## Selling unit
-You can order any quantity of each size. The minimum order quantity is shown on the product page.
+Include in your message:
+
+- Your business name and the order date
+- Product code, colour, size and quantity
+- The reason for the return or exchange
+- Photos if the item is faulty, missing or wrong
 
 ## Inspection and faults
-Check the goods when you receive them. Report missing, wrong or faulty items to your sales representative with photos.
+Check the goods when you receive them. Report missing, wrong or faulty items with photos to our sales representative on WhatsApp.
 
-## Returns
-Return and exchange terms are set in writing when the order is confirmed.`,
+## Orders and prices
+Products on this site are not a binding offer. For wholesale prices, stock, payment and delivery terms, also contact our sales representative on WhatsApp. The details are sent to you in writing, and an order is final once both sides agree.
+
+## Selling unit
+You can order any quantity of each size. The minimum order quantity is shown on the product page.`,
 `Эти условия действуют для продаж между {unvan} и оптовыми покупателями.
 
-## Заказ и цена
-Товары на сайте не являются офертой. Цену, наличие и доставку письменно сообщает менеджер; заказ оформляется после взаимного подтверждения.
+## Возврат и обмен
+По вопросам возврата и обмена **необходимо связаться с нашим менеджером в WhatsApp**. Напишите нам до отправки товара; условия и дальнейшие шаги вам сообщат в переписке.
 
-## Единица продажи
-Можно заказать любое количество каждого размера. Минимальный заказ указан на странице товара.
+Укажите в сообщении:
+
+- Название компании и дату заказа
+- Код товара, цвет, размер и количество
+- Причину возврата или обмена
+- Фотографии, если товар с браком, не тот или его не хватает
 
 ## Проверка и брак
-Проверьте товар при получении. О недостаче, ошибке или браке сообщите менеджеру с фотографиями.
+Проверьте товар при получении. О недостаче, ошибке или браке сообщите нашему менеджеру в WhatsApp с фотографиями.
 
-## Возврат
-Условия возврата и обмена письменно определяются при подтверждении заказа.`,
+## Заказ и цена
+Товары на сайте не являются офертой. Оптовые цены, наличие, условия оплаты и доставки также уточняйте у нашего менеджера в WhatsApp. Сведения сообщаются письменно; заказ оформляется после взаимного подтверждения.
+
+## Единица продажи
+Можно заказать любое количество каждого размера. Минимальный заказ указан на странице товара.`,
 `تسري هذه الشروط على المبيعات بين {unvan} والشركات المشترية بالجملة.
 
-## الطلب والسعر
-المنتجات المعروضة ليست عرضًا ملزمًا. يؤكد المندوب السعر والمخزون والتسليم كتابيًا، ويصبح الطلب نهائيًا بموافقة الطرفين.
+## الإرجاع والاستبدال
+للإرجاع والاستبدال **يجب التواصل مع مندوب مبيعاتنا عبر واتساب**. راسلنا قبل إرسال البضاعة، وستُبلّغ بالشروط والخطوات التالية في هذه المحادثة.
 
-## وحدة البيع
-يمكنك طلب أي كمية من كل مقاس. الحد الأدنى للطلب مكتوب في صفحة المنتج.
+أضف إلى رسالتك:
+
+- اسم نشاطك التجاري وتاريخ الطلب
+- رمز المنتج واللون والمقاس والكمية
+- سبب الإرجاع أو الاستبدال
+- صورًا إذا كان المنتج معيبًا أو ناقصًا أو خاطئًا
 
 ## الفحص والعيوب
-افحص البضاعة عند الاستلام، وأبلغ المندوب بأي نقص أو خطأ أو عيب مع الصور.
+افحص البضاعة عند الاستلام، وأبلغ مندوب مبيعاتنا عبر واتساب بأي نقص أو خطأ أو عيب مع الصور.
 
-## الإرجاع
-تُحدد شروط الإرجاع والاستبدال كتابيًا عند تأكيد الطلب.`) },
+## الطلب والسعر
+المنتجات المعروضة ليست عرضًا ملزمًا. تواصل أيضًا مع مندوب مبيعاتنا عبر واتساب لمعرفة أسعار الجملة والمخزون وشروط الدفع والتسليم. تُرسل إليك المعلومات كتابيًا، ويصبح الطلب نهائيًا بموافقة الطرفين.
+
+## وحدة البيع
+يمكنك طلب أي كمية من كل مقاس. الحد الأدنى للطلب مكتوب في صفحة المنتج.`) },
   { slug: "gizlilik-politikasi", kind: "yasal", review: false, title: L("Gizlilik Politikası", "Privacy Policy", "Политика конфиденциальности", "سياسة الخصوصية"), body: L(
 `Bu metin, sitemizi kullandığınızda hangi bilgilerin işlendiğini açıklar. Siteyi üye olmadan gezebilirsiniz; sitede ödeme alınmaz.
 

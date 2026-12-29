@@ -17,9 +17,9 @@ export function useShop() {
   return { ...c, href: (path: string) => to(c.lang, path) };
 }
 /** Genel WhatsApp bağlantısı */
-export function WaLink({ className, children, label, where }: { className?: string; children: ReactNode; label?: string; where: string }) {
+export function WaLink({ className, children, label, where, text }: { className?: string; children: ReactNode; label?: string; where: string; /** Boşsa genel karşılama mesajı gider */ text?: string }) {
   const { t, wa } = useShop();
-  return <a href={waUrl(wa.number, t.waHello)} target="_blank" rel="noopener" aria-label={label} className={className} onClick={() => track("whatsapp_click", { placement: where })}>{children}</a>;
+  return <a href={waUrl(wa.number, text ?? t.waHello)} target="_blank" rel="noopener" aria-label={label} className={className} onClick={() => track("whatsapp_click", { placement: where })}>{children}</a>;
 }
 export function TgLink({ className, children }: { className?: string; children: ReactNode }) {
   const { telegram } = useShop();
