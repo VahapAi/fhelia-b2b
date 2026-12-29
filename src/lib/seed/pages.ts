@@ -523,7 +523,7 @@ For other information, see the [Privacy Policy](/gizlilik-politikasi).`,
 يمكنك تغيير قرارك في أي وقت من رابط «تفضيلات ملفات الارتباط» أسفل الصفحة. وإذا مسحت بيانات الموقع من إعدادات المتصفح تُحذف أيضًا قائمة طلبك وعمليات بحثك الأخيرة.
 
 لمعلومات أخرى راجع [سياسة الخصوصية](/gizlilik-politikasi).`) },
-  { slug: "kvkk-aydinlatma-metni", kind: "yasal", review: true, title: L("KVKK Aydınlatma Metni", "Data Protection Notice (KVKK)", "Уведомление о защите данных (KVKK)", "إشعار حماية البيانات (KVKK)"), body: L(
+  { slug: "kvkk-aydinlatma-metni", kind: "yasal", review: false, title: L("KVKK Aydınlatma Metni", "Data Protection Notice (KVKK)", "Уведомление о защите данных (KVKK)", "إشعار حماية البيانات (KVKK)"), body: L(
 `Son Güncelleme: 29 Aralık 2026
 
 Fhelia olarak kişisel verilerinizin güvenliğine en üst düzeyde hassasiyet gösteriyoruz. Toptan sipariş süreciniz boyunca bilgilerinizin nasıl korunduğunu ve işlendiğini bu sayfada şeffaf bir şekilde inceleyebilirsiniz.

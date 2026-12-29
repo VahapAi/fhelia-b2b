@@ -113,6 +113,13 @@
       "when": 1798582525672,
       "tag": "0015_kvkk_magaza_metni",
       "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1798582711102,
+      "tag": "0016_kvkk_onayi",
+      "breakpoints": true
     }
   ]
 }
