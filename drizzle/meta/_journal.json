@@ -99,6 +99,13 @@
       "when": 1798581433929,
       "tag": "0013_metin_onayi",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1798582179539,
+      "tag": "0014_kvkk_metni",
+      "breakpoints": true
     }
   ]
 }

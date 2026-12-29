@@ -524,56 +524,240 @@ For other information, see the [Privacy Policy](/gizlilik-politikasi).`,
 
 لمعلومات أخرى راجع [سياسة الخصوصية](/gizlilik-politikasi).`) },
   { slug: "kvkk-aydinlatma-metni", kind: "yasal", review: true, title: L("KVKK Aydınlatma Metni", "Data Protection Notice (KVKK)", "Уведомление о защите данных (KVKK)", "إشعار حماية البيانات (KVKK)"), body: L(
-`6698 sayılı Kişisel Verilerin Korunması Kanunu uyarınca veri sorumlusu {unvan}'dır.
+`Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu’nun (KVKK) 10. maddesi uyarınca sizi bilgilendirmek için hazırlanmıştır.
 
-## İşlenen veriler ve amaç
-WhatsApp, telefon ya da e-posta ile yazdığınızda paylaştığınız ad, iletişim, işletme ve sipariş bilgileri; talebinizi yanıtlamak, sipariş ve teslimat sürecini yürütmek için işlenir.
+## Veri sorumlusu
+{unvan}, {adres}. E-posta: {eposta}
 
-## Hukuki sebep
-Sözleşmenin kurulması ve ifası, hukuki yükümlülükler ve meşru menfaat. Analitik ve pazarlama çerezleri açık rızanıza dayanır.
+## Hangi verileri işliyoruz?
+- **Kimlik ve iletişim:** Ad soyad, telefon, e-posta, ülke, şehir ve teslimat adresi.
+- **İşletme:** İşletme adı, vergi dairesi ve vergi numarası.
+- **Sipariş ve ödeme takibi:** Sipariş ettiğiniz ürünler, tutarlar, ödeme tarihi ve yöntemi, kargo bilgisi. Kart bilgisi istemeyiz ve saklamayız.
+- **Görüşme:** Talebinizle ilgili yazışmalar ve notlar.
+- **Site kullanımı:** Ziyaret istatistikleri ve izin verirseniz analitik ya da pazarlama çerezleri. Ayrıntılar [Gizlilik Politikası](/gizlilik-politikasi) ve [Çerez Politikası](/cerez-politikasi) sayfalarındadır.
 
-## Aktarım
-Veriler; kargo, muhasebe ve barındırma hizmeti sağlayıcılarıyla, işin gerektirdiği kadar paylaşılır.
+Bu bilgilerin hepsini istemeyiz; yalnızca talebiniz için gerekenleri kaydederiz.
+
+## Hangi amaçla işliyoruz?
+- Sorularınızı yanıtlamak, fiyat ve stok bilgisi vermek
+- Siparişinizi hazırlamak, teslim etmek ve ödemesini takip etmek
+- İade ve değişim taleplerini sonuçlandırmak
+- Fatura ve muhasebe gibi yasal yükümlülükleri yerine getirmek
+- Sitenin güvenliğini sağlamak ve siteyi geliştirmek
+
+## Nasıl topluyoruz ve hukuki sebep nedir?
+Verileri WhatsApp, Telegram, telefon ve e-posta ile bize yazdığınızda ve siteyi kullandığınızda, elektronik ortamda topluyoruz. Dayandığımız hukuki sebepler şunlardır:
+
+- **Sözleşme (KVKK m. 5/2-c):** Teklif, sipariş, teslimat ve iade işlemleri.
+- **Hukuki yükümlülük (m. 5/2-ç):** Fatura ve muhasebe kayıtları.
+- **Bir hakkın korunması (m. 5/2-e):** Olası uyuşmazlıklarda kayıtların kullanılması.
+- **Meşru menfaat (m. 5/2-f):** Müşteri ilişkilerinin yürütülmesi, site güvenliği ve ziyaret istatistikleri.
+- **Açık rıza (m. 5/1):** Analitik ve pazarlama çerezleri. Rızanızı istediğiniz an geri alabilirsiniz.
+
+## Kimlere aktarıyoruz?
+Verileri satmayız. Yalnızca işin gerektirdiği kadarını şu taraflarla paylaşırız:
+
+- Teslimat için kargo ve nakliye firmaları
+- Fatura ve muhasebe için mali müşavir
+- Sitenin ve kayıtların barındırılması için Vercel ve Neon
+- Yazışmalar için kullandığınız uygulamanın sağlayıcısı, örneğin WhatsApp
+- İzin verirseniz ölçüm için Google
+- Kanunen yetkili kamu kurumları
+
+Vercel, Neon, WhatsApp ve Google yurt dışında sunucu kullanabilir. Bu nedenle verileriniz, KVKK’nın 9. maddesi kapsamında yurt dışına aktarılabilir.
+
+## Ne kadar süre saklıyoruz?
+Verileri, işlendikleri amaç için gereken süre ve ilgili mevzuatın öngördüğü süre boyunca saklarız. Süre dolduğunda siler, yok eder ya da anonim hâle getiririz.
 
 ## Haklarınız
-Kanunun 11. maddesindeki haklarınız için {eposta} adresine ya da {adres} adresine başvurabilirsiniz.`,
-`Under Turkish Law No. 6698 on the Protection of Personal Data, the data controller is {unvan}.
+KVKK’nın 11. maddesine göre şunları isteyebilirsiniz:
 
-## Data and purpose
-When you write to us by WhatsApp, phone or email, the name, contact, business and order details you share are processed to answer your request and to handle the order and delivery.
+- Verilerinizin işlenip işlenmediğini öğrenmek ve bilgi almak
+- İşlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenmek
+- Yurt içinde ya da yurt dışında aktarıldığı kişileri bilmek
+- Eksik ya da yanlış verilerin düzeltilmesini istemek
+- Şartları oluştuğunda verilerin silinmesini ya da yok edilmesini istemek
+- Düzeltme ve silme işleminin, verilerin aktarıldığı kişilere bildirilmesini istemek
+- Yalnızca otomatik sistemlerle yapılan analiz sonucu aleyhinize çıkan bir sonuca itiraz etmek
+- Kanuna aykırı işleme nedeniyle uğradığınız zararın giderilmesini istemek
 
-## Legal basis
-Forming and performing a contract, legal obligations and legitimate interest. Analytics and marketing cookies rely on your consent.
+## Nasıl başvurursunuz?
+Başvurunuzu {eposta} adresine e-postayla ya da yukarıdaki adrese yazılı olarak gönderebilirsiniz. Adınızı, iletişim bilginizi ve talebinizi yazmanız yeterlidir; kimliğinizi doğrulamak için ek bilgi isteyebiliriz. Başvurunuzu en geç 30 gün içinde yanıtlarız. Yanıtı yeterli bulmazsanız Kişisel Verileri Koruma Kurulu’na şikâyette bulunabilirsiniz.`,
+`This notice informs you in line with Article 10 of Turkish Law No. 6698 on the Protection of Personal Data (KVKK).
 
-## Sharing
-Data is shared with delivery, accounting and hosting providers only as far as the work requires.
+## Data controller
+{unvan}, {adres}. Email: {eposta}
+
+## What data do we process?
+- **Identity and contact:** Full name, phone, email, country, city and delivery address.
+- **Business:** Business name, tax office and tax number.
+- **Order and payment tracking:** Products you order, amounts, payment date and method, delivery details. We do not ask for or store card details.
+- **Conversations:** Messages and notes about your request.
+- **Site use:** Visit statistics and, if you allow them, analytics or marketing cookies. Details are in the [Privacy Policy](/gizlilik-politikasi) and the [Cookie Policy](/cerez-politikasi).
+
+We do not ask for all of this information; we record only what your request requires.
+
+## Why do we process it?
+- To answer your questions and give price and stock information
+- To prepare and deliver your order and track its payment
+- To settle return and exchange requests
+- To meet legal obligations such as invoicing and accounting
+- To keep the site secure and improve it
+
+## How do we collect it and on what legal basis?
+We collect data electronically when you write to us by WhatsApp, Telegram, phone or email and when you use the site. We rely on the following legal bases:
+
+- **Contract (KVKK Art. 5/2-c):** Quotes, orders, delivery and returns.
+- **Legal obligation (Art. 5/2-ç):** Invoices and accounting records.
+- **Protection of a right (Art. 5/2-e):** Use of records in possible disputes.
+- **Legitimate interest (Art. 5/2-f):** Managing customer relations, site security and visit statistics.
+- **Explicit consent (Art. 5/1):** Analytics and marketing cookies. You can withdraw your consent at any time.
+
+## Who do we share it with?
+We do not sell data. We share only as much as the work requires with:
+
+- Courier and freight companies, for delivery
+- Our accountant, for invoicing and accounting
+- Vercel and Neon, for hosting the site and records
+- The provider of the app you use to write to us, such as WhatsApp
+- Google, for measurement, if you allow it
+- Public authorities entitled by law
+
+Vercel, Neon, WhatsApp and Google may use servers outside Türkiye. Your data may therefore be transferred abroad under Article 9 of the KVKK.
+
+## How long do we keep it?
+We keep data for as long as its purpose requires and for the periods set by the relevant legislation. When the period ends, we delete, destroy or anonymise it.
 
 ## Your rights
-To use your rights under Article 11 of the law, write to {eposta} or {adres}.`,
-`Согласно закону Турции № 6698 о защите персональных данных оператором данных является {unvan}.
+Under Article 11 of the KVKK you can:
 
-## Данные и цель
-Имя, контакты, сведения о компании и заказе, которые вы сообщаете в WhatsApp, по телефону или почте, обрабатываются для ответа, оформления и доставки заказа.
+- Learn whether your data is processed and request information about it
+- Learn the purpose of processing and whether the data is used accordingly
+- Know the parties in Türkiye or abroad to whom it is transferred
+- Ask for incomplete or incorrect data to be corrected
+- Ask for data to be deleted or destroyed when the conditions are met
+- Ask for corrections and deletions to be notified to the parties who received the data
+- Object to a result against you that arises solely from automated analysis
+- Claim compensation for damage caused by unlawful processing
 
-## Правовое основание
-Заключение и исполнение договора, требования закона, законный интерес. Аналитические и маркетинговые cookie основаны на согласии.
+## How do you apply?
+Send your request by email to {eposta} or in writing to the address above. Your name, contact details and request are enough; we may ask for further information to verify your identity. We reply within 30 days at the latest. If you find the reply insufficient, you can complain to the Turkish Personal Data Protection Board.`,
+`Это уведомление подготовлено в соответствии со статьёй 10 Закона Турции № 6698 о защите персональных данных (KVKK).
 
-## Передача
-Данные передаются службам доставки, бухгалтерии и хостинга только в необходимом объёме.
+## Оператор данных
+{unvan}, {adres}. Эл. почта: {eposta}
+
+## Какие данные мы обрабатываем?
+- **Личные и контактные данные:** имя и фамилия, телефон, эл. почта, страна, город и адрес доставки.
+- **Компания:** название, налоговая инспекция и налоговый номер.
+- **Заказы и учёт оплаты:** заказанные товары, суммы, дата и способ оплаты, данные доставки. Данные карт мы не запрашиваем и не храним.
+- **Переписка:** сообщения и заметки по вашему запросу.
+- **Использование сайта:** статистика посещений и, с вашего согласия, аналитические или маркетинговые cookie. Подробнее: [Политика конфиденциальности](/gizlilik-politikasi) и [Политика cookie](/cerez-politikasi).
+
+Мы не запрашиваем все эти сведения; записываем только то, что нужно для вашего запроса.
+
+## С какой целью?
+- Отвечать на вопросы, сообщать цены и наличие
+- Готовить и доставлять заказ, вести учёт его оплаты
+- Рассматривать запросы на возврат и обмен
+- Выполнять требования закона, например по счетам и бухгалтерии
+- Обеспечивать безопасность сайта и улучшать его
+
+## Как мы собираем данные и на каком основании?
+Мы собираем данные в электронном виде, когда вы пишете нам в WhatsApp, Telegram, по телефону или почте и когда пользуетесь сайтом. Правовые основания:
+
+- **Договор (KVKK, ст. 5/2-c):** предложения, заказы, доставка и возврат.
+- **Требование закона (ст. 5/2-ç):** счета и бухгалтерские записи.
+- **Защита права (ст. 5/2-e):** использование записей при возможных спорах.
+- **Законный интерес (ст. 5/2-f):** работа с клиентами, безопасность сайта и статистика посещений.
+- **Явное согласие (ст. 5/1):** аналитические и маркетинговые cookie. Согласие можно отозвать в любой момент.
+
+## Кому мы передаём данные?
+Мы не продаём данные. В объёме, необходимом для работы, мы передаём их:
+
+- Курьерским и транспортным компаниям для доставки
+- Бухгалтеру для счетов и учёта
+- Vercel и Neon для размещения сайта и записей
+- Поставщику приложения, через которое вы пишете, например WhatsApp
+- Google для измерений, если вы дали согласие
+- Государственным органам, уполномоченным законом
+
+Vercel, Neon, WhatsApp и Google могут использовать серверы за пределами Турции. Поэтому ваши данные могут передаваться за границу в рамках статьи 9 KVKK.
+
+## Как долго мы храним данные?
+Мы храним данные столько, сколько требует цель обработки и соответствующее законодательство. По истечении срока мы удаляем, уничтожаем или обезличиваем их.
 
 ## Ваши права
-Чтобы воспользоваться правами по статье 11 закона, напишите на {eposta} или по адресу {adres}.`,
-`وفقًا للقانون التركي رقم 6698 لحماية البيانات الشخصية، المسؤول عن البيانات هو {unvan}.
+Согласно статье 11 KVKK вы можете:
 
-## البيانات والغرض
-تُعالج بيانات الاسم والاتصال والعمل والطلب التي تشاركها عبر واتساب أو الهاتف أو البريد للرد عليك وتنفيذ الطلب والتسليم.
+- Узнать, обрабатываются ли ваши данные, и получить сведения о них
+- Узнать цель обработки и используются ли данные по назначению
+- Знать, кому в Турции или за рубежом они переданы
+- Требовать исправления неполных или неверных данных
+- Требовать удаления или уничтожения данных при наличии условий
+- Требовать, чтобы об исправлении и удалении сообщили получателям данных
+- Возразить против неблагоприятного для вас результата исключительно автоматического анализа
+- Требовать возмещения ущерба от незаконной обработки
 
-## الأساس القانوني
-إبرام العقد وتنفيذه، والالتزامات القانونية، والمصلحة المشروعة. تعتمد ملفات التحليلات والتسويق على موافقتك.
+## Как подать обращение?
+Отправьте обращение на {eposta} или письменно по указанному выше адресу. Достаточно указать имя, контакты и суть запроса; для подтверждения личности мы можем попросить дополнительные сведения. Мы ответим не позднее чем через 30 дней. Если ответ вас не устроит, вы можете подать жалобу в Совет по защите персональных данных Турции.`,
+`أُعدّ هذا الإشعار لإعلامك وفقًا للمادة 10 من القانون التركي رقم 6698 لحماية البيانات الشخصية (KVKK).
 
-## المشاركة
-تُشارك البيانات مع مزودي الشحن والمحاسبة والاستضافة بالقدر اللازم فقط.
+## المسؤول عن البيانات
+{unvan}، {adres}. البريد: {eposta}
+
+## ما البيانات التي نعالجها؟
+- **الهوية والاتصال:** الاسم الكامل والهاتف والبريد والبلد والمدينة وعنوان التسليم.
+- **العمل:** اسم النشاط التجاري ودائرة الضرائب والرقم الضريبي.
+- **متابعة الطلب والدفع:** المنتجات التي تطلبها والمبالغ وتاريخ الدفع وطريقته ومعلومات الشحن. لا نطلب بيانات البطاقات ولا نخزنها.
+- **المراسلات:** الرسائل والملاحظات المتعلقة بطلبك.
+- **استخدام الموقع:** إحصاءات الزيارة، وملفات التحليلات أو التسويق إذا سمحت بها. التفاصيل في [سياسة الخصوصية](/gizlilik-politikasi) و[سياسة ملفات الارتباط](/cerez-politikasi).
+
+لا نطلب كل هذه المعلومات، بل نسجّل ما يلزم لطلبك فقط.
+
+## لماذا نعالجها؟
+- الرد على أسئلتك وتقديم معلومات السعر والمخزون
+- تجهيز طلبك وتسليمه ومتابعة دفعه
+- البتّ في طلبات الإرجاع والاستبدال
+- الوفاء بالالتزامات القانونية مثل الفواتير والمحاسبة
+- حماية الموقع وتطويره
+
+## كيف نجمعها وما الأساس القانوني؟
+نجمع البيانات إلكترونيًا عندما تراسلنا عبر واتساب أو تيليغرام أو الهاتف أو البريد وعندما تستخدم الموقع. ونستند إلى الأسس القانونية التالية:
+
+- **العقد (المادة 5/2-c من KVKK):** العروض والطلبات والتسليم والإرجاع.
+- **الالتزام القانوني (المادة 5/2-ç):** الفواتير وسجلات المحاسبة.
+- **حماية حق (المادة 5/2-e):** استخدام السجلات في النزاعات المحتملة.
+- **المصلحة المشروعة (المادة 5/2-f):** إدارة علاقات العملاء وأمان الموقع وإحصاءات الزيارة.
+- **الموافقة الصريحة (المادة 5/1):** ملفات التحليلات والتسويق. يمكنك سحب موافقتك في أي وقت.
+
+## مع من نشاركها؟
+لا نبيع البيانات. نشارك القدر اللازم للعمل فقط مع:
+
+- شركات الشحن والنقل من أجل التسليم
+- المحاسب من أجل الفواتير والمحاسبة
+- Vercel وNeon لاستضافة الموقع والسجلات
+- مزوّد التطبيق الذي تراسلنا عبره مثل واتساب
+- Google من أجل القياس إذا سمحت بذلك
+- الجهات الرسمية المخوّلة قانونًا
+
+قد تستخدم Vercel وNeon وواتساب وGoogle خوادم خارج تركيا، ولذلك قد تُنقل بياناتك إلى الخارج في إطار المادة 9 من KVKK.
+
+## كم نحتفظ بها؟
+نحتفظ بالبيانات للمدة التي يتطلبها الغرض من معالجتها والمدد التي تحددها التشريعات ذات الصلة. وعند انتهاء المدة نحذفها أو نتلفها أو نجعلها مجهولة الهوية.
 
 ## حقوقك
-لممارسة حقوقك بموجب المادة 11 راسل {eposta} أو {adres}.`) },
+وفقًا للمادة 11 من KVKK يمكنك:
+
+- معرفة ما إذا كانت بياناتك تُعالج وطلب معلومات عنها
+- معرفة الغرض من المعالجة وهل تُستخدم وفقًا له
+- معرفة الجهات التي نُقلت إليها داخل تركيا أو خارجها
+- طلب تصحيح البيانات الناقصة أو الخاطئة
+- طلب حذف البيانات أو إتلافها عند توفر الشروط
+- طلب إبلاغ الجهات التي نُقلت إليها البيانات بالتصحيح والحذف
+- الاعتراض على نتيجة ضدك ناشئة عن تحليل آلي بحت
+- طلب التعويض عن الضرر الناتج عن معالجة مخالفة للقانون
+
+## كيف تقدّم طلبك؟
+أرسل طلبك بالبريد الإلكتروني إلى {eposta} أو كتابيًا إلى العنوان أعلاه. يكفي أن تكتب اسمك وبيانات اتصالك وطلبك، وقد نطلب معلومات إضافية للتحقق من هويتك. نرد خلال 30 يومًا على الأكثر. وإذا لم تجد الرد كافيًا يمكنك تقديم شكوى إلى هيئة حماية البيانات الشخصية التركية.`) },
 ];
