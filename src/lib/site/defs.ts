@@ -8,9 +8,9 @@ export type Field =
 export type SectionDef = { label: string; fields: Field[]; once?: boolean };
 
 const CTA: Field = { key: "ctas", label: "Düğmeler", type: "liste", itemLabel: "Düğme", max: 3, fields: [{ key: "label", label: "Yazı", type: "metin" }, { key: "href", label: "Bağlantı", type: "baglanti" }] };
-const TILES = (max: number): Field => ({
+const TILES = (max: number, help?: string): Field => ({
   key: "tiles", label: "Kutular", type: "liste", itemLabel: "Kutu", max,
-  fields: [{ key: "image", label: "Görsel", type: "gorsel" }, { key: "title", label: "Başlık", type: "metin" }, { key: "text", label: "Kısa açıklama", type: "metin" }, { key: "href", label: "Bağlantı", type: "baglanti" }],
+  fields: [{ key: "image", label: "Görsel", type: "gorsel", help }, { key: "title", label: "Başlık", type: "metin" }, { key: "text", label: "Kısa açıklama", type: "metin" }, { key: "href", label: "Bağlantı", type: "baglanti" }],
 });
 
 export const SECTIONS = {
@@ -25,7 +25,7 @@ export const SECTIONS = {
     { key: "title", label: "Başlık", type: "metin" }, { key: "source", label: "Hangi ürünler", type: "secim", options: [["cok-satanlar", "Çok satanlar"], ["yeni", "Yeni gelenler"]] },
     { key: "layout", label: "Dizilim", type: "secim", options: [["kaydir", "Yana kaydırılır"], ["izgara", "Izgara"]] }, { key: "count", label: "Ürün sayısı", type: "sayi", min: 4, max: 16 },
   ] },
-  collections: { label: "Koleksiyon bannerları", fields: [{ key: "title", label: "Başlık", type: "metin" }, TILES(6)] },
+  collections: { label: "Koleksiyon bannerları", fields: [{ key: "title", label: "Başlık", type: "metin" }, TILES(6, "Boş bırakırsanız koleksiyonun kendi görseli kullanılır. Onu Koleksiyonlar sayfasından değiştirin.")] },
   telegram: { label: "Telegram alanı", once: true, fields: [{ key: "title", label: "Başlık", type: "metin" }, { key: "text", label: "Açıklama", type: "uzun" }, { key: "cta", label: "Düğme yazısı", type: "metin" }] },
   why: { label: "Neden biz", fields: [{ key: "title", label: "Başlık", type: "metin" }, { key: "items", label: "Maddeler", type: "liste", itemLabel: "Madde", max: 8, fields: [{ key: "title", label: "Başlık", type: "metin" }, { key: "text", label: "Açıklama", type: "uzun" }] }] },
   banner: { label: "Görselli duyuru", fields: [{ key: "image", label: "Görsel", type: "gorsel" }, { key: "title", label: "Başlık", type: "metin" }, { key: "text", label: "Açıklama", type: "uzun" }, CTA] },

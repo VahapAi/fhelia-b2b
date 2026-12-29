@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getImageProps } from "next/image";
 import { ButtonLink } from "@/components/ui/button";
 import { Icon, TgIcon } from "@/components/ui/icons";
-import { getCards, getEmptyPaths, getIndex, getSettings } from "@/lib/catalog";
+import { getCards, getCollections, getEmptyPaths, getIndex, getSettings } from "@/lib/catalog";
 import { sortRows } from "@/lib/filters";
 import { pick, to, type Lang, type L10n } from "@/lib/i18n/config";
 import { dict } from "@/lib/i18n/dict";
@@ -62,13 +62,15 @@ async function Categories({ data, lang }: P<"categories">) {
   );
 }
 
-function Collections({ data, lang }: P<"collections">) {
+/** Kutuda görsel seçilmemişse bağlandığı koleksiyonun görseli gösterilir: panelde koleksiyonun görseli değişince burada da değişir. */
+async function Collections({ data, lang }: P<"collections">) {
+  const own = new Map((await getCollections()).map((c) => [`/koleksiyon/${c.slug}`, c.image])), tiles = data.tiles.map((t) => ({ ...t, image: t.image || own.get(t.href) || "" }));
   return (
     <div className="px-gutter">
       <div className="mb-6 md:mb-8"><Title text={pick(data.title, lang)} /></div>
       <ul className="grid gap-x-3 gap-y-8 md:grid-cols-12 md:gap-x-5 md:gap-y-12">
-        {data.tiles.map((t, i) => {
-          const big = data.tiles.length % 2 === 1 && i === data.tiles.length - 1 ? "md:col-span-12" : i % 4 === 0 || i % 4 === 3 ? "md:col-span-7" : "md:col-span-5";
+        {tiles.map((t, i) => {
+          const big = tiles.length % 2 === 1 && i === tiles.length - 1 ? "md:col-span-12" : i % 4 === 0 || i % 4 === 3 ? "md:col-span-7" : "md:col-span-5";
           return <li key={i} className={big}><Link href={to(lang, t.href)} className="group/tile block"><Pic t={t} sizes="(min-width: 48rem) 58vw, 100vw" className="aspect-4/3 md:aspect-auto md:h-[clamp(20rem,36vw,34rem)]" /><span className="mt-3 flex items-baseline justify-between gap-4"><span className="text-lg font-semibold tracking-tight md:text-xl">{pick(t.title, lang)}</span><Icon name="right" className="flip self-center" /></span>{pick(t.text, lang) && <span className="mt-0.5 block text-sm text-soft">{pick(t.text, lang)}</span>}</Link></li>;
         })}
       </ul>

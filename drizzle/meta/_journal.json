@@ -71,6 +71,13 @@
       "when": 1798575575131,
       "tag": "0009_kadin_giyim",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1798577497463,
+      "tag": "0010_koleksiyon_gorseli",
+      "breakpoints": true
     }
   ]
 }

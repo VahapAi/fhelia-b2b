@@ -52,8 +52,8 @@ export const seedSite: SiteDoc = {
     ] } },
     { id: "cok-satanlar", type: "products", on: true, data: { title: best, source: "cok-satanlar", layout: "kaydir", count: 10 } },
     { id: "koleksiyonlar", type: "collections", on: true, data: { title: cols, tiles: [
-      { image: "/urun/vyktsrt/bordo-1.webp", title: ss, text: {}, href: "/koleksiyon/ilkbahar-yaz" }, { image: "/urun/05/lacivert-5.webp", title: fw, text: {}, href: "/koleksiyon/sonbahar-kis" },
-      { image: K("gunluk"), title: daily, text: {}, href: "/koleksiyon/gunluk-giyim" }, { image: K("yeni-sezon"), title: season, text: {}, href: "/koleksiyon/yeni-sezon" },
+      { image: "", title: ss, text: {}, href: "/koleksiyon/ilkbahar-yaz" }, { image: "", title: fw, text: {}, href: "/koleksiyon/sonbahar-kis" },
+      { image: "", title: daily, text: {}, href: "/koleksiyon/gunluk-giyim" }, { image: "", title: season, text: {}, href: "/koleksiyon/yeni-sezon" },
     ] } },
     { id: "yeni-gelenler", type: "products", on: true, data: { title: fresh, source: "yeni", layout: "izgara", count: 8 } },
     { id: "neden", type: "why", on: true, data: { title: L("Neden bizimle çalışmalısınız?", "Why work with us?", "Почему стоит работать с нами?", "لماذا تعمل معنا؟"), items: [
