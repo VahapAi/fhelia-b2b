@@ -141,6 +141,13 @@
       "when": 1798583981019,
       "tag": "0019_uretim_metni",
       "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1798584094952,
+      "tag": "0020_uretim_onayi",
+      "breakpoints": true
     }
   ]
 }

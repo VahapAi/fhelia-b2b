@@ -150,7 +150,7 @@ To leave a lasting mark in women's wardrobes and on store shelves through our su
 
 ### رؤيتنا
 أن نترك أثرًا دائمًا في خزائن النساء وعلى رفوف المتاجر بمفهومنا المستدام للجودة وخطنا المميز، وأن نكون من أوائل علامات الملابس بالجملة التي تخطر على البال عند ذكر الأناقة المريحة.`) },
-  { slug: "uretim", kind: "kurumsal", review: true, title: L("Üretim", "Production", "Производство", "الإنتاج"), body: L(
+  { slug: "uretim", kind: "kurumsal", review: false, title: L("Üretim", "Production", "Производство", "الإنتاج"), body: L(
 `## Üretimden mağazanıza
 {marka}, kadın giyim koleksiyonlarını üretir ve mağazalara, butiklere ve online satıcılara doğrudan toptan sunar.
 
