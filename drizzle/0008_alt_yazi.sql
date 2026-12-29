@@ -1,0 +1,2 @@
+-- Sayfa altındaki tanıtım yazısı kadın giyime göre düzeltildi. Panelden değiştirilmiş yazının üzerine yazılmaz.
+UPDATE "documents" SET "data" = jsonb_set("data", '{footer,about}', '{"tr": "Kadın giyimde toptan üretim ve satış.", "en": "Wholesale manufacturing and sales of women''s clothing.", "ru": "Производство и оптовая продажа женской одежды.", "ar": "تصنيع وبيع الملابس النسائية بالجملة."}'::jsonb), "rev" = "rev" + 1, "updated_at" = now() WHERE "key" IN ('site-taslak', 'site-yayin') AND "data"#>>'{footer,about,tr}' = 'Kadın ve erkek giyimde toptan üretim ve satış.';

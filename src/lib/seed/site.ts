@@ -66,7 +66,7 @@ export const seedSite: SiteDoc = {
     { id: "telegram", type: "telegram", on: true, data: { title: L("Yeni modelleri ilk siz görün", "See new styles first", "Узнавайте о новинках первыми", "كن أول من يرى الموديلات الجديدة"), text: L("Yeni gelen ürünleri ve koleksiyonları Telegram kanalımızda paylaşıyoruz.", "We share new arrivals and collections on our Telegram channel.", "Новинки и коллекции публикуем в нашем Telegram-канале.", "ننشر المنتجات والمجموعات الجديدة على قناتنا في تيليغرام."), cta: L("Telegram Kanalına Katıl", "Join the Telegram Channel", "Подписаться в Telegram", "انضم إلى قناة تيليغرام") } },
   ],
   footer: {
-    about: L("Kadın ve erkek giyimde toptan üretim ve satış.", "Wholesale manufacturing and sales of women's and men's clothing.", "Производство и оптовая продажа женской и мужской одежды.", "تصنيع وبيع الملابس النسائية والرجالية بالجملة."),
+    about: L("Kadın giyimde toptan üretim ve satış.", "Wholesale manufacturing and sales of women's clothing.", "Производство и оптовая продажа женской одежды.", "تصنيع وبيع الملابس النسائية بالجملة."),
     groups: [
       { title: cols, links: [{ label: ss, href: "/koleksiyon/ilkbahar-yaz" }, { label: fw, href: "/koleksiyon/sonbahar-kis" }, { label: daily, href: "/koleksiyon/gunluk-giyim" }, { label: season, href: "/koleksiyon/yeni-sezon" }] },
       { title: L("Kurumsal", "Company", "Компания", "الشركة"), links: [{ label: about, href: "/hakkimizda" }, { label: L("Üretim", "Production", "Производство", "الإنتاج"), href: "/uretim" }, { label: contact, href: "/iletisim" }] },

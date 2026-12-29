@@ -57,6 +57,13 @@
       "when": 1798575058496,
       "tag": "0007_hakkimizda",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1798575353960,
+      "tag": "0008_alt_yazi",
+      "breakpoints": true
     }
   ]
 }
