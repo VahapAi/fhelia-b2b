@@ -64,6 +64,13 @@
       "when": 1798575353960,
       "tag": "0008_alt_yazi",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1798575575131,
+      "tag": "0009_kadin_giyim",
+      "breakpoints": true
     }
   ]
 }

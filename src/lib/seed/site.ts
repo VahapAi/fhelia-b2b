@@ -15,8 +15,8 @@ export const seedSettings: Settings = {
   langs: ["tr", "en", "ru", "ar"], newDays: 120, lowStock: 5, stockTracking: false,
   messages: { greeting: {}, closing: {} },
   seo: {
-    title: L("Fhelia | Kadın ve Erkek Toptan Giyim", "Fhelia | Women's and Men's Wholesale Clothing", "Fhelia | Женская и мужская одежда оптом", "فيليا | ملابس نسائية ورجالية بالجملة"),
-    description: L("Üreticiden doğrudan kadın ve erkek toptan giyim. Kataloğu inceleyin, sipariş listenizi WhatsApp'tan gönderin.", "Women's and men's wholesale clothing direct from the manufacturer. Browse the catalogue and send your order list on WhatsApp.", "Женская и мужская одежда оптом напрямую от производителя. Изучите каталог и отправьте список заказа в WhatsApp.", "ملابس نسائية ورجالية بالجملة مباشرة من المصنّع. تصفّح الكتالوج وأرسل قائمة طلبك عبر واتساب."),
+    title: L("Fhelia | Toptan Kadın Giyim", "Fhelia | Wholesale Women's Clothing", "Fhelia | Женская одежда оптом", "فيليا | ملابس نسائية بالجملة"),
+    description: L("Üreticiden doğrudan toptan kadın giyim. Kataloğu inceleyin, sipariş listenizi WhatsApp'tan gönderin.", "Wholesale women's clothing direct from the manufacturer. Browse the catalogue and send your order list on WhatsApp.", "Женская одежда оптом напрямую от производителя. Изучите каталог и отправьте список заказа в WhatsApp.", "ملابس نسائية بالجملة مباشرة من المصنّع. تصفّح الكتالوج وأرسل قائمة طلبك عبر واتساب."),
     image: K("kapak"), verification: "",
   },
   ga4: "", gtm: "",
@@ -40,7 +40,7 @@ export const seedSite: SiteDoc = {
     { id: "kapak", type: "hero", on: true, data: { slides: [{
       image: K("kapak"), mobileImage: K("kapak-dikey"), tone: "koyu",
       title: L("Üreticiden Doğrudan Toptan Moda", "Wholesale Fashion, Direct from the Maker", "Мода оптом напрямую от производителя", "أزياء بالجملة مباشرة من المصنّع"),
-      text: L("İşletmeniz için kadın ve erkek giyim koleksiyonlarını keşfedin.", "Explore women's and men's collections for your business.", "Откройте женские и мужские коллекции для вашего бизнеса.", "اكتشف مجموعات الملابس النسائية والرجالية لأعمالك."),
+      text: L("İşletmeniz için kadın giyim koleksiyonlarını keşfedin.", "Explore women's collections for your business.", "Откройте женские коллекции для вашего бизнеса.", "اكتشف مجموعات الملابس النسائية لأعمالك."),
       ctas: [
         { label: L("Kadın Koleksiyonunu Keşfet", "Explore Women", "Женская коллекция", "اكتشف مجموعة النساء"), href: "/kategori/kadin" },
         { label: L("Erkek Koleksiyonunu Keşfet", "Explore Men", "Мужская коллекция", "اكتشف مجموعة الرجال"), href: "/kategori/erkek" },

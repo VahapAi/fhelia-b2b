@@ -151,28 +151,28 @@ To leave a lasting mark in women's wardrobes and on store shelves through our su
 ### رؤيتنا
 أن نترك أثرًا دائمًا في خزائن النساء وعلى رفوف المتاجر بمفهومنا المستدام للجودة وخطنا المميز، وأن نكون من أوائل علامات الملابس بالجملة التي تخطر على البال عند ذكر الأناقة المريحة.`) },
   { slug: "uretim", kind: "kurumsal", review: true, title: L("Üretim", "Production", "Производство", "الإنتاج"), body: L(
-`Kadın ve erkek giyim modellerimiz sezonluk koleksiyonlar hâlinde hazırlanır ve kataloğa eklenir.
+`Kadın giyim modellerimiz sezonluk koleksiyonlar hâlinde hazırlanır ve kataloğa eklenir.
 
 ## Bedenler
 Her modelin bedenleri ürün sayfasında yazar. Hangi bedenden kaç adet alacağınızı siz belirlersiniz.
 
 ## Kapasite ve süre
 Üretim kapasitesi ve teslim süreleri doğrulandığında bu sayfada yayımlanacak. Güncel bilgi için satış temsilcimize yazın.`,
-`Our women's and men's styles are developed as seasonal collections and added to the catalogue.
+`Our women's styles are developed as seasonal collections and added to the catalogue.
 
 ## Sizes
 Each product page lists the sizes of that style. You decide how many pieces of each size to order.
 
 ## Capacity and lead times
 Production capacity and lead times will be published here once verified. Please message our sales team for current information.`,
-`Женские и мужские модели разрабатываются сезонными коллекциями и добавляются в каталог.
+`Женские модели разрабатываются сезонными коллекциями и добавляются в каталог.
 
 ## Размеры
 Размеры модели указаны на странице товара. Количество по каждому размеру выбираете вы.
 
 ## Мощность и сроки
 Данные о мощности и сроках производства появятся здесь после проверки. Актуальную информацию уточняйте у менеджера.`,
-`تُطوَّر موديلاتنا النسائية والرجالية ضمن مجموعات موسمية وتُضاف إلى الكتالوج.
+`تُطوَّر موديلاتنا النسائية ضمن مجموعات موسمية وتُضاف إلى الكتالوج.
 
 ## المقاسات
 مقاسات كل موديل مكتوبة في صفحة المنتج، وأنت تحدد الكمية من كل مقاس.
