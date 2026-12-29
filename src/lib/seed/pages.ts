@@ -151,34 +151,130 @@ To leave a lasting mark in women's wardrobes and on store shelves through our su
 ### رؤيتنا
 أن نترك أثرًا دائمًا في خزائن النساء وعلى رفوف المتاجر بمفهومنا المستدام للجودة وخطنا المميز، وأن نكون من أوائل علامات الملابس بالجملة التي تخطر على البال عند ذكر الأناقة المريحة.`) },
   { slug: "uretim", kind: "kurumsal", review: true, title: L("Üretim", "Production", "Производство", "الإنتاج"), body: L(
-`Kadın giyim modellerimiz sezonluk koleksiyonlar hâlinde hazırlanır ve kataloğa eklenir.
+`## Üretimden mağazanıza
+{marka}, kadın giyim koleksiyonlarını üretir ve mağazalara, butiklere ve online satıcılara doğrudan toptan sunar.
 
-## Bedenler
-Her modelin bedenleri ürün sayfasında yazar. Hangi bedenden kaç adet alacağınızı siz belirlersiniz.
+Her modelde üç şeye bakarız: rahat bir kumaş, modern bir kalıp ve kolay kombinlenen bir renk.
 
-## Kapasite ve süre
-Üretim kapasitesi ve teslim süreleri doğrulandığında bu sayfada yayımlanacak. Güncel bilgi için satış temsilcimize yazın.`,
-`Our women's styles are developed as seasonal collections and added to the catalogue.
+## Bir modeli hazırlarken neye önem veriyoruz?
+Modellerimiz sezonluk koleksiyonlar hâlinde hazırlanır ve kataloğa eklenir.
 
-## Sizes
-Each product page lists the sizes of that style. You decide how many pieces of each size to order.
+### Kumaş
+Cildin nefes almasını sağlayan, gün boyu konfor sunan %100 pamuk ve pamuklu kumaşları titizlikle seçiyoruz. Bir modelin kumaş içeriğini satış temsilcimize sorabilirsiniz.
 
-## Capacity and lead times
-Production capacity and lead times will be published here once verified. Please message our sales team for current information.`,
-`Женские модели разрабатываются сезонными коллекциями и добавляются в каталог.
+### Kalıp
+Oversize crop tişörtlerden vücuda iyi oturan taytlara kadar, rahat ve modern kalıplarla çalışıyoruz. Her modelin bedenleri ürün sayfasında yazar.
 
-## Размеры
-Размеры модели указаны на странице товара. Количество по каждому размеру выбираете вы.
+### Renk
+Ekru, taş rengi ve siyah gibi zamansız renkler birbiriyle kolayca kombinlenir. Modelin renklerini ürün sayfasında tek tek görebilirsiniz.
 
-## Мощность и сроки
-Данные о мощности и сроках производства появятся здесь после проверки. Актуальную информацию уточняйте у менеджера.`,
-`تُطوَّر موديلاتنا النسائية ضمن مجموعات موسمية وتُضاف إلى الكتالوج.
+## Siparişiniz nasıl ilerler?
+Adetleri siz belirlersiniz, ayrıntıları birlikte netleştiririz.
 
-## المقاسات
-مقاسات كل موديل مكتوبة في صفحة المنتج، وأنت تحدد الكمية من كل مقاس.
+### 1. Modelleri seçin
+Renk ve bedenlere göre istediğiniz adetleri yazın, sipariş listenize ekleyin.
 
-## الطاقة والمدة
-ستُنشر الطاقة الإنتاجية ومدد التسليم هنا بعد التحقق منها. للمعلومات الحالية راسل مندوب المبيعات.`) },
+### 2. WhatsApp’tan gönderin
+Satış temsilcimiz fiyat, stok ve teslimat bilgisini size yazılı olarak iletir.
+
+### 3. Onaylayın
+Sipariş karşılıklı onayla kesinleşir.
+
+## Teslim süresi ve yüksek adetler
+Teslim süresi ve yüksek adetli siparişler için satış temsilcimizle WhatsApp üzerinden görüşün. İlgilendiğiniz modelleri, adetleri ve ürünlere ne zaman ihtiyacınız olduğunu yazın; size uygun bilgiyi iletelim.`,
+`## From production to your store
+{marka} produces women’s clothing collections and supplies them wholesale, directly to stores, boutiques and online sellers.
+
+We look for three things in every style: a comfortable fabric, a modern cut and a colour that is easy to combine.
+
+## What matters to us when we prepare a style
+Our styles are prepared as seasonal collections and added to the catalogue.
+
+### Fabric
+We carefully choose 100% cotton and cotton-blend fabrics that let the skin breathe and stay comfortable all day. You can ask our sales representative about the fabric content of a style.
+
+### Cut
+From oversized crop T-shirts to well-fitting leggings, we work with comfortable, modern cuts. The sizes of each style are listed on its product page.
+
+### Colour
+Timeless colours such as ecru, stone and black combine easily with each other. You can see each colour of a style on its product page.
+
+## How your order moves forward
+You decide the quantities, and we settle the details together.
+
+### 1. Choose your styles
+Enter the quantities you want by colour and size and add them to your order list.
+
+### 2. Send it on WhatsApp
+Our sales representative sends you the price, stock and delivery details in writing.
+
+### 3. Confirm
+An order is final once both sides agree.
+
+## Lead times and large quantities
+For lead times and large orders, contact our sales representative on WhatsApp. Tell us the styles, the quantities and when you need the goods, and we will send you the relevant details.`,
+`## От производства до вашего магазина
+{marka} производит коллекции женской одежды и поставляет их оптом напрямую магазинам, бутикам и онлайн-продавцам.
+
+В каждой модели нам важны три вещи: комфортная ткань, современный крой и цвет, который легко сочетать.
+
+## На что мы обращаем внимание при подготовке модели
+Наши модели готовятся сезонными коллекциями и добавляются в каталог.
+
+### Ткань
+Мы тщательно выбираем ткани из 100% хлопка и с содержанием хлопка: кожа дышит, а комфорт сохраняется весь день. Состав ткани модели можно уточнить у нашего менеджера.
+
+### Крой
+От свободных укороченных футболок до хорошо сидящих леггинсов: мы работаем с удобным и современным кроем. Размеры каждой модели указаны на странице товара.
+
+### Цвет
+Вневременные цвета, такие как экрю, каменный и чёрный, легко сочетаются друг с другом. Все цвета модели показаны на странице товара.
+
+## Как проходит ваш заказ
+Количество выбираете вы, детали уточняем вместе.
+
+### 1. Выберите модели
+Укажите нужное количество по цветам и размерам и добавьте в список заказа.
+
+### 2. Отправьте в WhatsApp
+Наш менеджер письменно сообщит цену, наличие и условия доставки.
+
+### 3. Подтвердите
+Заказ оформляется после взаимного подтверждения.
+
+## Сроки и большие партии
+По срокам и большим заказам свяжитесь с нашим менеджером в WhatsApp. Напишите, какие модели, в каком количестве и к какому сроку вам нужны, и мы сообщим подробности.`,
+`## من الإنتاج إلى متجرك
+تنتج {marka} مجموعات الملابس النسائية وتقدمها بالجملة مباشرة إلى المتاجر والبوتيكات والبائعين عبر الإنترنت.
+
+نبحث في كل موديل عن ثلاثة أشياء: قماش مريح وقصّة عصرية ولون يسهل تنسيقه.
+
+## ما الذي يهمنا عند تجهيز الموديل؟
+تُجهَّز موديلاتنا ضمن مجموعات موسمية وتُضاف إلى الكتالوج.
+
+### القماش
+نختار بعناية أقمشة القطن 100% والأقمشة القطنية التي تسمح للبشرة بالتنفس وتمنح الراحة طوال اليوم. يمكنك سؤال مندوب مبيعاتنا عن تركيبة قماش أي موديل.
+
+### القصّة
+من التيشيرتات القصيرة الواسعة إلى الليغنز المناسب للجسم، نعمل بقصّات مريحة وعصرية. مقاسات كل موديل مكتوبة في صفحة المنتج.
+
+### اللون
+الألوان الخالدة مثل البيج الفاتح ولون الحجر والأسود يسهل تنسيقها معًا. يمكنك رؤية ألوان الموديل واحدًا واحدًا في صفحة المنتج.
+
+## كيف يسير طلبك؟
+أنت تحدد الكميات، ونوضح التفاصيل معًا.
+
+### 1. اختر الموديلات
+اكتب الكميات التي تريدها حسب اللون والمقاس وأضفها إلى قائمة طلبك.
+
+### 2. أرسلها عبر واتساب
+يرسل إليك مندوب مبيعاتنا السعر والمخزون ومعلومات التسليم كتابيًا.
+
+### 3. أكّد الطلب
+يصبح الطلب نهائيًا بموافقة الطرفين.
+
+## مدة التسليم والكميات الكبيرة
+لمعرفة مدة التسليم وللطلبات الكبيرة تواصل مع مندوب مبيعاتنا عبر واتساب. اكتب الموديلات والكميات وموعد حاجتك إليها، وسنرسل إليك التفاصيل المناسبة.`) },
   { slug: "nasil-siparis-verilir", kind: "kurumsal", review: false, title: L("Nasıl Sipariş Verilir?", "How to Order", "Как заказать", "كيفية الطلب"), body: L(
 `Bu sitede ödeme alınmaz. Listenizi hazırlarsınız, satış temsilcimiz WhatsApp'ta siparişinizi tamamlar.
 

@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
 export default async function Page({ params }: P) {
   const { lang, page, s, put } = await load(params), t = dict(lang), title = pick(page.title, lang), body = put(pick(page.body, lang));
   const faqs = page.faqs.map((f) => ({ q: put(pick(f.q, lang)), a: put(pick(f.a, lang)) })).filter((f) => f.q && f.a);
-  if (page.slug === "hakkimizda" && body && !page.needsReview && !faqs.length) return <AboutPage lang={lang} title={title} body={body} />;
+  if ((page.slug === "hakkimizda" || page.slug === "uretim") && body && !faqs.length) return <AboutPage lang={lang} title={title} body={body} draft={page.needsReview} />;
   return (
     <div className="px-gutter pt-5 md:pt-7">
       <Crumbs lang={lang} items={[{ name: title }]} />

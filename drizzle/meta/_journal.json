@@ -134,6 +134,13 @@
       "when": 1798583689324,
       "tag": "0018_iade_onayi",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1798583981019,
+      "tag": "0019_uretim_metni",
+      "breakpoints": true
     }
   ]
 }

@@ -13,13 +13,13 @@ const split = (text: string, mark: string): [string, ...Part[]] => {
   return [lead.trim(), ...rest.map((r) => { const [title, ...lines] = r.split("\n"); return { title: title.trim(), text: lines.join("\n").trim() }; })];
 };
 
-/** Hakkımızda sayfası. Düzen panelde yazılan metinden çıkar: ilk "##" bölümü koyu alan ve altındaki öne çıkan cümle, sonraki her "##" bir bölüm, "###" başlıkları o bölümün sütunlarıdır. */
-export function AboutPage({ lang, title, body }: { lang: Lang; title: string; body: string }) {
+/** Hakkımızda ve Üretim sayfaları. Düzen panelde yazılan metinden çıkar: ilk "##" bölümü koyu alan ve altındaki öne çıkan cümle, sonraki her "##" bir bölüm, "###" başlıkları o bölümün sütunlarıdır. */
+export function AboutPage({ lang, title, body, draft = false }: { lang: Lang; title: string; body: string; draft?: boolean }) {
   const t = dict(lang), [before, ...all] = split(body, "##"), first = before ? { title, text: before } : all[0], sections = before ? all : all.slice(1);
   const [intro, ...statement] = first.text.split(/\n\s*\n/);
   return (
     <div className="pt-5 md:pt-7">
-      <div className="px-gutter"><Crumbs lang={lang} items={[{ name: title }]} /></div>
+      <div className="px-gutter"><Crumbs lang={lang} items={[{ name: title }]} />{draft && <p className="mt-5 bg-sand px-4 py-3 text-sm">{t.draftText}</p>}</div>
       <div className="on-dark mt-5 bg-ink px-gutter py-16 text-paper lg:py-28">
         <div className="grid gap-x-12 gap-y-7 lg:grid-cols-2 lg:items-end">
           <div>{first.title !== title && <h1 className="mb-4 text-sm text-brand-light">{title}</h1>}{first.title === title ? <h1 className="text-[clamp(2.5rem,1.6rem+4vw,5rem)] leading-none tracking-[-0.045em]">{title}</h1> : <h2 className="text-[clamp(2.5rem,1.6rem+4vw,5rem)] leading-none tracking-[-0.045em]">{first.title}</h2>}</div>
