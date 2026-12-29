@@ -17,7 +17,7 @@ export const seedSettings: Settings = {
   seo: {
     title: L("Fhelia | Toptan Kadın Giyim", "Fhelia | Wholesale Women's Clothing", "Fhelia | Женская одежда оптом", "فيليا | ملابس نسائية بالجملة"),
     description: L("Üreticiden doğrudan toptan kadın giyim. Kataloğu inceleyin, sipariş listenizi WhatsApp'tan gönderin.", "Wholesale women's clothing direct from the manufacturer. Browse the catalogue and send your order list on WhatsApp.", "Женская одежда оптом напрямую от производителя. Изучите каталог и отправьте список заказа в WhatsApp.", "ملابس نسائية بالجملة مباشرة من المصنّع. تصفّح الكتالوج وأرسل قائمة طلبك عبر واتساب."),
-    image: K("kapak"), verification: "",
+    image: K("kapak-kadin"), verification: "",
   },
   ga4: "", gtm: "",
 };
@@ -38,7 +38,7 @@ export const seedSite: SiteDoc = {
   ] },
   sections: [
     { id: "kapak", type: "hero", on: true, data: { slides: [{
-      image: K("kapak"), mobileImage: K("kapak-dikey"), tone: "koyu",
+      image: K("kapak-kadin"), mobileImage: K("kapak-kadin-dikey"), tone: "koyu",
       title: L("Üreticiden Doğrudan Toptan Moda", "Wholesale Fashion, Direct from the Maker", "Мода оптом напрямую от производителя", "أزياء بالجملة مباشرة من المصنّع"),
       text: L("İşletmeniz için kadın giyim koleksiyonlarını keşfedin.", "Explore women's collections for your business.", "Откройте женские коллекции для вашего бизнеса.", "اكتشف مجموعات الملابس النسائية لأعمالك."),
       ctas: [

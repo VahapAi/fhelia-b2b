@@ -10,7 +10,7 @@ const submit = (f: () => void) => (e: FormEvent) => { e.preventDefault(); f(); }
 const Card = ({ title, text, children }: { title: string; text?: string; children: ReactNode }) => (
   <main className="grid min-h-dvh bg-white lg:grid-cols-2">
     <div className="flex flex-col px-6 py-8 lg:px-12"><p className="text-brand"><Brand className="h-10" /><span className="sr-only">Fhelia</span></p><div className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-10"><h1 className="text-[1.75rem] leading-tight font-bold tracking-tight">{title}</h1>{text && <p className="mt-2 text-sm text-soft">{text}</p>}{children}</div></div>
-    <div className="relative m-3 overflow-hidden rounded-3xl bg-ink max-lg:hidden"><Image src="/gecici/kampanya/kapak-dikey.webp" alt="" fill priority sizes="50vw" className="object-cover object-[50%_60%]" /></div>
+    <div className="relative m-3 overflow-hidden rounded-3xl bg-ink max-lg:hidden"><Image src="/gecici/kampanya/kapak-kadin-dikey.webp" alt="" fill priority sizes="50vw" className="object-cover object-[50%_60%]" /></div>
   </main>
 );
 export function LoginForm() {

@@ -100,7 +100,7 @@ export const seedProducts: SeedProduct[] = [
 ];
 
 const NOTES = {
-  karisim: L("Renk adı seçeneği belirtir; seçenekteki renkler fotoğraftaki gibidir.", "The colour name marks the option; the colours included are as pictured.", "Название цвета обозначает вариант; цвета в нём как на фото.", "اسم اللون يدل على الخيار؛ والألوان المضمّنة كما في الصورة."),
+  karisim: L("Her renk seçeneğinin içeriğini fotoğrafında görebilirsiniz.", "See the photos of each colour option for what it includes.", "Что входит в каждый вариант цвета, смотрите на его фото.", "يمكنك رؤية محتوى كل خيار لون في صوره."),
   baski: L("Tişörtler açık renktir; renk adı baskı seçeneğini belirtir. Baskıyı fotoğrafta görün.", "The T-shirts are off-white; the colour name marks the print. See the photo for the print.", "Футболки светлые; название цвета обозначает принт. Принт смотрите на фото.", "التيشيرتات فاتحة اللون؛ واسم اللون يدل على الطبعة. انظر الطبعة في الصورة."),
 };
 export const seedText = (p: SeedProduct): L10n => (p.note ? Object.fromEntries(Object.entries(p.text).map(([k, v]) => [k, `${v} ${NOTES[p.note!][k as "tr"]}`])) : p.text);

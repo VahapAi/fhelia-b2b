@@ -27,7 +27,7 @@ function HeroSlide({ s, lang, first }: { s: Slide; lang: Lang; first: boolean })
   return (
     <div className="relative md:min-h-[min(82svh,46rem)] md:overflow-hidden">
       <div className="relative h-[50svh] min-h-72 bg-fill md:absolute md:inset-0 md:h-full">
-        {wide && tall && <picture><source media="(min-width: 48rem)" srcSet={wide.srcSet} sizes="100vw" /><source srcSet={tall.srcSet} sizes="100vw" /><img {...wide} alt="" className="absolute inset-0 h-full w-full object-cover" /></picture>}
+        {wide && tall && <picture><source media="(min-width: 48rem)" srcSet={wide.srcSet} sizes="100vw" /><source srcSet={tall.srcSet} sizes="100vw" /><img {...wide} alt="" className="absolute inset-0 h-full w-full object-cover object-[85%_30%]" /></picture>}
         {light && <div className="absolute inset-0 hidden bg-ink/35 md:block" />}
       </div>
       <div className={`relative px-gutter pt-8 md:flex md:min-h-[min(82svh,46rem)] md:flex-col md:justify-end md:pt-20 md:pb-16 ${light ? "md:text-paper" : ""}`}>
