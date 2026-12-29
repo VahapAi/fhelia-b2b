@@ -5,35 +5,151 @@ import { L } from "./site.ts";
 /** Metinlerde {marka}, {unvan}, {adres}, {eposta}, {telefon} yerine Ayarlar'daki bilgiler gelir.
  *  review: true olan sayfa, yönetici onaylayana kadar "taslak metin" uyarısıyla görünür. */
 export const seedPages: { slug: string; kind: "kurumsal" | "yasal"; title: L10n; body: L10n; faqs?: Faq[]; review: boolean }[] = [
-  { slug: "hakkimizda", kind: "kurumsal", review: true, title: L("Hakkımızda", "About Us", "О нас", "من نحن"), body: L(
-`{marka}, kadın ve erkek giyim ürünlerini toptan satışa sunar. Müşterilerimiz giyim mağazaları, butikler, pazaryeri satıcıları, toptancılar ve distribütörlerdir.
+  { slug: "hakkimizda", kind: "kurumsal", review: false, title: L("Hakkımızda", "About Us", "О нас", "من نحن"), body: L(
+`## Biz kimiz?
+{marka}, modern kadının dinamik yaşam ritmine ayak uyduran, şıklığı ve konforu bir arada sunan bir kadın giyim markasıdır. **“Çaba sarf etmeden de göz alıcı olmak mümkün”** felsefesiyle yola çıktık. Koleksiyonlarımızı mağazalara, butiklere ve online satıcılara toptan sunuyoruz.
 
-## Nasıl çalışıyoruz?
-Ürünlerimizi bu katalogda sergiliyoruz. Sorularınızı ve siparişlerinizi WhatsApp üzerinden satış temsilcimiz yanıtlar. Fiyat, stok ve teslimat bilgisi siparişten önce size yazılı olarak iletilir.
+Tarzından ödün vermeden günün her anında özgürce hareket etmek isteyen kadınlar için zamansız ve işlevsel parçalar üretiyor, mağazanızla buluşturuyoruz.
 
-## Firma bilgileri
-Kuruluş, üretim ve ihracat bilgileri doğrulandığında bu sayfaya eklenecek.`,
-`{marka} sells women's and men's clothing wholesale. Our customers are clothing stores, boutiques, marketplace sellers, wholesalers and distributors.
+## Tasarım kültürümüz ve kalite anlayışımız
+{marka} koleksiyonlarının kalbinde minimalist estetik, modern kalıplar ve yüksek kalite yer alıyor.
 
-## How we work
-We present our products in this catalogue. A sales representative answers your questions and orders on WhatsApp. You receive price, stock and delivery details in writing before you order.
+### Pamuk dokunuşu
+Cildin nefes almasını sağlayan, gün boyu konfor sunan %100 pamuk ve pamuklu kumaşları titizlikle seçiyoruz. Bir modelin kumaş içeriğini satış temsilcimize sorabilirsiniz.
 
-## Company details
-Information about our history, production and exports will be added here once verified.`,
-`{marka} продаёт женскую и мужскую одежду оптом. Наши клиенты: магазины одежды, бутики, продавцы на маркетплейсах, оптовики и дистрибьюторы.
+### Çaba sarf etmeden şık
+Oversize crop tişörtleri, vücuda iyi oturan taytları ve basic giyimin en konforlu hâllerini modern bir çizgiyle yeniden yorumluyoruz. Müşterinizin gardırobunda joker olacak parçalar bunlar.
 
-## Как мы работаем
-Наши товары представлены в этом каталоге. На вопросы и заказы отвечает менеджер в WhatsApp. Цену, наличие и условия доставки вы получаете письменно до оформления заказа.
+### Sadelikten gelen güç
+Ekru, taş rengi ve siyah gibi zamansız renkler birbiriyle kolayca kombinlenir. Mağazanızda yan yana sergileyebileceğiniz, trendlerin ötesinde bir stil sunuyoruz.
 
-## О компании
-Сведения об истории, производстве и экспорте появятся здесь после проверки.`,
-`تبيع {marka} الملابس النسائية والرجالية بالجملة. عملاؤنا هم متاجر الملابس والبوتيكات والبائعون على المنصات وتجار الجملة والموزعون.
+## Toptan nasıl çalışıyoruz?
+Mağazanıza uygun modelleri katalogdan seçersiniz, gerisini birlikte konuşuruz.
 
-## كيف نعمل
-نعرض منتجاتنا في هذا الكتالوج. يجيب مندوب المبيعات عن أسئلتك وطلباتك عبر واتساب، وتصلك معلومات السعر والمخزون والتسليم كتابيًا قبل الطلب.
+### Beden ve adet sizde
+Hangi renkten ve bedenden kaç adet alacağınızı siz belirlersiniz. Seçtiklerinizi sipariş listenizde toplarsınız.
 
-## معلومات الشركة
-ستُضاف معلومات التأسيس والإنتاج والتصدير إلى هذه الصفحة بعد التحقق منها.`) },
+### WhatsApp’tan sipariş
+Listenizi tek mesajla gönderirsiniz. Sorularınızı ve siparişinizi satış temsilcimiz yanıtlar.
+
+### Önce yazılı bilgi
+Fiyat, stok ve teslimat bilgisi, siparişi onaylamadan önce size yazılı olarak iletilir.
+
+## Misyonumuz ve vizyonumuz
+
+### Misyonumuz
+Kadınların içinde kendilerini hem en rahat hem de en güçlü hissedecekleri tasarımları, birlikte çalıştığımız mağazalar aracılığıyla ulaşılabilir kılmak. Sokak stilinin enerjisini ev konforunun rahatlığıyla birleştirerek modern bir yaşam tarzı sunmak.
+
+### Vizyonumuz
+Sürdürülebilir kalite anlayışımız ve özgün çizgimizle kadınların gardırobunda ve mağazaların raflarında kalıcı bir iz bırakmak. Konforlu şıklık denince akla gelen ilk toptan giyim markalarından biri olmak.`,
+`## Who are we?
+{marka} is a women's clothing brand that keeps pace with the modern woman's active life and brings style and comfort together. We set out with one belief: **“You can turn heads without trying hard.”** We supply our collections wholesale to stores, boutiques and online sellers.
+
+We make timeless, functional pieces for women who want to move freely all day without giving up their style, and we bring them to your store.
+
+## Our design culture and approach to quality
+Minimalist aesthetics, modern cuts and high quality are at the heart of every {marka} collection.
+
+### The touch of cotton
+We carefully select 100% cotton and cotton-rich fabrics that let the skin breathe and stay comfortable all day. Ask our sales team for the fabric content of any style.
+
+### Effortlessly stylish
+We give a modern line to oversized cropped T-shirts, well-fitting leggings and the most comfortable forms of basic wear. These are the pieces your customers will reach for again and again.
+
+### Strength in simplicity
+Timeless colours such as ecru, stone and black are easy to combine. We offer a style beyond trends that you can display side by side in your store.
+
+## How we work with wholesale customers
+You choose the styles that suit your store from the catalogue, and we work out the rest together.
+
+### You decide sizes and quantities
+You choose how many pieces to take in each colour and size, and collect your choices in your order list.
+
+### Order on WhatsApp
+You send your list in a single message. A sales representative answers your questions and handles your order.
+
+### Details in writing first
+You receive price, stock and delivery details in writing before you confirm your order.
+
+## Our mission and vision
+
+### Our mission
+To make designs in which women feel both most comfortable and most powerful accessible through the stores we work with. To offer a modern way of living by combining the energy of street style with the ease of home comfort.
+
+### Our vision
+To leave a lasting mark in women's wardrobes and on store shelves through our sustainable approach to quality and our original line. To be one of the first wholesale clothing brands that come to mind for comfortable style.`,
+`## Кто мы?
+{marka} — бренд женской одежды, который успевает за динамичным ритмом современной женщины и сочетает стиль с комфортом. Мы начали с убеждения: **«Выглядеть эффектно можно без усилий»**. Мы поставляем наши коллекции оптом магазинам, бутикам и онлайн-продавцам.
+
+Мы создаём вневременные и функциональные вещи для женщин, которые хотят свободно двигаться весь день, не изменяя своему стилю, и привозим их в ваш магазин.
+
+## Наша культура дизайна и подход к качеству
+В основе коллекций {marka} — минималистичная эстетика, современный крой и высокое качество.
+
+### Прикосновение хлопка
+Мы тщательно отбираем ткани из 100% хлопка и с высоким содержанием хлопка: они дают коже дышать и сохраняют комфорт весь день. Состав ткани любой модели можно уточнить у менеджера.
+
+### Стиль без усилий
+Мы по-современному переосмысляем укороченные футболки оверсайз, хорошо сидящие леггинсы и самую удобную базовую одежду. Такие вещи станут для ваших покупательниц универсальными.
+
+### Сила простоты
+Вневременные цвета — экрю, каменный, чёрный — легко сочетаются между собой. Мы предлагаем стиль вне трендов, который удобно выставить в магазине рядом.
+
+## Как мы работаем с оптовыми клиентами
+Вы выбираете в каталоге модели для своего магазина, остальное мы обсуждаем вместе.
+
+### Размеры и количество выбираете вы
+Вы сами решаете, сколько штук взять в каждом цвете и размере, и собираете выбранное в список заказа.
+
+### Заказ в WhatsApp
+Вы отправляете список одним сообщением. На вопросы и заказ отвечает наш менеджер.
+
+### Сначала условия письменно
+Цену, наличие и условия доставки вы получаете письменно до подтверждения заказа.
+
+## Наша миссия и наше видение
+
+### Наша миссия
+Делать доступными через магазины-партнёры вещи, в которых женщины чувствуют себя максимально комфортно и уверенно. Предлагать современный образ жизни, соединяя энергию уличного стиля с домашним комфортом.
+
+### Наше видение
+Оставить заметный след в гардеробах женщин и на полках магазинов благодаря устойчивому подходу к качеству и собственному стилю. Стать одним из первых оптовых брендов одежды, о которых вспоминают, когда речь идёт о комфортной элегантности.`,
+`## من نحن؟
+{marka} علامة أزياء نسائية تواكب إيقاع حياة المرأة العصرية وتجمع بين الأناقة والراحة. انطلقنا من قناعة واحدة: **«يمكنكِ أن تلفتي الأنظار دون عناء»**. نقدّم مجموعاتنا بالجملة للمتاجر والبوتيكات والبائعين عبر الإنترنت.
+
+ننتج قطعًا عملية لا يحدّها زمن للنساء اللواتي يرغبن في الحركة بحرية طوال اليوم دون التخلي عن أسلوبهن، ونوصلها إلى متجركم.
+
+## ثقافتنا في التصميم ومفهومنا للجودة
+في قلب مجموعات {marka} جمالية بسيطة وقصّات عصرية وجودة عالية.
+
+### لمسة القطن
+نختار بعناية أقمشة من القطن 100% وأقمشة قطنية تسمح للبشرة بالتنفس وتمنح الراحة طوال اليوم. يمكنكم سؤال مندوب المبيعات عن مكوّنات قماش أي موديل.
+
+### أناقة دون عناء
+نعيد تقديم التيشيرتات القصيرة الواسعة والليغنز المتقن القَصّة وأكثر الملابس الأساسية راحةً بخط عصري. إنها قطع ستعود إليها زبوناتكم مرارًا.
+
+### قوة البساطة
+ألوان خالدة مثل البيج الفاتح والحجري والأسود يسهل تنسيقها معًا. نقدّم أسلوبًا يتجاوز الصيحات يمكنكم عرضه جنبًا إلى جنب في متجركم.
+
+## كيف نعمل مع عملاء الجملة؟
+تختارون من الكتالوج الموديلات المناسبة لمتجركم، ونتفق معًا على الباقي.
+
+### المقاسات والكميات بيدكم
+أنتم تحددون عدد القطع من كل لون ومقاس، وتجمعون اختياراتكم في قائمة الطلب.
+
+### الطلب عبر واتساب
+ترسلون قائمتكم في رسالة واحدة، ويجيب مندوب المبيعات عن أسئلتكم وطلبكم.
+
+### المعلومات كتابيًا أولًا
+تصلكم معلومات السعر والمخزون والتسليم كتابيًا قبل تأكيد الطلب.
+
+## مهمتنا ورؤيتنا
+
+### مهمتنا
+أن نجعل التصاميم التي تشعر فيها النساء بأقصى درجات الراحة والقوة في متناولهن عبر المتاجر التي نعمل معها، وأن نقدّم أسلوب حياة عصريًا يجمع طاقة أزياء الشارع وراحة المنزل.
+
+### رؤيتنا
+أن نترك أثرًا دائمًا في خزائن النساء وعلى رفوف المتاجر بمفهومنا المستدام للجودة وخطنا المميز، وأن نكون من أوائل علامات الملابس بالجملة التي تخطر على البال عند ذكر الأناقة المريحة.`) },
   { slug: "uretim", kind: "kurumsal", review: true, title: L("Üretim", "Production", "Производство", "الإنتاج"), body: L(
 `Kadın ve erkek giyim modellerimiz sezonluk koleksiyonlar hâlinde hazırlanır ve kataloğa eklenir.
 

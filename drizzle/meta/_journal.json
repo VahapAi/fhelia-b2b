@@ -50,6 +50,13 @@
       "when": 1798497041862,
       "tag": "0006_arama_sozcukleri",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1798575058496,
+      "tag": "0007_hakkimizda",
+      "breakpoints": true
     }
   ]
 }
