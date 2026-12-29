@@ -92,6 +92,13 @@
       "when": 1798581334708,
       "tag": "0012_gizlilik_cerez",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1798581433929,
+      "tag": "0013_metin_onayi",
+      "breakpoints": true
     }
   ]
 }

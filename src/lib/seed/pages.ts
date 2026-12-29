@@ -305,7 +305,7 @@ Return and exchange terms are set in writing when the order is confirmed.`,
 
 ## الإرجاع
 تُحدد شروط الإرجاع والاستبدال كتابيًا عند تأكيد الطلب.`) },
-  { slug: "gizlilik-politikasi", kind: "yasal", review: true, title: L("Gizlilik Politikası", "Privacy Policy", "Политика конфиденциальности", "سياسة الخصوصية"), body: L(
+  { slug: "gizlilik-politikasi", kind: "yasal", review: false, title: L("Gizlilik Politikası", "Privacy Policy", "Политика конфиденциальности", "سياسة الخصوصية"), body: L(
 `Bu metin, sitemizi kullandığınızda hangi bilgilerin işlendiğini açıklar. Siteyi üye olmadan gezebilirsiniz; sitede ödeme alınmaz.
 
 ## Sipariş listesi
@@ -430,7 +430,7 @@ You can ask what information we hold about you and request that it be corrected 
 يمكنك أن تسأل عن المعلومات التي نحتفظ بها عنك وأن تطلب تصحيحها أو حذفها.
 
 {unvan}، {adres}. البريد: {eposta}`) },
-  { slug: "cerez-politikasi", kind: "yasal", review: true, title: L("Çerez Politikası", "Cookie Policy", "Политика cookie", "سياسة ملفات الارتباط"), body: L(
+  { slug: "cerez-politikasi", kind: "yasal", review: false, title: L("Çerez Politikası", "Cookie Policy", "Политика cookie", "سياسة ملفات الارتباط"), body: L(
 `Bu sayfa, sitenin tarayıcınızda neleri sakladığını ve hangilerini sizin seçtiğinizi açıklar.
 
 ## Zorunlu kayıtlar
