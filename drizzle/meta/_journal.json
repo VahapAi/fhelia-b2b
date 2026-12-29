@@ -85,6 +85,13 @@
       "when": 1798578109412,
       "tag": "0011_outlet",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1798581334708,
+      "tag": "0012_gizlilik_cerez",
+      "breakpoints": true
     }
   ]
 }

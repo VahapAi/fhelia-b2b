@@ -306,111 +306,223 @@ Return and exchange terms are set in writing when the order is confirmed.`,
 ## الإرجاع
 تُحدد شروط الإرجاع والاستبدال كتابيًا عند تأكيد الطلب.`) },
   { slug: "gizlilik-politikasi", kind: "yasal", review: true, title: L("Gizlilik Politikası", "Privacy Policy", "Политика конфиденциальности", "سياسة الخصوصية"), body: L(
-`Bu metin, sitemizi kullandığınızda hangi bilgilerin işlendiğini açıklar.
+`Bu metin, sitemizi kullandığınızda hangi bilgilerin işlendiğini açıklar. Siteyi üye olmadan gezebilirsiniz; sitede ödeme alınmaz.
 
 ## Sipariş listesi
-Listeniz tarayıcınızda saklanır. Paylaşım bağlantısı oluşturursanız listedeki ürünler sunucumuza kaydedilir ve 90 gün sonra bağlantı kapanır. Listeye ad ya da telefon eklenmez.
+Listeniz tarayıcınızda saklanır. Paylaşım bağlantısı oluşturursanız listedeki ürünler sunucumuza kaydedilir ve bağlantı 90 gün sonra kapanır. Listeye ad ya da telefon eklenmez.
+
+## Arama
+Son aramalarınız yalnızca bu cihazın tarayıcısında durur. Arama panelinden tek tek ya da topluca silebilirsiniz.
+
+Popüler aramaları göstermek için, seçtiğiniz aramanın ürün kataloğumuzdaki karşılığını sayarız. Bu sayıma adınız, IP adresiniz ya da sizi tanıtan başka bir bilgi eklenmez.
 
 ## Ziyaret istatistikleri
-Hangi ürünlerin görüntülendiğini, ülkeyi, dili ve geldiğiniz siteyi sayarız. IP adresinizi saklamayız; ziyaretçileri ayırmak için her gün değişen bir özet kullanırız.
+Hangi sayfa türlerinin ve ürünlerin görüntülendiğini, ülkeyi, dili, cihaz türünü ve geldiğiniz siteyi sayarız. Bu sayım çerez kullanmaz. IP adresinizi istatistiklere yazmayız; ziyaretçileri ayırmak için her gün değişen bir özet kullanırız.
 
-## Google araçları
-Google Analytics yalnızca çerez tercihlerinde izin verirseniz çalışır.
+## WhatsApp, telefon ve e-posta ile yazdığınızda
+Paylaştığınız ad, iletişim, işletme, adres ve sipariş bilgilerini talebinizi yanıtlamak ve siparişinizi yürütmek için müşteri kayıtlarımızda tutarız. Bu kayıtlar sitede görünmez, yalnızca yetkili çalışanlarımız erişir. Ayrıntılar için [KVKK Aydınlatma Metni](/kvkk-aydinlatma-metni) sayfasına bakın.
 
-## WhatsApp ve Telegram
-Bu bağlantılara dokunduğunuzda ilgili uygulamanın gizlilik koşulları geçerli olur.
+WhatsApp ve Telegram bağlantılarına dokunduğunuzda ilgili uygulamanın kendi gizlilik koşulları geçerli olur.
 
-## Bize ulaşın
+## Google Haritalar
+İletişim sayfasındaki harita Google tarafından sunulur. Bu sayfayı açtığınızda, çerez tercihinizden bağımsız olarak harita yüklenebilir ve IP adresiniz ile tarayıcı bilginiz Google’a iletilir. Google kendi çerezlerini kullanabilir. Ayrıntılar: [Google Gizlilik Politikası](https://policies.google.com/privacy)
+
+## Google Analytics ve reklam ölçümü
+Bu araçlar yalnızca çerez tercihlerinde izin verirseniz çalışır. İzin verirseniz gezdiğiniz sayfalar, görüntülediğiniz ürünler ve sitede yaptığınız aramalar Google’a iletilebilir. Ayrıntılar için [Çerez Politikası](/cerez-politikasi) sayfasına bakın.
+
+## Barındırma
+Site ve veritabanı, Vercel ve Neon adlı hizmet sağlayıcılarda barındırılır. Sunucuları yurt dışında olabilir. Bu sağlayıcılar, sitenin güvenliği ve çalışması için IP adresi gibi teknik erişim kayıtlarını kendi sürelerince tutabilir.
+
+## Haklarınız ve iletişim
+Hakkınızda hangi bilgileri tuttuğumuzu sorabilir, düzeltilmesini ya da silinmesini isteyebilirsiniz.
+
 {unvan}, {adres}. E-posta: {eposta}`,
-`This text explains what information is processed when you use our site.
+`This text explains what information is processed when you use our site. You can browse without an account, and no payment is taken on the site.
 
 ## Order list
 Your list is stored in your browser. If you create a share link, the products in the list are saved on our server and the link closes after 90 days. No name or phone number is added to the list.
 
+## Search
+Your recent searches stay only in the browser of this device. You can delete them one by one or all at once in the search panel.
+
+To show popular searches, we count the matching words from our product catalogue for the searches you choose. Your name, IP address or any other identifying information is not added to this count.
+
 ## Visit statistics
-We count which products are viewed, the country, the language and the referring site. We do not store your IP address; visitors are told apart with a digest that changes every day.
+We count which types of pages and products are viewed, the country, the language, the device type and the referring site. This count uses no cookies. We do not write your IP address into the statistics; visitors are told apart with a digest that changes every day.
 
-## Google tools
-Google Analytics runs only if you allow it in the cookie preferences.
+## When you write to us by WhatsApp, phone or email
+We keep the name, contact, business, address and order details you share in our customer records, to answer your request and handle your order. These records are not shown on the site and only our authorised staff can access them. For details, see the [Data Protection Notice (KVKK)](/kvkk-aydinlatma-metni).
 
-## WhatsApp and Telegram
-When you tap these links, the privacy terms of those apps apply.
+When you tap the WhatsApp and Telegram links, the privacy terms of those apps apply.
 
-## Contact us
+## Google Maps
+The map on the contact page is provided by Google. When you open that page the map may load regardless of your cookie choice, and your IP address and browser information are sent to Google. Google may use its own cookies. Details: [Google Privacy Policy](https://policies.google.com/privacy)
+
+## Google Analytics and advertising measurement
+These tools run only if you allow them in the cookie preferences. If you do, the pages you visit, the products you view and the searches you make on the site may be sent to Google. For details, see the [Cookie Policy](/cerez-politikasi).
+
+## Hosting
+The site and its database are hosted by the service providers Vercel and Neon. Their servers may be outside Türkiye. For the security and operation of the site, these providers may keep technical access records such as IP addresses for their own retention periods.
+
+## Your rights and contact
+You can ask what information we hold about you and request that it be corrected or deleted.
+
 {unvan}, {adres}. Email: {eposta}`,
-`Здесь описано, какие данные обрабатываются при использовании сайта.
+`Здесь описано, какие данные обрабатываются при использовании сайта. Сайт можно просматривать без регистрации, оплата на сайте не принимается.
 
 ## Список заказа
-Список хранится в вашем браузере. Если вы создаёте ссылку, товары из списка сохраняются на сервере, а ссылка закрывается через 90 дней. Имя и телефон не добавляются.
+Список хранится в вашем браузере. Если вы создаёте ссылку, товары из списка сохраняются на нашем сервере, а ссылка закрывается через 90 дней. Имя и телефон в список не добавляются.
+
+## Поиск
+Недавние запросы хранятся только в браузере этого устройства. Их можно удалить по одному или все сразу в панели поиска.
+
+Чтобы показывать популярные запросы, мы считаем слова из нашего каталога, соответствующие выбранному вами запросу. Имя, IP-адрес и другие идентифицирующие данные к этому подсчёту не добавляются.
 
 ## Статистика посещений
-Мы считаем просмотры товаров, страну, язык и сайт перехода. IP-адрес не хранится; посетители различаются по ежедневно меняющемуся хешу.
+Мы считаем просмотры типов страниц и товаров, страну, язык, тип устройства и сайт перехода. Для этого подсчёта cookie не используются. IP-адрес в статистику не записывается; посетители различаются по ежедневно меняющемуся хешу.
 
-## Инструменты Google
-Google Analytics работает только с вашего согласия в настройках cookie.
+## Когда вы пишете нам в WhatsApp, по телефону или почте
+Имя, контакты, сведения о компании, адрес и данные заказа, которые вы сообщаете, мы храним в записях о клиентах, чтобы ответить вам и выполнить заказ. Эти записи не видны на сайте, доступ к ним есть только у уполномоченных сотрудников. Подробнее: [Уведомление о защите данных (KVKK)](/kvkk-aydinlatma-metni).
 
-## WhatsApp и Telegram
-При переходе по этим ссылкам действуют условия соответствующих приложений.
+При переходе по ссылкам WhatsApp и Telegram действуют условия конфиденциальности этих приложений.
 
-## Контакты
+## Google Карты
+Карту на странице контактов предоставляет Google. При открытии этой страницы карта может загрузиться независимо от вашего выбора cookie, а ваш IP-адрес и сведения о браузере передаются Google. Google может использовать собственные cookie. Подробнее: [Политика конфиденциальности Google](https://policies.google.com/privacy)
+
+## Google Analytics и измерение рекламы
+Эти инструменты работают только с вашего согласия в настройках cookie. В этом случае посещённые страницы, просмотренные товары и поисковые запросы на сайте могут передаваться Google. Подробнее: [Политика cookie](/cerez-politikasi).
+
+## Хостинг
+Сайт и база данных размещены у поставщиков услуг Vercel и Neon. Их серверы могут находиться за пределами Турции. Для безопасности и работы сайта эти поставщики могут хранить технические записи доступа, например IP-адреса, в течение собственных сроков.
+
+## Ваши права и контакты
+Вы можете узнать, какие сведения о вас мы храним, и попросить исправить или удалить их.
+
 {unvan}, {adres}. Эл. почта: {eposta}`,
-`يوضح هذا النص المعلومات التي تُعالج عند استخدام موقعنا.
+`يوضح هذا النص المعلومات التي تُعالج عند استخدام موقعنا. يمكنك تصفّح الموقع دون تسجيل، ولا يُستلم أي دفع عبر الموقع.
 
 ## قائمة الطلب
 تُحفظ قائمتك في متصفحك. إذا أنشأت رابط مشاركة تُحفظ المنتجات على خادمنا ويُغلق الرابط بعد 90 يومًا. لا يُضاف اسم أو هاتف إلى القائمة.
 
+## البحث
+تبقى عمليات بحثك الأخيرة في متصفح هذا الجهاز فقط، ويمكنك حذفها واحدة واحدة أو كلها من لوحة البحث.
+
+لعرض عمليات البحث الشائعة نحصي الكلمات المطابقة في كتالوج منتجاتنا لعملية البحث التي تختارها. لا يُضاف إلى هذا الإحصاء اسمك أو عنوان IP أو أي معلومة تعرّف بك.
+
 ## إحصاءات الزيارة
-نحصي المنتجات المشاهدة والبلد واللغة والموقع المُحيل. لا نخزن عنوان IP، ونميّز الزوار ببصمة تتغير يوميًا.
+نحصي أنواع الصفحات والمنتجات المشاهدة والبلد واللغة ونوع الجهاز والموقع المُحيل. لا يستخدم هذا الإحصاء ملفات ارتباط. لا نكتب عنوان IP في الإحصاءات، ونميّز الزوار ببصمة تتغير يوميًا.
 
-## أدوات Google
-يعمل Google Analytics فقط إذا سمحت بذلك في تفضيلات ملفات الارتباط.
+## عندما تراسلنا عبر واتساب أو الهاتف أو البريد
+نحفظ ما تشاركه من اسم وبيانات اتصال وعمل وعنوان وطلب في سجلات العملاء للرد عليك وتنفيذ طلبك. لا تظهر هذه السجلات في الموقع ولا يصل إليها إلا موظفونا المخوّلون. للتفاصيل راجع [إشعار حماية البيانات (KVKK)](/kvkk-aydinlatma-metni).
 
-## واتساب وتيليغرام
-عند فتح هذه الروابط تسري شروط خصوصية التطبيق المعني.
+عند فتح روابط واتساب وتيليغرام تسري شروط خصوصية التطبيق المعني.
 
-## تواصل معنا
+## خرائط Google
+تقدّم Google الخريطة في صفحة الاتصال. عند فتح تلك الصفحة قد تُحمّل الخريطة بغض النظر عن اختيارك لملفات الارتباط، ويُرسل عنوان IP ومعلومات متصفحك إلى Google. وقد تستخدم Google ملفات ارتباط خاصة بها. التفاصيل: [سياسة خصوصية Google](https://policies.google.com/privacy)
+
+## Google Analytics وقياس الإعلانات
+لا تعمل هذه الأدوات إلا إذا سمحت بها في تفضيلات ملفات الارتباط. وعندها قد تُرسل إلى Google الصفحات التي تزورها والمنتجات التي تشاهدها وعمليات بحثك في الموقع. للتفاصيل راجع [سياسة ملفات الارتباط](/cerez-politikasi).
+
+## الاستضافة
+يُستضاف الموقع وقاعدة بياناته لدى مزوّدَي الخدمة Vercel وNeon، وقد تكون خوادمهما خارج تركيا. ولأمان الموقع وتشغيله قد يحتفظ هذان المزوّدان بسجلات وصول تقنية مثل عناوين IP للمدد الخاصة بهما.
+
+## حقوقك والتواصل
+يمكنك أن تسأل عن المعلومات التي نحتفظ بها عنك وأن تطلب تصحيحها أو حذفها.
+
 {unvan}، {adres}. البريد: {eposta}`) },
   { slug: "cerez-politikasi", kind: "yasal", review: true, title: L("Çerez Politikası", "Cookie Policy", "Политика cookie", "سياسة ملفات الارتباط"), body: L(
-`## Zorunlu kayıtlar
-Sipariş listeniz ve çerez tercihiniz tarayıcınızda saklanır. Site bunlar olmadan doğru çalışmaz.
+`Bu sayfa, sitenin tarayıcınızda neleri sakladığını ve hangilerini sizin seçtiğinizi açıklar.
 
-## Analitik
-İzin verirseniz Google Analytics, sayfaların nasıl kullanıldığını ölçer.
+## Zorunlu kayıtlar
+Bunlar sitenin çalışması için gereklidir, reklam ya da takip için kullanılmaz:
 
-## Pazarlama
-İzin verirseniz Google etiketleri reklamların sonucunu ölçmek için kullanılabilir.
+- **Sipariş listesi:** Eklediğiniz ürünler, renk, beden ve adetler. Siz silene kadar durur.
+- **Çerez tercihi:** Analitik ve pazarlama için verdiğiniz karar. Siz değiştirene ya da silene kadar durur.
+- **Dil çerezi (dil):** Dil değiştirdiğinizde seçiminizi hatırlar. 1 yıl durur.
+- **Son aramalar:** Son 6 aramanız. Arama panelinden istediğiniz an silebilirsiniz.
 
-Tercihinizi sayfanın altındaki "Çerez tercihleri" bağlantısından istediğiniz an değiştirebilirsiniz.`,
-`## Essential storage
-Your order list and cookie choice are stored in your browser. The site does not work properly without them.
+## Analitik çerezler
+Yalnızca izin verirseniz yüklenir. Google Analytics, sayfaların nasıl kullanıldığını ölçmek için adı “_ga” ile başlayan çerezler kullanır. Google bu çerezleri 2 yıla kadar saklayabilir.
 
-## Analytics
-If you allow it, Google Analytics measures how pages are used.
+## Pazarlama çerezleri
+Yalnızca izin verirseniz yüklenir. Google etiketleri, reklamların sonucunu ölçmek için kullanılabilir.
 
-## Marketing
-If you allow it, Google tags may be used to measure the results of advertising.
+## Google Haritalar
+İletişim sayfasındaki harita Google’dan gelir ve çerez tercihinizden bağımsız olarak yüklenir. Google bu sırada kendi çerezlerini kullanabilir. Bunu istemezseniz tarayıcınızda üçüncü taraf çerezlerini engelleyebilirsiniz. Adresimiz aynı sayfada yazılı olarak da yer alır.
 
-You can change your choice at any time with the "Cookie preferences" link at the bottom of the page.`,
-`## Необходимые данные
-Список заказа и выбор cookie хранятся в браузере. Без них сайт не работает правильно.
+## Tercihinizi değiştirme
+Kararınızı sayfanın altındaki “Çerez tercihleri” bağlantısından istediğiniz an değiştirebilirsiniz. Tarayıcınızın ayarlarından site verilerini sildiğinizde sipariş listeniz ve son aramalarınız da silinir.
 
-## Аналитика
-С вашего согласия Google Analytics измеряет использование страниц.
+Diğer bilgiler için [Gizlilik Politikası](/gizlilik-politikasi) sayfasına bakın.`,
+`This page explains what the site stores in your browser and which parts you choose.
 
-## Маркетинг
-С вашего согласия теги Google могут измерять результаты рекламы.
+## Essential storage
+These are needed for the site to work and are not used for advertising or tracking:
 
-Изменить выбор можно в любой момент по ссылке «Настройки cookie» внизу страницы.`,
-`## التخزين الضروري
-تُحفظ قائمة طلبك واختيارك لملفات الارتباط في متصفحك، ولا يعمل الموقع جيدًا بدونها.
+- **Order list:** The products, colours, sizes and quantities you add. Kept until you delete it.
+- **Cookie choice:** Your decision on analytics and marketing. Kept until you change or delete it.
+- **Language cookie (dil):** Remembers your choice when you change the language. Kept for 1 year.
+- **Recent searches:** Your last 6 searches. You can delete them at any time in the search panel.
 
-## التحليلات
-إذا سمحت، يقيس Google Analytics كيفية استخدام الصفحات.
+## Analytics cookies
+Loaded only if you allow them. Google Analytics uses cookies whose names begin with “_ga” to measure how pages are used. Google may keep these cookies for up to 2 years.
 
-## التسويق
-إذا سمحت، قد تُستخدم علامات Google لقياس نتائج الإعلانات.
+## Marketing cookies
+Loaded only if you allow them. Google tags may be used to measure the results of advertising.
 
-يمكنك تغيير اختيارك في أي وقت من رابط "تفضيلات ملفات الارتباط" أسفل الصفحة.`) },
+## Google Maps
+The map on the contact page comes from Google and loads regardless of your cookie choice. Google may use its own cookies when it does. If you do not want this, you can block third-party cookies in your browser. Our address is also written on the same page.
+
+## Changing your choice
+You can change your decision at any time with the “Cookie preferences” link at the bottom of the page. If you clear the site data in your browser settings, your order list and recent searches are deleted too.
+
+For other information, see the [Privacy Policy](/gizlilik-politikasi).`,
+`На этой странице описано, что сайт хранит в вашем браузере и что из этого выбираете вы.
+
+## Необходимые данные
+Они нужны для работы сайта и не используются для рекламы или отслеживания:
+
+- **Список заказа:** добавленные товары, цвета, размеры и количество. Хранится, пока вы его не удалите.
+- **Выбор cookie:** ваше решение об аналитике и маркетинге. Хранится, пока вы его не измените или не удалите.
+- **Cookie языка (dil):** запоминает выбор при смене языка. Хранится 1 год.
+- **Недавние запросы:** последние 6 запросов. Их можно удалить в любой момент в панели поиска.
+
+## Аналитические cookie
+Загружаются только с вашего согласия. Google Analytics использует cookie, имена которых начинаются с «_ga», чтобы измерять использование страниц. Google может хранить их до 2 лет.
+
+## Маркетинговые cookie
+Загружаются только с вашего согласия. Теги Google могут использоваться для измерения результатов рекламы.
+
+## Google Карты
+Карта на странице контактов поступает от Google и загружается независимо от вашего выбора cookie. При этом Google может использовать собственные cookie. Если вы этого не хотите, заблокируйте сторонние cookie в браузере. Наш адрес также указан текстом на той же странице.
+
+## Как изменить выбор
+Изменить решение можно в любой момент по ссылке «Настройки cookie» внизу страницы. Если вы удалите данные сайта в настройках браузера, список заказа и недавние запросы тоже удалятся.
+
+Другие сведения приведены на странице [Политика конфиденциальности](/gizlilik-politikasi).`,
+`توضح هذه الصفحة ما يخزّنه الموقع في متصفحك وما الذي تختاره أنت.
+
+## التخزين الضروري
+هذه البيانات لازمة لعمل الموقع ولا تُستخدم للإعلان أو التتبع:
+
+- **قائمة الطلب:** المنتجات والألوان والمقاسات والكميات التي تضيفها. تبقى حتى تحذفها.
+- **اختيار ملفات الارتباط:** قرارك بشأن التحليلات والتسويق. يبقى حتى تغيّره أو تحذفه.
+- **ملف ارتباط اللغة (dil):** يتذكر اختيارك عند تغيير اللغة. يبقى سنة واحدة.
+- **عمليات البحث الأخيرة:** آخر 6 عمليات بحث. يمكنك حذفها في أي وقت من لوحة البحث.
+
+## ملفات التحليلات
+لا تُحمّل إلا إذا سمحت بها. يستخدم Google Analytics ملفات ارتباط يبدأ اسمها بـ «_ga» لقياس كيفية استخدام الصفحات، وقد تحتفظ بها Google مدة تصل إلى سنتين.
+
+## ملفات التسويق
+لا تُحمّل إلا إذا سمحت بها. قد تُستخدم علامات Google لقياس نتائج الإعلانات.
+
+## خرائط Google
+تأتي الخريطة في صفحة الاتصال من Google وتُحمّل بغض النظر عن اختيارك لملفات الارتباط، وقد تستخدم Google حينها ملفات ارتباط خاصة بها. إذا لم ترغب في ذلك يمكنك حظر ملفات ارتباط الجهات الخارجية في متصفحك. عنواننا مكتوب أيضًا في الصفحة نفسها.
+
+## تغيير اختيارك
+يمكنك تغيير قرارك في أي وقت من رابط «تفضيلات ملفات الارتباط» أسفل الصفحة. وإذا مسحت بيانات الموقع من إعدادات المتصفح تُحذف أيضًا قائمة طلبك وعمليات بحثك الأخيرة.
+
+لمعلومات أخرى راجع [سياسة الخصوصية](/gizlilik-politikasi).`) },
   { slug: "kvkk-aydinlatma-metni", kind: "yasal", review: true, title: L("KVKK Aydınlatma Metni", "Data Protection Notice (KVKK)", "Уведомление о защите данных (KVKK)", "إشعار حماية البيانات (KVKK)"), body: L(
 `6698 sayılı Kişisel Verilerin Korunması Kanunu uyarınca veri sorumlusu {unvan}'dır.
 
