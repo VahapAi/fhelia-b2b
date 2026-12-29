@@ -70,8 +70,8 @@ async function Collections({ data, lang }: P<"collections">) {
       <div className="mb-6 md:mb-8"><Title text={pick(data.title, lang)} /></div>
       <ul className="grid gap-x-3 gap-y-8 md:grid-cols-12 md:gap-x-5 md:gap-y-12">
         {tiles.map((t, i) => {
-          const big = tiles.length % 2 === 1 && i === tiles.length - 1 ? "md:col-span-12" : i % 4 === 0 || i % 4 === 3 ? "md:col-span-7" : "md:col-span-5";
-          return <li key={i} className={big}><Link href={to(lang, t.href)} className="group/tile block"><Pic t={t} sizes="(min-width: 48rem) 58vw, 100vw" className="aspect-4/3 md:aspect-auto md:h-[clamp(20rem,36vw,34rem)]" /><span className="mt-3 flex items-baseline justify-between gap-4"><span className="text-lg font-semibold tracking-tight md:text-xl">{pick(t.title, lang)}</span><Icon name="right" className="flip self-center" /></span>{pick(t.text, lang) && <span className="mt-0.5 block text-sm text-soft">{pick(t.text, lang)}</span>}</Link></li>;
+          const full = tiles.length % 2 === 1 && i === tiles.length - 1, big = full ? "md:col-span-12" : i % 4 === 0 || i % 4 === 3 ? "md:col-span-7" : "md:col-span-5";
+          return <li key={i} className={big}><Link href={to(lang, t.href)} className="group/tile block"><Pic t={t} sizes={full ? "100vw" : "(min-width: 48rem) 58vw, 100vw"} className={full ? "aspect-4/3 md:aspect-2/1 md:max-h-[56rem] md:w-full" : "aspect-4/3 md:aspect-auto md:h-[clamp(20rem,36vw,34rem)]"} /><span className="mt-3 flex items-baseline justify-between gap-4"><span className="text-lg font-semibold tracking-tight md:text-xl">{pick(t.title, lang)}</span><Icon name="right" className="flip self-center" /></span>{pick(t.text, lang) && <span className="mt-0.5 block text-sm text-soft">{pick(t.text, lang)}</span>}</Link></li>;
         })}
       </ul>
     </div>

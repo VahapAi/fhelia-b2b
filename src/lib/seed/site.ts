@@ -25,7 +25,7 @@ export const seedSettings: Settings = {
 const all = L("Tüm Ürünler", "All Products", "Все товары", "كل المنتجات"), women = L("Kadın", "Women", "Женщинам", "نساء"), men = L("Erkek", "Men", "Мужчинам", "رجال");
 const fresh = L("Yeni Gelenler", "New Arrivals", "Новинки", "وصل حديثًا"), best = L("Çok Satanlar", "Best Sellers", "Хиты продаж", "الأكثر مبيعًا"), cols = L("Koleksiyonlar", "Collections", "Коллекции", "المجموعات");
 const how = L("Nasıl Sipariş Verilir?", "How to Order", "Как заказать", "كيفية الطلب"), about = L("Hakkımızda", "About Us", "О нас", "من نحن"), contact = L("İletişim", "Contact", "Контакты", "اتصل بنا");
-const ss = L("İlkbahar / Yaz", "Spring / Summer", "Весна / Лето", "ربيع / صيف"), fw = L("Sonbahar / Kış", "Autumn / Winter", "Осень / Зима", "خريف / شتاء"), daily = L("Günlük Giyim", "Everyday Wear", "Повседневная одежда", "ملابس يومية"), season = L("Yeni Sezon", "New Season", "Новый сезон", "الموسم الجديد");
+const ss = L("İlkbahar / Yaz", "Spring / Summer", "Весна / Лето", "ربيع / صيف"), fw = L("Sonbahar / Kış", "Autumn / Winter", "Осень / Зима", "خريف / شتاء"), daily = L("Günlük Giyim", "Everyday Wear", "Повседневная одежда", "ملابس يومية"), outlet = L("Outlet", "Outlet", "Аутлет", "أوتلت");
 
 export const seedSite: SiteDoc = {
   announcement: { on: true, items: [
@@ -33,7 +33,7 @@ export const seedSite: SiteDoc = {
     { text: L("Toptan siparişleriniz için WhatsApp üzerinden iletişime geçin", "Contact us on WhatsApp for wholesale orders", "По оптовым заказам пишите нам в WhatsApp", "تواصل معنا عبر واتساب لطلبات الجملة"), href: "/nasil-siparis-verilir" },
   ] },
   nav: { items: [
-    { label: all, href: "/urunler" }, { label: women, href: "/kategori/kadin" }, { label: men, href: "/kategori/erkek" }, { label: fresh, href: "/yeni-gelenler" }, { label: best, href: "/cok-satanlar" },
+    { label: all, href: "/urunler" }, { label: women, href: "/kategori/kadin" }, { label: men, href: "/kategori/erkek" }, { label: outlet, href: "/koleksiyon/outlet" }, { label: best, href: "/cok-satanlar" },
     { label: cols, href: "/koleksiyonlar" }, { label: how, href: "/nasil-siparis-verilir" }, { label: about, href: "/hakkimizda" }, { label: contact, href: "/iletisim" },
   ] },
   sections: [
@@ -53,7 +53,7 @@ export const seedSite: SiteDoc = {
     { id: "cok-satanlar", type: "products", on: true, data: { title: best, source: "cok-satanlar", layout: "kaydir", count: 10 } },
     { id: "koleksiyonlar", type: "collections", on: true, data: { title: cols, tiles: [
       { image: "", title: ss, text: {}, href: "/koleksiyon/ilkbahar-yaz" }, { image: "", title: fw, text: {}, href: "/koleksiyon/sonbahar-kis" },
-      { image: "", title: daily, text: {}, href: "/koleksiyon/gunluk-giyim" }, { image: "", title: season, text: {}, href: "/koleksiyon/yeni-sezon" },
+      { image: "", title: daily, text: {}, href: "/koleksiyon/gunluk-giyim" },
     ] } },
     { id: "yeni-gelenler", type: "products", on: true, data: { title: fresh, source: "yeni", layout: "izgara", count: 8 } },
     { id: "neden", type: "why", on: true, data: { title: L("Neden bizimle çalışmalısınız?", "Why work with us?", "Почему стоит работать с нами?", "لماذا تعمل معنا؟"), items: [
@@ -68,7 +68,7 @@ export const seedSite: SiteDoc = {
   footer: {
     about: L("Kadın giyimde toptan üretim ve satış.", "Wholesale manufacturing and sales of women's clothing.", "Производство и оптовая продажа женской одежды.", "تصنيع وبيع الملابس النسائية بالجملة."),
     groups: [
-      { title: cols, links: [{ label: ss, href: "/koleksiyon/ilkbahar-yaz" }, { label: fw, href: "/koleksiyon/sonbahar-kis" }, { label: daily, href: "/koleksiyon/gunluk-giyim" }, { label: season, href: "/koleksiyon/yeni-sezon" }] },
+      { title: cols, links: [{ label: ss, href: "/koleksiyon/ilkbahar-yaz" }, { label: fw, href: "/koleksiyon/sonbahar-kis" }, { label: daily, href: "/koleksiyon/gunluk-giyim" }, { label: outlet, href: "/koleksiyon/outlet" }] },
       { title: L("Kurumsal", "Company", "Компания", "الشركة"), links: [{ label: about, href: "/hakkimizda" }, { label: L("Üretim", "Production", "Производство", "الإنتاج"), href: "/uretim" }, { label: contact, href: "/iletisim" }] },
       { title: L("Sipariş rehberi", "Ordering guide", "Как заказать", "دليل الطلب"), links: [{ label: how, href: "/nasil-siparis-verilir" }, { label: L("Sıkça Sorulan Sorular", "FAQ", "Частые вопросы", "الأسئلة الشائعة"), href: "/sikca-sorulan-sorular" }, { label: L("İade ve Toptan Satış Koşulları", "Returns and Wholesale Terms", "Возврат и условия опта", "الإرجاع وشروط الجملة"), href: "/iade-ve-toptan-satis-kosullari" }] },
       { title: L("Yasal", "Legal", "Правовая информация", "قانوني"), links: [{ label: L("Gizlilik Politikası", "Privacy Policy", "Политика конфиденциальности", "سياسة الخصوصية"), href: "/gizlilik-politikasi" }, { label: L("Çerez Politikası", "Cookie Policy", "Политика cookie", "سياسة ملفات الارتباط"), href: "/cerez-politikasi" }, { label: L("KVKK Aydınlatma Metni", "Data Protection Notice (KVKK)", "Уведомление о защите данных (KVKK)", "إشعار حماية البيانات (KVKK)"), href: "/kvkk-aydinlatma-metni" }] },

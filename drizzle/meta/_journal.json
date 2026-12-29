@@ -78,6 +78,13 @@
       "when": 1798577497463,
       "tag": "0010_koleksiyon_gorseli",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1798578109412,
+      "tag": "0011_outlet",
+      "breakpoints": true
     }
   ]
 }
