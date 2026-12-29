@@ -41,7 +41,6 @@ export default async function ShopLayout({ children, params }: LayoutProps<"/[la
       <body>
         <ShopProvider lang={lang} t={t} telegram={settings.telegram} wa={{ number: settings.whatsapp, greeting: settings.messages.greeting, closing: settings.messages.closing, base: origin() }}>
           <a href="#icerik" className="sr-only z-60 bg-ink px-4 py-3 text-paper focus:not-sr-only focus:absolute">{t.skip}</a>
-          {settings.placeholder && <p className="bg-sand px-gutter py-1.5 text-center text-xs">{t.placeholder}</p>}
           {site.announcement.on && <Announcement items={site.announcement.items.map((a) => ({ text: pick(a.text, lang), href: a.href })).filter((a) => a.text)} />}
           <Header name={settings.name} logo={settings.logo} nav={items} langs={settings.langs} />
           <main id="icerik" tabIndex={-1} className="min-h-[55svh] outline-none">{children}</main>

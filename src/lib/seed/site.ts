@@ -6,7 +6,7 @@ export const L = (tr: string, en: string, ru: string, ar: string): L10n => ({ tr
 const K = (n: string) => `/gecici/kampanya/${n}.webp`;
 
 export const seedSettings: Settings = {
-  name: "Fhelia", logo: "", siteOpen: false, placeholder: true,
+  name: "Fhelia", logo: "", siteOpen: false,
   phone: "", whatsapp: "905545742838", telegram: "", email: "info@fhelia.com", mapUrl: "https://www.google.com/maps/search/?api=1&query=40.175532,29.089815",
   address: L("Zümrütevler Mah. 7. Kartal Sk.\nNo: 10 İç Kapı No: 2\nYıldırım / Bursa", "Zümrütevler Mah. 7. Kartal Sk.\nNo: 10, Door 2\nYıldırım / Bursa, Türkiye", "Zümrütevler Mah. 7. Kartal Sk.\nNo: 10, пом. 2\nYıldırım / Bursa, Турция", "Zümrütevler Mah. 7. Kartal Sk.\nNo: 10, Door 2\nYıldırım / Bursa, Türkiye"),
   hours: L("Hafta içi 09:00 – 18:00\nHafta sonu gönderilen mesajlara ilk iş günü dönüş yapılır.", "Weekdays 09:00 – 18:00 (Türkiye time)\nMessages sent at the weekend are answered on the next working day.", "По будням 09:00 – 18:00 (время Турции)\nНа сообщения, отправленные в выходные, отвечаем в первый рабочий день.", "أيام العمل 09:00 – 18:00 (بتوقيت تركيا)\nنرد على رسائل عطلة نهاية الأسبوع في أول يوم عمل."),

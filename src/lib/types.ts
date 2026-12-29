@@ -15,7 +15,7 @@ const LEVEL: Record<Role, number> = { izleyici: 0, editor: 1, yonetici: 2 };
 export const atLeast = (have: Role, need: Role) => LEVEL[have] >= LEVEL[need];
 
 export type Settings = {
-  name: string; logo: string; siteOpen: boolean; placeholder: boolean;
+  name: string; logo: string; siteOpen: boolean;
   phone: string; whatsapp: string; telegram: string; email: string; address: L10n; hours: L10n; mapUrl: string;
   social: { instagram: string; facebook: string; tiktok: string; youtube: string; linkedin: string };
   company: { title: string; taxOffice: string; taxNo: string; mersis: string };

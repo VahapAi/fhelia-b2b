@@ -38,7 +38,7 @@ export type PageInput = z.input<typeof zPage>;
 
 const url = (what: string, max = 300) => z.string().trim().max(max).refine((v) => v === "" || (/^https:\/\//i.test(v) && URL.canParse(v)), `${what} https:// ile başlamalı.`);
 export const zSettings = z.object({
-  name: z.string().trim().min(1, "Marka adı gerekli.").max(60), logo: zImage, siteOpen: z.boolean(), placeholder: z.boolean(),
+  name: z.string().trim().min(1, "Marka adı gerekli.").max(60), logo: zImage, siteOpen: z.boolean(),
   phone: z.string().trim().max(40), whatsapp: z.string().trim().max(30).refine((v) => v === "" || /^[1-9]\d{9,14}$/.test(v.replace(/\D/g, "")), "WhatsApp numarasını ülke koduyla yazın: 90 5XX XXX XX XX"),
   telegram: url("Telegram bağlantısı"), email: z.union([z.literal(""), z.email("E-posta adresi hatalı.")]), address: zL10n(500), hours: zL10n(300), mapUrl: url("Harita bağlantısı", 1000),
   social: z.object({ instagram: url("Instagram bağlantısı"), facebook: url("Facebook bağlantısı"), tiktok: url("TikTok bağlantısı"), youtube: url("YouTube bağlantısı"), linkedin: url("LinkedIn bağlantısı") }),
