@@ -33,7 +33,7 @@ export const seedSite: SiteDoc = {
     { text: L("Toptan siparişleriniz için WhatsApp üzerinden iletişime geçin", "Contact us on WhatsApp for wholesale orders", "По оптовым заказам пишите нам в WhatsApp", "تواصل معنا عبر واتساب لطلبات الجملة"), href: "/nasil-siparis-verilir" },
   ] },
   nav: { items: [
-    { label: all, href: "/urunler" }, { label: women, href: "/kategori/kadin" }, { label: men, href: "/kategori/erkek" }, { label: outlet, href: "/koleksiyon/outlet" }, { label: best, href: "/cok-satanlar" },
+    { label: all, href: "/urunler" }, { label: women, href: "/kategori/kadin" }, { label: men, href: "/kategori/erkek" }, { label: L("Çocuk", "Kids", "Детям", "أطفال"), href: "/kategori/cocuk" }, { label: outlet, href: "/koleksiyon/outlet" }, { label: best, href: "/cok-satanlar" },
     { label: cols, href: "/koleksiyonlar" }, { label: how, href: "/nasil-siparis-verilir" }, { label: about, href: "/hakkimizda" }, { label: contact, href: "/iletisim" },
   ] },
   sections: [

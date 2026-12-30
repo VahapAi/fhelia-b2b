@@ -162,6 +162,13 @@
       "when": 1798638443247,
       "tag": "0022_flamova_urunleri",
       "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1798638930483,
+      "tag": "0023_erkek_cocuk_yayin",
+      "breakpoints": true
     }
   ]
 }
