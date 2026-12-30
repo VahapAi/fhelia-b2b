@@ -2,12 +2,15 @@
 import { sql } from "drizzle-orm";
 import type { PgDatabase, PgQueryResultHKT } from "drizzle-orm/pg-core";
 import * as t from "../db/schema.ts";
-import { slugify, type L10n } from "../i18n/config.ts";
+import type { L10n } from "../i18n/config.ts";
 import { searchText } from "../search-text.ts";
 import { seedCategories, seedCollections, seedColors } from "./catalog.ts";
 import { seedPages } from "./pages.ts";
 import { seedSettings, seedSite } from "./site.ts";
-import { seedImages, seedProducts, seedText } from "./urunler.ts";
+import { flamovaProducts } from "./flamova.ts";
+import { seedImages, seedProducts as fheliaProducts, seedSlug, seedText, type SeedProduct } from "./urunler.ts";
+
+const seedProducts: SeedProduct[] = [...fheliaProducts, ...flamovaProducts];
 
 /** Başlangıç çevirileri otomatik sayılır: panelde Türkçesi değişen metnin diğer dilleri yeniden çevrilir. */
 const auto = (v: Record<string, L10n>) => Object.fromEntries(Object.entries(v).filter(([, x]) => x.tr));
@@ -29,12 +32,12 @@ export async function seed(db: PgDatabase<PgQueryResultHKT, Record<string, unkno
     for (const [i, p] of seedProducts.entries()) {
       const cat = cats.get(p.cat)!, at = new Date(`${p.date}T09:00:00Z`);
       const [row] = await tx.insert(t.products).values({
-        slug: slugify(`${p.name.tr} ${p.code}`), code: p.code, categoryId: cat.id, status: "yayinda", season: p.season, name: p.name, description: seedText(p), fabric: p.fabric, care: p.care, keywords: p.keywords ?? "", auto: auto({ name: p.name, description: seedText(p), fabric: p.fabric, care: p.care }),
+        slug: seedSlug(p), code: p.code, categoryId: cat.id, status: p.taslak ? "taslak" : "yayinda", season: p.season, name: p.name, description: seedText(p), fabric: p.fabric, care: p.care, keywords: p.keywords ?? "", auto: auto({ name: p.name, description: seedText(p), fabric: p.fabric, care: p.care }),
         searchText: searchText({ code: p.code, name: p.name, keywords: p.keywords ?? "", categories: cat.names, colors: p.colors.map(([c]) => color.get(c)!.name) }),
-        saleUnit: "adet", pack: p.sizes.map((size) => ({ size, qty: 1 })), minOrder: 1, position: i, publishedAt: at, createdAt: at,
+        saleUnit: "adet", pack: p.sizes.map((size) => ({ size, qty: 1 })), minOrder: 1, position: i, publishedAt: p.taslak ? null : at, createdAt: at,
       }).returning();
       await tx.insert(t.productColors).values(p.colors.map(([c], position) => ({ productId: row.id, colorId: color.get(c)!.id, stock: 0, soldOutSizes: [], position })));
-      await tx.insert(t.productImages).values(p.colors.flatMap(([c, count]) => seedImages(p.code, c, count).map((url) => ({ url, colorId: color.get(c)!.id }))).map((im, position) => ({ ...im, productId: row.id, position })));
+      await tx.insert(t.productImages).values(p.colors.flatMap(([c, count]) => seedImages(p, c, count).map((url) => ({ url, colorId: color.get(c)!.id }))).map((im, position) => ({ ...im, productId: row.id, position })));
       const inCols = cols.filter((_, k) => { const c = seedCollections[k]; return c.seasons?.includes(p.season) || c.cats?.includes(p.cat.split("/")[1]) || (c.fresh && fresh.has(p)); });
       if (inCols.length) await tx.insert(t.collectionProducts).values(inCols.map((c) => ({ collectionId: c.id, productId: row.id, position: i })));
     }

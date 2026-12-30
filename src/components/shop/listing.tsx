@@ -82,5 +82,5 @@ export function Listing({ query, defaultSort, keep, facets, total, pages, codes,
   );
 }
 function Option({ o, group, on, toggle, children }: { o: FacetView["options"][0]; group: Group; on: boolean; toggle: (g: Group, v: string) => void; children?: ReactNode }) {
-  return <li><label className={`flex min-h-9 items-center gap-2.5 text-sm ${!o.count && !on ? "opacity-45" : ""}`}><input type="checkbox" checked={on} disabled={!o.count && !on} onChange={() => toggle(group, o.value)} className="size-4 shrink-0 accent-ink" />{children}<span className="min-w-0 truncate">{o.name}</span><span className="ms-auto text-xs text-soft tabular-nums">{o.count}</span></label></li>;
+  return <li><label className={`flex min-h-9 items-center gap-2.5 text-sm ${!o.count && !on ? "opacity-45" : ""}`}><input type="checkbox" checked={on} disabled={!o.count && !on} onChange={() => toggle(group, o.value)} className="size-4 shrink-0 accent-ink" />{children}<span className="min-w-0 py-1 leading-snug break-words">{o.name}</span><span className="ms-auto text-xs text-soft tabular-nums">{o.count}</span></label></li>;
 }

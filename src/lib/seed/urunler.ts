@@ -1,4 +1,4 @@
-import type { L10n } from "../i18n/config.ts";
+import { slugify, type L10n } from "../i18n/config.ts";
 import type { Season } from "../types.ts";
 import { L } from "./site.ts";
 
@@ -7,7 +7,7 @@ import { L } from "./site.ts";
  * Adlar sadeleştirildi, açıklamalar yalnızca dosyadaki bilgiyle yazıldı. Tarih, son fotoğrafın yüklenme günüdür.
  * Fotoğraflar: public/urun/<kod>/<renk>-<sıra>.webp. Dosyada stok yoktur. Müşteri her bedenden istediği adedi yazar.
  */
-export type SeedProduct = { code: string; cat: string; name: L10n; text: L10n; colors: [slug: string, photos: number][]; season: Season; fabric: L10n; care: L10n; sizes: string[]; date: string; keywords?: string; note?: "karisim" | "baski" };
+export type SeedProduct = { code: string; cat: string; name: L10n; text: L10n; colors: [slug: string, photos: number][]; season: Season; fabric: L10n; care: L10n; sizes: string[]; date: string; keywords?: string; note?: "karisim" | "baski"; /** Fotoğraf klasörü; yoksa koddan çıkar */ dir?: string; /** Sitede görünmez */ taslak?: true };
 
 const S3 = ["S", "M", "L"], S4 = ["S", "M", "L", "XL"];
 const NONE: L10n = {};
@@ -105,4 +105,5 @@ const NOTES = {
 };
 export const seedText = (p: SeedProduct): L10n => (p.note ? Object.fromEntries(Object.entries(p.text).map(([k, v]) => [k, `${v} ${NOTES[p.note!][k as "tr"]}`])) : p.text);
 const ASCII: Record<string, string> = { İ: "i", Ü: "u" };
-export const seedImages = (code: string, color: string, count: number) => Array.from({ length: count }, (_, i) => `/urun/${code.replace(/[İÜ]/g, (c) => ASCII[c]).toLowerCase()}/${color}-${i + 1}.webp`);
+export const seedImages = (p: SeedProduct, color: string, count: number) => Array.from({ length: count }, (_, i) => `/urun/${p.dir ?? p.code.replace(/[İÜ]/g, (c) => ASCII[c]).toLowerCase()}/${color}-${i + 1}.webp`);
+export const seedSlug = (p: SeedProduct) => slugify(p.dir ? p.name.tr! : `${p.name.tr} ${p.code}`);

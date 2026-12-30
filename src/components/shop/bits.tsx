@@ -5,7 +5,13 @@ import type { Stock } from "@/lib/types";
 
 const TONE: Record<Stock, string> = { stokta: "text-good", sinirli: "text-warn", sor: "text-soft", uretim: "text-soft", tukendi: "text-danger" };
 /** "Çok renkli" tek renkle anlatılamaz, dilimli gösterilir */
-export const swatch = (slug: string, hex?: string) => (slug === "cok-renkli" ? "conic-gradient(#f1f0ec 0 25%, #29364f 0 50%, #24272a 0 75%, #eda3b8 0)" : hex);
+const PARTS: Record<string, string> = { siyah: "#24272a", beyaz: "#f1f0ec", bordo: "#66303a", lacivert: "#29364f", kahverengi: "#5e4033", pembe: "#eda3b8", antrasit: "#474a4e" };
+/** Çoklu paketlerin (ör. bordo-lacivert-kahverengi) kutucuğu paketteki renklere bölünür. */
+export const swatch = (slug: string, hex?: string) => {
+  if (slug === "cok-renkli") return "conic-gradient(#f1f0ec 0 25%, #29364f 0 50%, #24272a 0 75%, #eda3b8 0)";
+  const parts = slug.split("-").map((p) => PARTS[p]);
+  return parts.length > 1 && parts.every(Boolean) ? `conic-gradient(${parts.map((c, i) => `${c} 0 ${((i + 1) * 100) / parts.length}%`).join(", ")})` : hex;
+};
 export const StockText = ({ stock, t, className = "" }: { stock: Stock; t: Dict; className?: string }) => (
   <span className={`inline-flex items-center gap-1.5 ${TONE[stock]} ${className}`}><i className="size-1.5 rounded-full bg-current" aria-hidden />{t[`stock_${stock}`]}</span>
 );
