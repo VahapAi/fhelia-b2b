@@ -15,8 +15,8 @@ export const seedSettings: Settings = {
   langs: ["tr", "en", "ru", "ar"], newDays: 120, lowStock: 5, stockTracking: false,
   messages: { greeting: {}, closing: {} },
   seo: {
-    title: L("Fhelia | Toptan Kadın Giyim", "Fhelia | Wholesale Women's Clothing", "Fhelia | Женская одежда оптом", "فيليا | ملابس نسائية بالجملة"),
-    description: L("Üreticiden doğrudan toptan kadın giyim. Kataloğu inceleyin, sipariş listenizi WhatsApp'tan gönderin.", "Wholesale women's clothing direct from the manufacturer. Browse the catalogue and send your order list on WhatsApp.", "Женская одежда оптом напрямую от производителя. Изучите каталог и отправьте список заказа в WhatsApp.", "ملابس نسائية بالجملة مباشرة من المصنّع. تصفّح الكتالوج وأرسل قائمة طلبك عبر واتساب."),
+    title: L("Fhelia | Toptan Giyim", "Fhelia | Wholesale Clothing", "Fhelia | Одежда оптом", "فيليا | ملابس بالجملة"),
+    description: L("Üreticiden doğrudan toptan giyim. Kataloğu inceleyin, sipariş listenizi WhatsApp'tan gönderin.", "Wholesale clothing direct from the manufacturer. Browse the catalogue and send your order list on WhatsApp.", "Одежда оптом напрямую от производителя. Изучите каталог и отправьте список заказа в WhatsApp.", "ملابس بالجملة مباشرة من المصنّع. تصفّح الكتالوج وأرسل قائمة طلبك عبر واتساب."),
     image: K("kapak-kadin"), verification: "",
   },
   ga4: "", gtm: "",
@@ -40,7 +40,7 @@ export const seedSite: SiteDoc = {
     { id: "kapak", type: "hero", on: true, data: { slides: [{
       image: K("kapak-kadin"), mobileImage: K("kapak-kadin-dikey"), tone: "koyu",
       title: L("Üreticiden Doğrudan Toptan Moda", "Wholesale Fashion, Direct from the Maker", "Мода оптом напрямую от производителя", "أزياء بالجملة مباشرة من المصنّع"),
-      text: L("İşletmeniz için kadın giyim koleksiyonlarını keşfedin.", "Explore women's collections for your business.", "Откройте женские коллекции для вашего бизнеса.", "اكتشف مجموعات الملابس النسائية لأعمالك."),
+      text: L("İşletmeniz için toptan giyim koleksiyonlarını keşfedin.", "Explore wholesale clothing collections for your business.", "Откройте коллекции одежды оптом для вашего бизнеса.", "اكتشف مجموعات الملابس بالجملة لأعمالك."),
       ctas: [
         { label: L("Kadın Koleksiyonunu Keşfet", "Explore Women", "Женская коллекция", "اكتشف مجموعة النساء"), href: "/kategori/kadin" },
         { label: L("Erkek Koleksiyonunu Keşfet", "Explore Men", "Мужская коллекция", "اكتشف مجموعة الرجال"), href: "/kategori/erkek" },
@@ -66,7 +66,7 @@ export const seedSite: SiteDoc = {
     { id: "telegram", type: "telegram", on: true, data: { title: L("Yeni modelleri ilk siz görün", "See new styles first", "Узнавайте о новинках первыми", "كن أول من يرى الموديلات الجديدة"), text: L("Yeni gelen ürünleri ve koleksiyonları Telegram kanalımızda paylaşıyoruz.", "We share new arrivals and collections on our Telegram channel.", "Новинки и коллекции публикуем в нашем Telegram-канале.", "ننشر المنتجات والمجموعات الجديدة على قناتنا في تيليغرام."), cta: L("Telegram Kanalına Katıl", "Join the Telegram Channel", "Подписаться в Telegram", "انضم إلى قناة تيليغرام") } },
   ],
   footer: {
-    about: L("Kadın giyimde toptan üretim ve satış.", "Wholesale manufacturing and sales of women's clothing.", "Производство и оптовая продажа женской одежды.", "تصنيع وبيع الملابس النسائية بالجملة."),
+    about: L("Toptan giyim üretimi ve satışı.", "Wholesale clothing manufacturing and sales.", "Производство и оптовая продажа одежды.", "تصنيع وبيع الملابس بالجملة."),
     groups: [
       { title: cols, links: [{ label: ss, href: "/koleksiyon/ilkbahar-yaz" }, { label: fw, href: "/koleksiyon/sonbahar-kis" }, { label: daily, href: "/koleksiyon/gunluk-giyim" }, { label: outlet, href: "/koleksiyon/outlet" }] },
       { title: L("Kurumsal", "Company", "Компания", "الشركة"), links: [{ label: about, href: "/hakkimizda" }, { label: L("Üretim", "Production", "Производство", "الإنتاج"), href: "/uretim" }, { label: contact, href: "/iletisim" }] },

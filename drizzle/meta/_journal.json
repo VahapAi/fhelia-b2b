@@ -176,6 +176,13 @@
       "when": 1798641101556,
       "tag": "0024_google_acik",
       "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1798641460758,
+      "tag": "0025_toptan_giyim",
+      "breakpoints": true
     }
   ]
 }

@@ -7,7 +7,7 @@ import { L } from "./site.ts";
 export const seedPages: { slug: string; kind: "kurumsal" | "yasal"; title: L10n; body: L10n; faqs?: Faq[]; review: boolean }[] = [
   { slug: "hakkimizda", kind: "kurumsal", review: false, title: L("Hakkımızda", "About Us", "О нас", "من نحن"), body: L(
 `## Biz kimiz?
-{marka}, modern kadının dinamik yaşam ritmine ayak uyduran, şıklığı ve konforu bir arada sunan bir kadın giyim markasıdır. **“Çaba sarf etmeden de göz alıcı olmak mümkün”** felsefesiyle yola çıktık. Koleksiyonlarımızı mağazalara, butiklere ve online satıcılara toptan sunuyoruz.
+{marka}, modern kadının dinamik yaşam ritmine ayak uyduran, şıklığı ve konforu bir arada sunan bir giyim markasıdır. **“Çaba sarf etmeden de göz alıcı olmak mümkün”** felsefesiyle yola çıktık. Koleksiyonlarımızı mağazalara, butiklere ve online satıcılara toptan sunuyoruz.
 
 Tarzından ödün vermeden günün her anında özgürce hareket etmek isteyen kadınlar için zamansız ve işlevsel parçalar üretiyor, mağazanızla buluşturuyoruz.
 
@@ -43,7 +43,7 @@ Kadınların içinde kendilerini hem en rahat hem de en güçlü hissedecekleri 
 ### Vizyonumuz
 Sürdürülebilir kalite anlayışımız ve özgün çizgimizle kadınların gardırobunda ve mağazaların raflarında kalıcı bir iz bırakmak. Konforlu şıklık denince akla gelen ilk toptan giyim markalarından biri olmak.`,
 `## Who are we?
-{marka} is a women's clothing brand that keeps pace with the modern woman's active life and brings style and comfort together. We set out with one belief: **“You can turn heads without trying hard.”** We supply our collections wholesale to stores, boutiques and online sellers.
+{marka} is a clothing brand that keeps pace with the modern woman's active life and brings style and comfort together. We set out with one belief: **“You can turn heads without trying hard.”** We supply our collections wholesale to stores, boutiques and online sellers.
 
 We make timeless, functional pieces for women who want to move freely all day without giving up their style, and we bring them to your store.
 
@@ -79,7 +79,7 @@ To make designs in which women feel both most comfortable and most powerful acce
 ### Our vision
 To leave a lasting mark in women's wardrobes and on store shelves through our sustainable approach to quality and our original line. To be one of the first wholesale clothing brands that come to mind for comfortable style.`,
 `## Кто мы?
-{marka} — бренд женской одежды, который успевает за динамичным ритмом современной женщины и сочетает стиль с комфортом. Мы начали с убеждения: **«Выглядеть эффектно можно без усилий»**. Мы поставляем наши коллекции оптом магазинам, бутикам и онлайн-продавцам.
+{marka} — бренд одежды, который успевает за динамичным ритмом современной женщины и сочетает стиль с комфортом. Мы начали с убеждения: **«Выглядеть эффектно можно без усилий»**. Мы поставляем наши коллекции оптом магазинам, бутикам и онлайн-продавцам.
 
 Мы создаём вневременные и функциональные вещи для женщин, которые хотят свободно двигаться весь день, не изменяя своему стилю, и привозим их в ваш магазин.
 
@@ -115,7 +115,7 @@ To leave a lasting mark in women's wardrobes and on store shelves through our su
 ### Наше видение
 Оставить заметный след в гардеробах женщин и на полках магазинов благодаря устойчивому подходу к качеству и собственному стилю. Стать одним из первых оптовых брендов одежды, о которых вспоминают, когда речь идёт о комфортной элегантности.`,
 `## من نحن؟
-{marka} علامة أزياء نسائية تواكب إيقاع حياة المرأة العصرية وتجمع بين الأناقة والراحة. انطلقنا من قناعة واحدة: **«يمكنكِ أن تلفتي الأنظار دون عناء»**. نقدّم مجموعاتنا بالجملة للمتاجر والبوتيكات والبائعين عبر الإنترنت.
+{marka} علامة أزياء تواكب إيقاع حياة المرأة العصرية وتجمع بين الأناقة والراحة. انطلقنا من قناعة واحدة: **«يمكنكِ أن تلفتي الأنظار دون عناء»**. نقدّم مجموعاتنا بالجملة للمتاجر والبوتيكات والبائعين عبر الإنترنت.
 
 ننتج قطعًا عملية لا يحدّها زمن للنساء اللواتي يرغبن في الحركة بحرية طوال اليوم دون التخلي عن أسلوبهن، ونوصلها إلى متجركم.
 
@@ -152,7 +152,7 @@ To leave a lasting mark in women's wardrobes and on store shelves through our su
 أن نترك أثرًا دائمًا في خزائن النساء وعلى رفوف المتاجر بمفهومنا المستدام للجودة وخطنا المميز، وأن نكون من أوائل علامات الملابس بالجملة التي تخطر على البال عند ذكر الأناقة المريحة.`) },
   { slug: "uretim", kind: "kurumsal", review: false, title: L("Üretim", "Production", "Производство", "الإنتاج"), body: L(
 `## Üretimden mağazanıza
-{marka}, kadın giyim koleksiyonlarını üretir ve mağazalara, butiklere ve online satıcılara doğrudan toptan sunar.
+{marka}, giyim koleksiyonlarını üretir ve mağazalara, butiklere ve online satıcılara doğrudan toptan sunar.
 
 Her modelde üç şeye bakarız: rahat bir kumaş, modern bir kalıp ve kolay kombinlenen bir renk.
 
@@ -183,7 +183,7 @@ Sipariş karşılıklı onayla kesinleşir.
 ## Teslim süresi ve yüksek adetler
 Teslim süresi ve yüksek adetli siparişler için satış temsilcimizle WhatsApp üzerinden görüşün. İlgilendiğiniz modelleri, adetleri ve ürünlere ne zaman ihtiyacınız olduğunu yazın; size uygun bilgiyi iletelim.`,
 `## From production to your store
-{marka} produces women’s clothing collections and supplies them wholesale, directly to stores, boutiques and online sellers.
+{marka} produces clothing collections and supplies them wholesale, directly to stores, boutiques and online sellers.
 
 We look for three things in every style: a comfortable fabric, a modern cut and a colour that is easy to combine.
 
@@ -214,7 +214,7 @@ An order is final once both sides agree.
 ## Lead times and large quantities
 For lead times and large orders, contact our sales representative on WhatsApp. Tell us the styles, the quantities and when you need the goods, and we will send you the relevant details.`,
 `## От производства до вашего магазина
-{marka} производит коллекции женской одежды и поставляет их оптом напрямую магазинам, бутикам и онлайн-продавцам.
+{marka} производит коллекции одежды и поставляет их оптом напрямую магазинам, бутикам и онлайн-продавцам.
 
 В каждой модели нам важны три вещи: комфортная ткань, современный крой и цвет, который легко сочетать.
 
@@ -245,7 +245,7 @@ For lead times and large orders, contact our sales representative on WhatsApp. T
 ## Сроки и большие партии
 По срокам и большим заказам свяжитесь с нашим менеджером в WhatsApp. Напишите, какие модели, в каком количестве и к какому сроку вам нужны, и мы сообщим подробности.`,
 `## من الإنتاج إلى متجرك
-تنتج {marka} مجموعات الملابس النسائية وتقدمها بالجملة مباشرة إلى المتاجر والبوتيكات والبائعين عبر الإنترنت.
+تنتج {marka} مجموعات الملابس وتقدمها بالجملة مباشرة إلى المتاجر والبوتيكات والبائعين عبر الإنترنت.
 
 نبحث في كل موديل عن ثلاثة أشياء: قماش مريح وقصّة عصرية ولون يسهل تنسيقه.
 
