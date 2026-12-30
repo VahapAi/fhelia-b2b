@@ -169,6 +169,13 @@
       "when": 1798638930483,
       "tag": "0023_erkek_cocuk_yayin",
       "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1798641101556,
+      "tag": "0024_google_acik",
+      "breakpoints": true
     }
   ]
 }
