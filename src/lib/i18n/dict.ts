@@ -1,7 +1,7 @@
 import type { Lang } from "./config.ts";
 
 const tr = {
-  skip: "İçeriğe geç", menu: "Menü", close: "Kapat", back: "Geri", home: "Ana sayfa", language: "Dil", announcement: "Duyurular", mainNav: "Ana menü", breadcrumb: "Sayfa yolu", all: "Tümünü gör", prev: "Önceki", next: "Sonraki", loading: "Yükleniyor",
+  skip: "İçeriğe geç", menu: "Menü", close: "Kapat", back: "Geri", home: "Ana sayfa", language: "Dil", announcement: "Duyurular", mainNav: "Ana menü", breadcrumb: "Sayfa yolu", all: "Tümünü gör", prev: "Önceki", categories: "Kategoriler", motionPause: "Kaymayı durdur", motionPlay: "Kaymayı başlat", next: "Sonraki", loading: "Yükleniyor",
   search: "Ara", searchPh: "Ne arıyorsunuz?", searchNew: "Yeni sezon", searchNone: "“{q}” için sonuç yok. Model kodunu ya da daha kısa bir sözcük deneyin.", searchAll: "Tüm Sonuçları Görüntüle", searchResults: "“{q}” araması", searchFail: "Arama şu an çalışmıyor. Biraz sonra yeniden deneyin.",
   searchPopular: "Popüler aramalar", searchRecent: "Son aramalarınız", searchClear: "Tümünü sil", searchRemove: "“{q}” aramasını sil", searchTopCats: "Öne çıkan kategoriler", searchCats: "İlgili kategoriler", searchWords: "Önerilen aramalar", searchAlt: "Şu kategorilere bakabilirsiniz", searchFound: "{n} ürün bulundu", searchFixed: "“{q}” için sonuçlar gösteriliyor.",
   code: "Model kodu", category: "Kategori", colors: "Renkler", color: "Renk", sizes: "Bedenler", sizeQty: "Beden ve adet", enterQty: "En az bir bedene adet yazın", size: "Beden", packOf: "{n} ürünlük seri", pack: "Beden serisi", packs: "Seri adedi", pieces: "Ürün adedi", totalPieces: "Toplam ürün adedi", unit_seri: "seri", unit_adet: "adet",
@@ -20,7 +20,7 @@ const tr = {
 export type Dict = typeof tr;
 
 const en: Dict = {
-  skip: "Skip to content", menu: "Menu", close: "Close", back: "Back", home: "Home", language: "Language", announcement: "Announcements", mainNav: "Main menu", breadcrumb: "Breadcrumb", all: "View all", prev: "Previous", next: "Next", loading: "Loading",
+  skip: "Skip to content", menu: "Menu", close: "Close", back: "Back", home: "Home", language: "Language", announcement: "Announcements", mainNav: "Main menu", breadcrumb: "Breadcrumb", all: "View all", prev: "Previous", categories: "Categories", motionPause: "Pause movement", motionPlay: "Resume movement", next: "Next", loading: "Loading",
   search: "Search", searchPh: "What are you looking for?", searchNew: "New season", searchNone: "No results for “{q}”. Try the model code or a shorter word.", searchAll: "View All Results", searchResults: "Results for “{q}”", searchFail: "Search is not working right now. Please try again shortly.",
   searchPopular: "Popular searches", searchRecent: "Your recent searches", searchClear: "Clear all", searchRemove: "Remove “{q}” from recent searches", searchTopCats: "Featured categories", searchCats: "Related categories", searchWords: "Suggested searches", searchAlt: "You may like these categories", searchFound: "{n} products found", searchFixed: "Showing results for “{q}”.",
   code: "Model code", category: "Category", colors: "Colours", color: "Colour", sizes: "Sizes", sizeQty: "Sizes and quantities", enterQty: "Enter a quantity for at least one size", size: "Size", packOf: "pack of {n}", pack: "Size pack", packs: "Number of packs", pieces: "Pieces", totalPieces: "Total pieces", unit_seri: "packs", unit_adet: "pieces",
@@ -38,7 +38,7 @@ const en: Dict = {
 };
 
 const ru: Dict = {
-  skip: "Перейти к содержанию", menu: "Меню", close: "Закрыть", back: "Назад", home: "Главная", language: "Язык", announcement: "Объявления", mainNav: "Главное меню", breadcrumb: "Навигация", all: "Смотреть все", prev: "Назад", next: "Вперёд", loading: "Загрузка",
+  skip: "Перейти к содержанию", menu: "Меню", close: "Закрыть", back: "Назад", home: "Главная", language: "Язык", announcement: "Объявления", mainNav: "Главное меню", breadcrumb: "Навигация", all: "Смотреть все", prev: "Назад", categories: "Категории", motionPause: "Остановить прокрутку", motionPlay: "Включить прокрутку", next: "Вперёд", loading: "Загрузка",
   search: "Поиск", searchPh: "Что вы ищете?", searchNew: "Новый сезон", searchNone: "По запросу «{q}» ничего не найдено. Попробуйте код модели или более короткое слово.", searchAll: "Показать все результаты", searchResults: "Поиск: «{q}»", searchFail: "Поиск временно не работает. Попробуйте чуть позже.",
   searchPopular: "Популярные запросы", searchRecent: "Недавние запросы", searchClear: "Удалить все", searchRemove: "Удалить запрос «{q}»", searchTopCats: "Избранные категории", searchCats: "Похожие категории", searchWords: "Подсказки", searchAlt: "Посмотрите эти категории", searchFound: "Найдено товаров: {n}", searchFixed: "Показаны результаты по запросу «{q}».",
   code: "Код модели", category: "Категория", colors: "Цвета", color: "Цвет", sizes: "Размеры", sizeQty: "Размеры и количество", enterQty: "Укажите количество хотя бы для одного размера", size: "Размер", packOf: "серия из {n} шт.", pack: "Размерная серия", packs: "Количество серий", pieces: "Количество", totalPieces: "Всего изделий", unit_seri: "сер.", unit_adet: "шт.",
@@ -56,7 +56,7 @@ const ru: Dict = {
 };
 
 const ar: Dict = {
-  skip: "انتقل إلى المحتوى", menu: "القائمة", close: "إغلاق", back: "رجوع", home: "الرئيسية", language: "اللغة", announcement: "إعلانات", mainNav: "القائمة الرئيسية", breadcrumb: "مسار الصفحة", all: "عرض الكل", prev: "السابق", next: "التالي", loading: "جارٍ التحميل",
+  skip: "انتقل إلى المحتوى", menu: "القائمة", close: "إغلاق", back: "رجوع", home: "الرئيسية", language: "اللغة", announcement: "إعلانات", mainNav: "القائمة الرئيسية", breadcrumb: "مسار الصفحة", all: "عرض الكل", prev: "السابق", categories: "الفئات", motionPause: "إيقاف الحركة", motionPlay: "تشغيل الحركة", next: "التالي", loading: "جارٍ التحميل",
   search: "بحث", searchPh: "عمّ تبحث؟", searchNew: "الموسم الجديد", searchNone: "لا نتائج لـ «{q}». جرّب رمز الموديل أو كلمة أقصر.", searchAll: "عرض كل النتائج", searchResults: "نتائج «{q}»", searchFail: "البحث لا يعمل الآن. حاول بعد قليل.",
   searchPopular: "عمليات البحث الشائعة", searchRecent: "عمليات بحثك الأخيرة", searchClear: "حذف الكل", searchRemove: "حذف البحث «{q}»", searchTopCats: "فئات مميزة", searchCats: "فئات ذات صلة", searchWords: "عمليات بحث مقترحة", searchAlt: "قد تهمك هذه الفئات", searchFound: "عدد المنتجات: {n}", searchFixed: "عرض نتائج «{q}».",
   code: "رمز الموديل", category: "الفئة", colors: "الألوان", color: "اللون", sizes: "المقاسات", sizeQty: "المقاسات والكميات", enterQty: "أدخل الكمية لمقاس واحد على الأقل", size: "المقاس", packOf: "مجموعة من {n} قطع", pack: "مجموعة المقاسات", packs: "عدد المجموعات", pieces: "عدد القطع", totalPieces: "إجمالي القطع", unit_seri: "مجموعة", unit_adet: "قطعة",

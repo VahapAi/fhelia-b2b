@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { ButtonLink } from "@/components/ui/button";
 import { flat, getCards, getCategories, getColors } from "@/lib/catalog";
 import { GROUPS, parseQuery, run, sizeSort, type Group, type IndexRow, type Sort } from "@/lib/filters";
@@ -7,9 +6,10 @@ import { dict } from "@/lib/i18n/dict";
 import { SEASONS, STOCKS } from "@/lib/types";
 import { Crumbs } from "./bits";
 import { Grid } from "./card";
+import { CategoryStrip, type CategoryTile } from "./category-strip";
 import { Listing, type FacetView } from "./listing";
 
-type Props = { lang: Lang; rows: IndexRow[]; params: Record<string, string | string[] | undefined>; title: string; text?: string; crumbs: { name: string; href?: string }[]; defaultSort?: Sort; keep?: Record<string, string>; depth?: number; links?: { name: string; href: string }[]; empty?: string };
+type Props = { lang: Lang; rows: IndexRow[]; params: Record<string, string | string[] | undefined>; title: string; text?: string; crumbs: { name: string; href?: string }[]; defaultSort?: Sort; keep?: Record<string, string>; depth?: number; links?: CategoryTile[]; empty?: string };
 
 /** Filtreli ürün listesi. depth: kategori sayfasının derinliği; üst düzey zaten seçili olduğu için o filtre gösterilmez. */
 export async function Catalogue({ lang, rows, params, title, text, crumbs, defaultSort = "yeni", keep = {}, depth = 0, links = [], empty }: Props) {
@@ -25,12 +25,12 @@ export async function Catalogue({ lang, rows, params, title, text, crumbs, defau
   }));
   return (
     <>
-      <header className="px-gutter pt-5 pb-8 md:pt-7 md:pb-10">
+      <header className={`px-gutter pt-5 md:pt-7 ${links.length ? "pb-4 md:pb-5" : "pb-8 md:pb-10"}`}>
         <Crumbs lang={lang} items={crumbs} />
         <h1 className="mt-5 text-[clamp(1.875rem,1.4rem+2vw,3.25rem)] leading-[1.05] tracking-[-0.035em]">{title}</h1>
         {text && <p className="mt-3 max-w-2xl text-soft">{text}</p>}
-        {links.length > 0 && <ul className="no-bar -mx-(--gutter) mt-6 flex gap-2 overflow-x-auto px-gutter md:flex-wrap">{links.map((l) => <li key={l.href} className="shrink-0"><Link href={to(lang, l.href)} className="block border border-line bg-white px-3.5 py-2 text-sm hover:border-ink">{l.name}</Link></li>)}</ul>}
       </header>
+      {links.length > 0 && <CategoryStrip tiles={links} />}
       {rows.length ? <Listing query={{ ...q, page: r.page }} defaultSort={defaultSort} keep={keep} facets={facets} total={r.total} pages={r.pages} codes={cards.map((c) => c.code)} list={title}><Grid cards={cards} eager={4} /></Listing>
         : <div className="mx-gutter border-y border-line py-20 text-center"><p className="text-lg font-semibold">{empty ?? t.emptyCategory}</p><ButtonLink href={to(lang, "/urunler")} className="mt-6">{t.allProducts}</ButtonLink></div>}
     </>

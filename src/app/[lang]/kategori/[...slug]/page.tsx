@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/shop/bits";
 import { Catalogue, isFiltered } from "@/components/shop/catalogue";
 import { flat, getCategories, getIndex } from "@/lib/catalog";
+import { categoryTiles } from "@/lib/category-tiles";
 import { pick } from "@/lib/i18n/config";
 import { origin } from "@/lib/origin";
 import { meta, seoText } from "@/lib/seo";
@@ -23,9 +24,11 @@ export async function generateMetadata({ params, searchParams }: P): Promise<Met
 export default async function Page({ params, searchParams }: P) {
   const { lang, path, cat, chain, name } = await load(params), depth = path.split("/").length, base = `${origin()}/${lang}`;
   const rows = (await getIndex()).filter((r) => r.path.slice(0, depth).join("/") === path);
+  // En alt kategoride kardeşleri gösterilir: müşteri geri dönmeden öbürüne geçer
+  const near = cat.children.some((c) => c.count) ? cat.children : (chain.at(-2)?.children ?? []), tiles = await categoryTiles(near.map((c) => ({ cat: c })), lang, path);
   return (
     <>
-      <Catalogue lang={lang} rows={rows} params={await searchParams} title={name} text={pick(cat.intro, lang)} depth={depth} links={cat.children.filter((c) => c.count > 0).map((c) => ({ name: pick(c.name, lang), href: `/kategori/${c.path}` }))}
+      <Catalogue lang={lang} rows={rows} params={await searchParams} title={name} text={pick(cat.intro, lang)} depth={depth} links={tiles.length > 1 || tiles.some((x) => !x.current) ? tiles : []}
         crumbs={chain.map((c, i) => ({ name: pick(c.name, lang), href: i < chain.length - 1 ? `/kategori/${c.path}` : undefined }))} />
       <JsonLd data={{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: chain.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: pick(c.name, lang), item: `${base}/kategori/${c.path}` })) }} />
     </>
