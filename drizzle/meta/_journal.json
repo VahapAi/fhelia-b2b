@@ -183,6 +183,13 @@
       "when": 1798641460758,
       "tag": "0025_toptan_giyim",
       "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1798642921148,
+      "tag": "0026_sekizinci_fotograflar",
+      "breakpoints": true
     }
   ]
 }
