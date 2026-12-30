@@ -7,7 +7,7 @@ import { useShop } from "./context";
 
 export type CategoryTile = { href: string; name: string; group?: string; image: string; current?: boolean };
 /** Bundan az kategori kendi kendine kaymaz, aynı kart yan yana görünmesin */
-const MIN = 6, SPEED = 32, REST = 2500;
+const MIN = 6, SPEED = 42, REST = 2500;
 
 /** Fotoğraflı kategori şeridi: yavaşça kayar, başa dönüşü belli olmaz. Üstüne gelince, dokununca ya da düğmeyle durur. */
 export function CategoryStrip({ tiles }: { tiles: CategoryTile[] }) {
