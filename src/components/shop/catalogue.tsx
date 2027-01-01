@@ -14,7 +14,8 @@ type Props = { lang: Lang; rows: IndexRow[]; params: Record<string, string | str
 /** Filtreli ürün listesi. depth: kategori sayfasının derinliği; üst düzey zaten seçili olduğu için o filtre gösterilmez. */
 export async function Catalogue({ lang, rows, params, title, text, crumbs, defaultSort = "yeni", keep = {}, depth = 0, links = [], empty }: Props) {
   const t = dict(lang), q = parseQuery(params, defaultSort), r = run(rows, q, lang);
-  const [cards, tree, colors] = await Promise.all([getCards(r.ids), getCategories(), getColors()]), cats = flat(tree);
+  const [cards, tree, colors] = await Promise.all([getCards([...new Set(r.shown.map((x) => x.id))]), getCategories(), getColors()]), cats = flat(tree);
+  const items = r.shown.flatMap(({ id, color }) => { const p = cards.find((c) => c.id === id); return p ? [{ p, color }] : []; });
   const name = (g: Group, v: string) => g === "cinsiyet" || g === "kategori" || g === "alt" ? pick(cats.find((c) => c.slug === v)?.name, lang) || v : g === "renk" ? pick(colors.find((c) => c.slug === v)?.name, lang) || v : g === "sezon" ? t[`season_${v as (typeof SEASONS)[number]}`] : g === "stok" ? t[`stock_${v as (typeof STOCKS)[number]}`] : v;
   const order: Record<Group, (a: string, b: string) => number> = Object.fromEntries(GROUPS.map((g) => {
     const by = (list: readonly string[]) => (a: string, b: string) => list.indexOf(a) - list.indexOf(b);
@@ -31,7 +32,7 @@ export async function Catalogue({ lang, rows, params, title, text, crumbs, defau
         {text && <p className="mt-3 max-w-2xl text-soft">{text}</p>}
       </header>
       {links.length > 0 && <CategoryStrip tiles={links} />}
-      {rows.length ? <Listing query={{ ...q, page: r.page }} defaultSort={defaultSort} keep={keep} facets={facets} total={r.total} pages={r.pages} codes={cards.map((c) => c.code)} list={title}><Grid cards={cards} eager={4} /></Listing>
+      {rows.length ? <Listing query={{ ...q, page: r.page }} defaultSort={defaultSort} keep={keep} facets={facets} total={r.total} pages={r.pages} codes={cards.map((c) => c.code)} list={title}><Grid items={items} eager={4} /></Listing>
         : <div className="mx-gutter border-y border-line py-20 text-center"><p className="text-lg font-semibold">{empty ?? t.emptyCategory}</p><ButtonLink href={to(lang, "/urunler")} className="mt-6">{t.allProducts}</ButtonLink></div>}
     </>
   );

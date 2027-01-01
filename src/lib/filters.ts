@@ -11,7 +11,7 @@ export type Query = { filters: Filters; sort: Sort; page: number };
 /** Filtreleme için gereken en küçük ürün kaydı */
 export type IndexRow = { id: number; code: string; name: L10n; path: string[]; sizes: string[]; colors: { slug: string; stock: Stock }[]; season: Season; stock: Stock; best: boolean; position: number; at: number; newMode: "oto" | "evet" | "hayir" };
 export type Facets = Record<Group, { value: string; count: number }[]>;
-export const PAGE_SIZE = 24;
+export const PAGE_SIZE = 36;
 
 type Params = Record<string, string | string[] | undefined>;
 export function parseQuery(params: Params, defaultSort: Sort = "yeni"): Query {
@@ -48,7 +48,11 @@ export const sortRows = (rows: IndexRow[], sort: Sort, lang: Lang) => {
     : sort === "cok-satan" ? (a, b) => Number(b.best) - Number(a.best) || a.position - b.position || newest(a, b) : newest);
 };
 
-export function run(rows: IndexRow[], q: Query, lang: Lang) {
+/** Listede her renk ayrı karttır: ürün, renk sayısı kadar satıra açılır. Filtre ve sayılar da kart üzerinden hesaplanır. */
+const byColor = (rows: IndexRow[]) => rows.flatMap((r) => (r.colors.length ? r.colors.map((c) => ({ ...r, colors: [c] })) : [r]));
+
+export function run(products: IndexRow[], q: Query, lang: Lang) {
+  const rows = byColor(products);
   const found = sortRows(rows.filter((r) => matches(r, q.filters)), q.sort, lang);
   // Her grubun sayıları, o grup dışındaki seçimlere göre hesaplanır
   const facets = Object.fromEntries(GROUPS.map((g) => {
@@ -58,7 +62,7 @@ export function run(rows: IndexRow[], q: Query, lang: Lang) {
     return [g, [...counts].map(([value, count]) => ({ value, count }))];
   })) as Facets;
   const pages = Math.max(1, Math.ceil(found.length / PAGE_SIZE)), page = Math.min(q.page, pages);
-  return { ids: found.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE).map((r) => r.id), total: found.length, pages, page, facets };
+  return { shown: found.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE).map((r) => ({ id: r.id, color: r.colors[0]?.slug ?? "" })), total: found.length, pages, page, facets };
 }
 
 const SIZE_ORDER = ["XXS", "XS", "S", "M", "L", "XL", "XXL", "2XL", "3XL", "4XL", "5XL"];

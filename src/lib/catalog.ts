@@ -55,7 +55,7 @@ export const getIndex = cached("dizin", async (): Promise<IndexRow[]> => {
   const d = await db(), settings = await getSettings();
   const [rows, cats, cols] = await Promise.all([
     d.select().from(s.products).where(eq(s.products.status, "yayinda")), d.select().from(s.categories),
-    d.select({ productId: s.productColors.productId, slug: s.colors.slug, stock: s.productColors.stock }).from(s.productColors).innerJoin(s.colors, eq(s.colors.id, s.productColors.colorId)),
+    d.select({ productId: s.productColors.productId, slug: s.colors.slug, stock: s.productColors.stock }).from(s.productColors).innerJoin(s.colors, eq(s.colors.id, s.productColors.colorId)).orderBy(asc(s.productColors.position), asc(s.productColors.id)),
   ]);
   const byProduct = Map.groupBy(cols, (c) => c.productId);
   return rows.map((p) => {

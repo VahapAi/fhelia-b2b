@@ -85,7 +85,7 @@ async function Products({ data, lang }: P<"products">) {
   if (!cards.length) return null;
   const all = <Link href={to(lang, best ? "/cok-satanlar" : "/yeni-gelenler")} className="shrink-0 text-sm font-semibold underline underline-offset-4">{t.all}</Link>;
   if (data.layout === "kaydir") return <Rail cards={cards} head={<div className="flex flex-1 items-baseline justify-between gap-4 md:justify-start md:gap-7"><Title text={pick(data.title, lang)} />{all}</div>} />;
-  return <div className="px-gutter"><div className="mb-6 flex items-baseline justify-between gap-4 md:mb-8"><Title text={pick(data.title, lang)} />{all}</div><Grid cards={cards} /></div>;
+  return <div className="px-gutter"><div className="mb-6 flex items-baseline justify-between gap-4 md:mb-8"><Title text={pick(data.title, lang)} />{all}</div><Grid items={cards.map((p) => ({ p }))} /></div>;
 }
 
 async function Telegram({ data, lang }: P<"telegram">) {
