@@ -12,7 +12,7 @@ import { Listing, type FacetView } from "./listing";
 type Props = { lang: Lang; rows: IndexRow[]; params: Record<string, string | string[] | undefined>; title: string; text?: string; crumbs: { name: string; href?: string }[]; defaultSort?: Sort; keep?: Record<string, string>; depth?: number; links?: CategoryTile[]; empty?: string };
 
 /** Filtreli ürün listesi. depth: kategori sayfasının derinliği; üst düzey zaten seçili olduğu için o filtre gösterilmez. */
-export async function Catalogue({ lang, rows, params, title, text, crumbs, defaultSort = "yeni", keep = {}, depth = 0, links = [], empty }: Props) {
+export async function Catalogue({ lang, rows, params, title, text, crumbs, defaultSort = "karisik", keep = {}, depth = 0, links = [], empty }: Props) {
   const t = dict(lang), q = parseQuery(params, defaultSort), r = run(rows, q, lang);
   const [cards, tree, colors] = await Promise.all([getCards([...new Set(r.shown.map((x) => x.id))]), getCategories(), getColors()]), cats = flat(tree);
   const items = r.shown.flatMap(({ id, color }) => { const p = cards.find((c) => c.id === id); return p ? [{ p, color }] : []; });
